@@ -4,13 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumina Visuals — Digital Client Agreement &amp; E-Sign Portal</title>
-  <meta name="description" content="Official Digital Booking Agreement & E-Signature Portal for Lumina Visuals, Darbhanga, Bihar." />
+  <title>Lumina Visuals — Digital Agreement, Live Booking Tracker &amp; Creator Portal</title>
+  <meta name="description" content="Official Digital Booking Agreement, Live Booking Dashboard & Creator Partner Portal for Lumina Visuals, Darbhanga, Bihar." />
 
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- html2pdf.js for Real Client & Admin A4 PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -65,7 +68,14 @@
       cursor: pointer;
     }
 
-    /* Clean Print Stylesheet for Saving Official PDF */
+    /* Formal A4 Ivory/White Contract Paper Styling */
+    .a4-contract-sheet {
+      background-color: #FCFBF7;
+      color: #1A1A1F;
+      border: 2px solid #C5A028;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
     @media print {
       body {
         background: #FFFFFF !important;
@@ -74,23 +84,12 @@
       .no-print {
         display: none !important;
       }
-      #clientContractCard {
-        background: #FFFFFF !important;
-        color: #111827 !important;
-        border: 2px solid #B8860B !important;
+      .a4-contract-sheet {
         box-shadow: none !important;
-        padding: 24px !important;
+        border: 1.5px solid #9A7B1C !important;
         margin: 0 !important;
-      }
-      .print-dark {
-        color: #111827 !important;
-      }
-      .print-gold {
-        color: #8A6508 !important;
-      }
-      .print-panel {
-        background: #F9FAFB !important;
-        border-color: #D1D5DB !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
     }
   </style>
@@ -101,7 +100,7 @@
        TOP STUDIO HEADER BAR
   ========================================================== -->
   <header class="no-print sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-3 group">
         <svg viewBox="0 0 80 80" class="w-10 h-10 shrink-0 transition-transform duration-500 group-hover:rotate-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -122,17 +121,17 @@
         </svg>
         <div>
           <span class="block font-display text-sm sm:text-base font-bold tracking-[0.2em] text-ivory">LUMINA VISUALS</span>
-          <span class="block text-[10px] tracking-[0.22em] uppercase text-goldLight/85">Digital Agreement Portal</span>
+          <span id="headerSubtitle" class="block text-[10px] tracking-[0.22em] uppercase text-goldLight/85">Agreement &amp; Partner Portal</span>
         </div>
       </a>
 
       <div class="flex items-center gap-2.5">
         <button
-          id="lockStudioBtn"
+          id="headerLogoutBtn"
           type="button"
           class="hidden px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-400/40 text-xs font-semibold text-red-300 hover:bg-red-500/25 transition-all cursor-pointer"
         >
-          Lock Studio
+          Logout
         </button>
         <a
           href="index.html"
@@ -148,873 +147,1720 @@
   <div id="toastBanner" class="no-print hidden fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl bg-charcoal border border-gold text-xs sm:text-sm font-semibold text-goldLight shadow-2xl"></div>
 
   <!-- =========================================================
-       VIEW 1: STUDIO ACCESS PORTAL (LOGIN GATE FOR ADMIN)
+       MODE 1: CLIENT E-SIGN MODE (?mode=client&...)
   ========================================================== -->
-  <section id="loginGateView" class="hidden py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-md mx-auto rounded-3xl bg-charcoal border border-gold/40 p-7 sm:p-9 gold-glow space-y-6">
-      <div class="text-center space-y-2">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-obsidian border border-gold/45 flex items-center justify-center text-gold">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-          </svg>
-        </div>
-        <span class="block font-display text-[11px] uppercase tracking-[0.28em] text-gold">Authorized Access Only</span>
-        <h1 class="font-display text-2xl font-bold text-ivory">Studio Access Portal</h1>
-        <p class="text-xs text-warmGrey">
-          Sign in with your studio credentials to generate and lock client booking agreements.
-        </p>
-      </div>
-
-      <form id="studioLoginForm" class="space-y-4">
-        <div>
-          <label for="loginUsername" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
-            Studio Username
-          </label>
-          <input
-            id="loginUsername"
-            type="text"
-            autocomplete="username"
-            required
-            placeholder="Enter studio username"
-            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
-          />
-        </div>
-
-        <div>
-          <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
-            Studio Password
-          </label>
-          <div class="relative">
-            <input
-              id="loginPassword"
-              type="password"
-              autocomplete="current-password"
-              required
-              placeholder="Enter studio password"
-              class="w-full pl-4 pr-12 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
-            />
-            <button
-              id="togglePwdVisibilityBtn"
-              type="button"
-              aria-label="Toggle password visibility"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-warmGrey hover:text-goldLight cursor-pointer"
-            >
-              <svg id="eyeOpenSvg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <svg id="eyeClosedSvg" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div id="loginErrorMsg" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300 text-center">
-          Invalid studio username or password. Please try again.
-        </div>
-
-        <button
-          type="submit"
-          class="w-full py-3.5 px-6 rounded-xl bg-gold-gradient text-obsidian font-display font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-gold/25 cursor-pointer"
-        >
-          Unlock Studio Agreement Generator
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       VIEW 2: STUDIO AGREEMENT GENERATOR (ADMIN WORKSPACE)
-  ========================================================== -->
-  <section id="studioGeneratorView" class="hidden py-10 sm:py-14 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto space-y-8">
-      <div class="rounded-3xl bg-charcoal border border-gold/40 p-6 sm:p-9 gold-glow space-y-7">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10">
-          <div>
-            <span class="font-display text-xs uppercase tracking-[0.28em] text-gold">Studio Control Desk</span>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold text-ivory mt-1">Studio Agreement Generator</h1>
-          </div>
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-xs font-medium text-emerald-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Authenticated: bhavishya.xt
-          </span>
-        </div>
-
-        <!-- Quick Package Presets -->
-        <div class="space-y-2.5">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-goldLight">Quick-Fill Package Presets</span>
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              class="preset-pill px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 hover:border-gold text-xs font-medium text-ivory/90 transition-all cursor-pointer"
-              data-event="Birthday / Anniversary"
-              data-pkg="Intimate Celebration Pack — 1 Candid/Traditional Photographer, Unlimited HD Photos, 1 Cinematic Reel, Cloud Gallery"
-              data-total="4899"
-              data-advance="2000"
-            >
-              Intimate Event (₹4,899)
-            </button>
-            <button
-              type="button"
-              class="preset-pill px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 hover:border-gold text-xs font-medium text-ivory/90 transition-all cursor-pointer"
-              data-event="Wedding"
-              data-pkg="Silver Wedding Combo (1-2 Days) — Traditional Photo + Video, Candid Highlights, 12x36 Karizma Album (25 Sheets), Full Video + Teaser Reel"
-              data-total="24499"
-              data-advance="9800"
-            >
-              Silver Combo (₹24,499)
-            </button>
-            <button
-              type="button"
-              class="preset-pill px-3.5 py-2 rounded-xl bg-obsidian border border-gold/45 hover:border-gold text-xs font-semibold text-goldLight transition-all cursor-pointer"
-              data-event="Wedding"
-              data-pkg="Gold Cinema Combo (2-3 Days) — Candid + Traditional Photo & Cinema Video, 4K Aerial Drone, 12x36 Luxury Karizma Album (35 Sheets), Wedding Film + 3 Reels"
-              data-total="36999"
-              data-advance="14800"
-            >
-              Gold Combo (₹36,999)
-            </button>
-            <button
-              type="button"
-              class="preset-pill px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 hover:border-gold text-xs font-medium text-ivory/90 transition-all cursor-pointer"
-              data-event="Wedding"
-              data-pkg="Royal Platinum Mega Combo (All Functions) — Haldi, Mehendi, Tilak, Wedding & Reception Full Crew, 4K Drone, Same-Day Reel, 12x36 Velvet Karizma Album (50 Sheets) + Mini Book, Full Film"
-              data-total="52499"
-              data-advance="21000"
-            >
-              Royal Platinum (₹52,499)
-            </button>
-          </div>
-        </div>
-
-        <!-- Generator Form Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div>
-            <label for="genBookingId" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Booking ID</label>
-            <input id="genBookingId" type="text" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/40 text-sm font-mono text-goldLight focus:outline-none focus:border-gold" />
-          </div>
-
-          <div>
-            <label for="genClientName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Client Full Name *</label>
-            <input id="genClientName" type="text" placeholder="e.g. Rohan Sharma & Anjali" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
-          </div>
-
-          <div>
-            <label for="genClientPhone" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Client WhatsApp Number (10 Digits)</label>
-            <input id="genClientPhone" type="tel" maxlength="15" placeholder="e.g. 9876543210" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
-          </div>
-
-          <div>
-            <label for="genEventType" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Event Type</label>
-            <select id="genEventType" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold">
-              <option value="Wedding" selected>Wedding</option>
-              <option value="Ring Ceremony">Ring Ceremony</option>
-              <option value="Tilak">Tilak</option>
-              <option value="Pre-Wedding">Pre-Wedding</option>
-              <option value="Birthday / Anniversary">Birthday / Anniversary</option>
-              <option value="Custom Event">Custom Event</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="genEventDate" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Event Date(s)</label>
-            <input id="genEventDate" type="text" placeholder="e.g. 12–14 Dec 2026" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
-          </div>
-
-          <div>
-            <label for="genVenue" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Venue / City</label>
-            <input id="genVenue" type="text" placeholder="Darbhanga, Bihar" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
-          </div>
-
-          <div class="sm:col-span-2 lg:col-span-3">
-            <label for="genPackageDetails" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Selected Package &amp; Key Deliverables</label>
-            <textarea id="genPackageDetails" rows="2" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold">Gold Cinema Combo (2-3 Days) — Candid + Traditional Photo &amp; Cinema Video, 4K Aerial Drone, 12x36 Luxury Karizma Album (35 Sheets), Wedding Film + 3 Reels</textarea>
-          </div>
-
-          <div>
-            <label for="genTotalAmount" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Total Package Amount (₹)</label>
-            <input id="genTotalAmount" type="number" min="0" value="36999" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-sm font-bold text-goldLight focus:outline-none focus:border-gold" />
-          </div>
-
-          <div>
-            <label for="genAdvancePaid" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Booking Advance (₹)</label>
-            <input id="genAdvancePaid" type="number" min="0" value="14800" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-warmGrey mb-1.5">Auto-Calculated Balance Due</label>
-            <div id="genBalanceDisplay" class="w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-white/10 text-sm font-display font-bold text-emerald-400">
-              ₹22,199
-            </div>
-          </div>
-
-          <div>
-            <label for="genReferralCode" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Referral Code (Optional)</label>
-            <input id="genReferralCode" type="text" placeholder="e.g. NONE or CODE10" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase placeholder:normal-case placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
-          </div>
-
-          <div class="sm:col-span-2">
-            <label for="genSpecialNotes" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Special Notes / Add-ons (Optional)</label>
-            <input id="genSpecialNotes" type="text" placeholder="e.g. Same-day Haldi reel included; Baraat drone coverage" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
-          </div>
-        </div>
-
-        <!-- Primary & Secondary Studio Actions -->
-        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row flex-wrap gap-3.5">
-          <button
-            id="sendClientWaLinkBtn"
-            type="button"
-            class="flex-1 py-4 px-6 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-gold text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-emerald-950/50 cursor-pointer flex items-center justify-center gap-2.5"
-          >
-            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>Send Client Agreement Link on WhatsApp</span>
-          </button>
-
-          <button
-            id="copyClientLinkBtn"
-            type="button"
-            class="py-4 px-5 rounded-xl bg-surface border border-gold/45 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-          >
-            Copy Client Link
-          </button>
-
-          <button
-            id="previewClientViewBtn"
-            type="button"
-            class="py-4 px-5 rounded-xl bg-obsidian border border-white/15 text-ivory/90 font-semibold text-xs uppercase tracking-wider hover:border-gold/50 transition-all cursor-pointer"
-          >
-            Preview Client View &nearr;
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       VIEW 3: CLIENT E-SIGN MODE (?mode=client — READ-ONLY CONTRACT)
-  ========================================================== -->
-  <section id="clientEsignView" class="hidden py-8 sm:py-14 px-4 sm:px-6">
+  <section id="clientEsignSection" class="hidden py-8 sm:py-12 px-4 sm:px-6">
     <div class="max-w-4xl mx-auto space-y-6">
-      <!-- Verified Read-Only Top Pill -->
-      <div class="no-print flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-charcoal border border-gold/40">
+      <!-- Verified Client Read-Only Banner -->
+      <div id="clientModeTopNotice" class="no-print flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-charcoal border border-gold/40">
         <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-goldLight">
           <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
-          <span>VERIFIED CLIENT AGREEMENT — READ ONLY</span>
+          <span>Official Client Booking Agreement &bull; Read-Only</span>
         </div>
-        <span class="text-[11px] text-warmGrey">Locked &amp; Issued by Lumina Visuals</span>
+        <span class="text-[11px] text-warmGrey">Review details &amp; draw signature below to download PDF</span>
       </div>
 
-      <!-- Main Printable Contract Document -->
-      <article id="clientContractCard" class="rounded-3xl bg-charcoal border border-gold/45 p-6 sm:p-10 lg:p-12 gold-glow space-y-8">
-        <!-- Studio Letterhead -->
+      <!-- STEP A: Dark Luxury Review & Signature Pad Card (Before Signing) -->
+      <div id="clientReviewCard" class="rounded-3xl bg-charcoal border border-gold/45 p-6 sm:p-10 gold-glow space-y-7">
+        <!-- Studio Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gold/30">
           <div>
-            <span class="font-display text-xs uppercase tracking-[0.28em] text-gold print-gold">Official Booking Contract</span>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold text-ivory print-dark mt-1">LUMINA VISUALS</h1>
-            <p class="text-xs text-warmGrey print-dark mt-0.5">Films &amp; Photography &bull; Darbhanga, Bihar, India &bull; luminavisuals.studio@gmail.com</p>
+            <span class="font-display text-xs uppercase tracking-[0.28em] text-gold">Digital Booking Contract</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-ivory mt-1">LUMINA VISUALS</h1>
+            <p class="text-xs text-warmGrey mt-0.5">Wedding Photography &amp; Cinematic Films &bull; Darbhanga, Bihar</p>
           </div>
           <div class="sm:text-right space-y-1">
-            <span id="cDispId" class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-xs font-mono font-bold text-goldLight print-gold">
+            <span id="cViewAgreementId" class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/45 text-xs font-mono font-bold text-goldLight">
               LV-2026-0001
             </span>
-            <p id="cDispCreated" class="text-xs text-warmGrey print-dark">Issued Today</p>
+            <p id="cViewIssuedDate" class="text-xs text-warmGrey">Issued Today</p>
           </div>
         </div>
 
-        <!-- Structured Client & Event Details Table/Grid -->
-        <div class="rounded-2xl bg-obsidian border border-white/10 print-panel overflow-hidden">
+        <!-- Client & Event Details Grid -->
+        <div class="rounded-2xl bg-obsidian border border-white/10 overflow-hidden">
           <div class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            <div class="p-4 sm:p-5 space-y-3.5">
+            <div class="p-4 sm:p-5 space-y-3">
               <div>
-                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Client Name</span>
-                <strong id="cDispName" class="text-base text-ivory print-dark">Valued Client</strong>
+                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Client Full Name</span>
+                <strong id="cViewClientName" class="text-base text-ivory">Valued Client</strong>
               </div>
               <div>
-                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Client Contact</span>
-                <strong id="cDispPhone" class="text-sm text-ivory print-dark">Registered Mobile</strong>
+                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Client Phone / WhatsApp</span>
+                <strong id="cViewClientPhone" class="text-sm text-ivory">Registered Number</strong>
               </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Referral Code</span>
-                <strong id="cDispCode" class="text-sm text-goldLight print-gold">None</strong>
+              <div id="cViewRefRow" class="hidden">
+                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Applied Referral Code</span>
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                  <span id="cViewRefCode" class="px-2.5 py-0.5 rounded bg-gold/20 border border-gold/45 text-xs font-mono font-bold text-goldLight">CODE10</span>
+                  <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-[11px] font-semibold text-emerald-300">
+                    +1 Extra Cinematic Reel &amp; +20 Edited Photos FREE
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div class="p-4 sm:p-5 space-y-3.5">
+            <div class="p-4 sm:p-5 space-y-3">
               <div>
                 <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Event Type</span>
-                <strong id="cDispEvent" class="text-base text-ivory print-dark">Wedding</strong>
+                <strong id="cViewEventType" class="text-base text-ivory">Wedding</strong>
               </div>
               <div>
                 <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Event Date(s)</span>
-                <strong id="cDispDate" class="text-sm text-ivory print-dark">As Scheduled</strong>
+                <strong id="cViewEventDate" class="text-sm text-ivory">As Scheduled</strong>
               </div>
               <div>
-                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Venue / City</span>
-                <strong id="cDispVenue" class="text-sm text-ivory print-dark">Darbhanga, Bihar</strong>
+                <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Event Venue / City</span>
+                <strong id="cViewVenue" class="text-sm text-ivory">Darbhanga, Bihar</strong>
               </div>
             </div>
           </div>
 
-          <div class="p-4 sm:p-5 border-t border-white/10 space-y-3">
-            <div>
-              <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Selected Package &amp; Key Deliverables</span>
-              <p id="cDispPkg" class="text-sm font-semibold text-ivory print-dark mt-1 leading-relaxed"></p>
-            </div>
-            <div id="cNotesWrapper" class="hidden pt-2 border-t border-white/10">
-              <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Special Notes / Add-ons</span>
-              <p id="cDispNotes" class="text-xs sm:text-sm text-goldLight print-gold mt-0.5"></p>
-            </div>
+          <div class="p-4 sm:p-5 border-t border-white/10">
+            <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Selected Package &amp; Deliverables</span>
+            <p id="cViewPackageName" class="text-sm font-semibold text-ivory mt-1 leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- Financial Investment Breakdown -->
-        <div class="space-y-3">
-          <h2 class="font-display text-sm uppercase tracking-widest text-goldLight print-gold">Investment &amp; Payment Schedule</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-obsidian border border-gold/40 print-panel">
-              <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Total Package Amount</span>
-              <strong id="cDispTotal" class="font-display text-2xl font-bold text-goldLight print-gold">₹0</strong>
-            </div>
-            <div class="p-4 rounded-2xl bg-obsidian border border-white/10 print-panel">
-              <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Booking Advance (40% Slot Lock)</span>
-              <strong id="cDispAdvance" class="font-display text-2xl font-bold text-ivory print-dark">₹0</strong>
-            </div>
-            <div class="p-4 rounded-2xl bg-obsidian border border-emerald-500/35 print-panel">
-              <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Balance Due (On / Before Event Day)</span>
-              <strong id="cDispBalance" class="font-display text-2xl font-bold text-emerald-400 print-dark">₹0</strong>
-            </div>
+        <!-- Financial Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-obsidian border border-gold/45">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Net Package Amount</span>
+            <strong id="cViewNetAmount" class="font-display text-2xl font-bold text-goldLight">₹0</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Booking Advance (40%)</span>
+            <strong id="cViewAdvanceAmount" class="font-display text-2xl font-bold text-ivory">₹0</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian border border-emerald-500/35">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Balance Due (60%)</span>
+            <strong id="cViewBalanceAmount" class="font-display text-2xl font-bold text-emerald-400">₹0</strong>
           </div>
         </div>
 
-        <!-- Terms & Conditions -->
-        <div class="space-y-2.5 text-xs sm:text-sm text-ivory/85 print-dark leading-relaxed">
-          <h2 class="font-display text-sm uppercase tracking-widest text-goldLight print-gold">Terms &amp; Conditions</h2>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Booking Confirmation:</strong> Dates are reserved exclusively upon receipt of the 40% booking advance and digital signature on this agreement.</li>
-            <li><strong>Balance Payment:</strong> The remaining 60% balance is payable on or before the main event day.</li>
-            <li><strong>Delivery Timelines:</strong> Edited digital photos &amp; highlight reels are delivered within 15–20 working days; full 4K cinematic wedding films and handcrafted 12x36 Karizma albums are delivered within 35–45 working days post photo selection.</li>
-            <li><strong>Raw Footage &amp; Rescheduling:</strong> Safe raw data backups are maintained until final delivery. Any event date rescheduling is subject to crew availability and must be intimated at least 15 days in advance; booking advance is non-refundable upon cancellation.</li>
-            <li><strong>Jurisdiction:</strong> All bookings and agreements are governed under the jurisdiction of Darbhanga, Bihar.</li>
+        <!-- Studio Terms -->
+        <div class="space-y-2 text-xs sm:text-sm text-ivory/85 leading-relaxed">
+          <h2 class="font-display text-xs uppercase tracking-widest text-goldLight">Studio Terms &amp; Deliverables Commitment</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-warmGrey">
+            <li><strong class="text-ivory">Slot Reservation:</strong> Event dates are locked exclusively upon digital signature and receipt of the 40% booking advance.</li>
+            <li><strong class="text-ivory">Balance Settlement:</strong> Remaining 60% balance is payable on or before the main celebration day.</li>
+            <li><strong class="text-ivory">Delivery Schedule:</strong> Highlight reels &amp; curated digital photos are delivered within 15–20 working days; full 4K cinematic films and 12x36 Karizma albums within 35–45 working days post selection.</li>
+            <li><strong class="text-ivory">Rescheduling &amp; Jurisdiction:</strong> Rescheduling requires 15 days prior notice subject to crew availability; booking advance is non-refundable upon cancellation. Governed under Darbhanga, Bihar jurisdiction.</li>
           </ul>
         </div>
 
-        <!-- Dual Signature Section -->
+        <!-- Dual Signature Area -->
         <div class="pt-6 border-t border-gold/30 grid md:grid-cols-2 gap-8 items-start">
-          <!-- Left Box: Authorized Studio Signatory -->
+          <!-- Pre-Rendered Studio Signature -->
           <div class="space-y-2.5">
-            <span class="block text-xs font-semibold uppercase tracking-wider text-goldLight print-gold">
-              Authorized Signatory — Lumina Visuals
+            <span class="block text-xs font-semibold uppercase tracking-wider text-goldLight">
+              Authorized Studio Signature
             </span>
-            <div class="relative h-36 rounded-2xl bg-obsidian border border-gold/35 print-panel p-4 flex flex-col items-center justify-center overflow-hidden">
-              <!-- Official Circular Gold Seal -->
-              <svg viewBox="0 0 80 80" class="absolute right-3 bottom-3 w-14 h-14 opacity-30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="40" cy="40" r="36" stroke="#D4AF37" stroke-width="2" stroke-dasharray="3 2" />
-                <circle cx="40" cy="40" r="28" stroke="#D4AF37" stroke-width="1.2" />
-                <text x="40" y="44" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-weight="800" font-size="14">LV</text>
-              </svg>
-              <span class="font-script text-4xl sm:text-5xl text-goldLight print-gold select-none">Bhavishya Raj</span>
-              <span class="text-[11px] text-warmGrey print-dark mt-1">Founder, Lumina Visuals &bull; Darbhanga</span>
+            <div class="relative h-36 rounded-2xl bg-obsidian border border-gold/35 p-4 flex flex-col items-center justify-center overflow-hidden">
+              <img id="cViewStudioSigImg" alt="Studio Authorized Signature" class="hidden max-h-24 object-contain" />
+              <div id="cViewStudioSigDefault" class="text-center">
+                <span class="font-script text-4xl text-goldLight select-none">Bhavishya Raj</span>
+                <span class="block text-[11px] text-warmGrey mt-1">Founder, Lumina Visuals &bull; Darbhanga</span>
+              </div>
             </div>
           </div>
 
-          <!-- Right Box: Interactive Client Digital Signature Pad -->
+          <!-- Interactive Client Signature Pad -->
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-goldLight print-gold">
-                Client Digital Signature <span class="text-red-400">*</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-goldLight">
+                Your Digital Signature <span class="text-red-400">*</span>
               </span>
-              <button
-                id="clearClientSigBtn"
-                type="button"
-                class="no-print text-xs text-warmGrey hover:text-goldLight underline cursor-pointer"
-              >
+              <button id="cClearSigBtn" type="button" class="text-xs text-warmGrey hover:text-goldLight underline cursor-pointer">
                 Clear Signature
               </button>
             </div>
 
             <div class="relative">
               <canvas
-                id="clientSignatureCanvas"
+                id="cSigCanvas"
                 width="440"
                 height="144"
-                class="sig-pad w-full h-36 rounded-2xl bg-obsidian border-2 border-dashed border-gold/55 print-panel"
+                class="sig-pad w-full h-36 rounded-2xl bg-obsidian border-2 border-dashed border-gold/55"
               ></canvas>
-              <span id="sigPadPlaceholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-warmGrey/45">
-                Draw your signature here (Finger or Mouse)
+              <span id="cSigPlaceholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-warmGrey/50">
+                Sign here with your finger or mouse
               </span>
             </div>
 
-            <!-- Confirmation Controls (Hidden once locked, or printed cleanly) -->
-            <div id="clientSignControls" class="no-print space-y-3.5 pt-1">
-              <label class="flex items-start gap-2.5 text-xs text-ivory/90 cursor-pointer">
-                <input id="clientTermsCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D4AF37] rounded shrink-0" />
-                <span>I confirm all package details above are accurate and agree to the Lumina Visuals booking terms.</span>
-              </label>
+            <label class="flex items-start gap-2.5 text-xs text-ivory/90 cursor-pointer pt-1">
+              <input id="cConsentCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D4AF37] rounded shrink-0" />
+              <span>I verify that all package &amp; payment details above are accurate and agree to the Lumina Visuals booking contract.</span>
+            </label>
 
-              <div id="clientSignError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300"></div>
+            <div id="cSignErrorBox" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300"></div>
 
-              <button
-                id="confirmSendWhatsappBtn"
-                type="button"
-                class="w-full py-4 px-5 rounded-xl bg-gold-gradient text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-gold/25 cursor-pointer flex items-center justify-center gap-2.5"
-              >
-                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                <span>Confirm &amp; Send Signed Agreement on WhatsApp</span>
-              </button>
-            </div>
-
-            <!-- Signed & Verified Status Banner + Secondary Email / Print Buttons -->
-            <div id="signedVerifiedBanner" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/45 space-y-3">
-              <div class="flex items-center gap-2 text-emerald-300 font-display font-bold text-xs uppercase tracking-wider">
-                <span class="w-5 h-5 rounded-full bg-emerald-400/20 flex items-center justify-center">&#10003;</span>
-                <span>SIGNED &amp; VERIFIED</span>
-              </div>
-              <div class="text-[11px] font-mono text-ivory/90 print-dark space-y-0.5">
-                <p id="signedTimeDisplay"></p>
-                <p id="signedHashDisplay" class="text-goldLight print-gold"></p>
-              </div>
-              <div class="no-print grid grid-cols-2 gap-2 pt-1">
-                <a
-                  id="sendSignedEmailLink"
-                  href="mailto:luminavisuals.studio@gmail.com"
-                  class="py-2.5 px-3 rounded-xl bg-surface border border-gold/40 text-center text-xs font-semibold text-goldLight hover:bg-gold hover:text-obsidian transition-all"
-                >
-                  Send Signed Copy via Email
-                </a>
-                <button
-                  id="savePrintPdfBtn"
-                  type="button"
-                  class="py-2.5 px-3 rounded-xl bg-obsidian border border-white/20 text-xs font-semibold text-ivory hover:border-gold transition-all cursor-pointer"
-                >
-                  Save / Print PDF
-                </button>
-              </div>
-            </div>
+            <button
+              id="signAndDownloadPdfBtn"
+              type="button"
+              class="w-full py-4 px-5 rounded-xl bg-gold-gradient text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-gold/25 cursor-pointer flex items-center justify-center gap-2.5"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>Sign Agreement &amp; Download Official PDF</span>
+            </button>
           </div>
         </div>
-      </article>
+      </div>
+
+      <!-- STEP B: Formal A4 Printable Luxury Contract Sheet (Shown Immediately After Signing) -->
+      <div id="clientSignedSuccessWrapper" class="hidden space-y-6">
+        <!-- Action Bar Above A4 PDF Sheet -->
+        <div class="no-print rounded-2xl bg-charcoal border border-emerald-400/45 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-bold text-lg shrink-0">&#10003;</span>
+            <div>
+              <h2 class="font-display text-base font-bold text-goldLight">Agreement Digitally Signed &amp; Synced Live!</h2>
+              <p class="text-xs text-warmGrey">Your official A4 PDF contract has been generated and downloaded to your device.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button
+              id="downloadPdfAgainBtn"
+              type="button"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+            >
+              Download PDF Again
+            </button>
+            <button
+              id="printSavePdfBtn"
+              type="button"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-surface border border-gold/45 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+            >
+              Print / Save as PDF
+            </button>
+            <a
+              id="notifyStudioWhatsappBtn"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all"
+            >
+              Notify Lumina Visuals on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Crisp A4 Ivory/White Paper Contract Sheet (Target for html2pdf.js) -->
+        <div id="a4ContractRenderTarget" class="a4-contract-sheet rounded-2xl p-7 sm:p-11 space-y-6">
+          <!-- A4 Letterhead -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-2 border-[#D4AF37]">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full border-2 border-[#AA822B] bg-[#070709] flex items-center justify-center shrink-0">
+                <span class="font-display font-extrabold text-lg text-[#F3E5AB]">LV</span>
+              </div>
+              <div>
+                <span class="block font-display text-[10px] uppercase tracking-[0.28em] text-[#9A7B1C]">Official Client Service Agreement</span>
+                <h2 class="font-display text-2xl font-bold text-[#111827] tracking-wider">LUMINA VISUALS</h2>
+                <p class="text-[11px] text-[#4B5563]">Wedding Photography &amp; Cinematic Films &bull; Darbhanga, Bihar, India</p>
+              </div>
+            </div>
+
+            <div class="sm:text-right space-y-1">
+              <span id="a4AgreementId" class="inline-block px-3 py-1 rounded bg-[#FDF6E2] border border-[#D4AF37] font-mono text-xs font-bold text-[#8A6508]">
+                LV-2026-0001
+              </span>
+              <p id="a4SignedDate" class="text-[11px] text-[#4B5563]">Signed Date</p>
+            </div>
+          </div>
+
+          <!-- A4 Client & Event Details Table -->
+          <div class="rounded-xl border border-[#D1D5DB] overflow-hidden text-xs">
+            <div class="grid grid-cols-2 divide-x divide-[#D1D5DB] bg-[#F8F6F0]">
+              <div class="p-3.5 space-y-2">
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Client Name</span>
+                  <strong id="a4ClientName" class="text-sm text-[#111827]"></strong>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Contact Number</span>
+                  <strong id="a4ClientPhone" class="text-xs text-[#111827]"></strong>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Referral Code &amp; Bonus</span>
+                  <strong id="a4ReferralInfo" class="text-xs text-[#8A6508]">None</strong>
+                </div>
+              </div>
+
+              <div class="p-3.5 space-y-2">
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Event Type</span>
+                  <strong id="a4EventType" class="text-sm text-[#111827]"></strong>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Event Date(s)</span>
+                  <strong id="a4EventDate" class="text-xs text-[#111827]"></strong>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Venue / City</span>
+                  <strong id="a4Venue" class="text-xs text-[#111827]"></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 border-t border-[#D1D5DB] bg-white">
+              <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Selected Package &amp; Key Deliverables</span>
+              <p id="a4PackageName" class="text-xs font-semibold text-[#111827] mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- A4 Financial Summary -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-[#FDF6E2] border border-[#D4AF37]">
+              <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Total Net Package</span>
+              <strong id="a4NetAmount" class="font-display text-lg font-bold text-[#8A6508]">₹0</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB]">
+              <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Booking Advance (40%)</span>
+              <strong id="a4AdvanceAmount" class="font-display text-lg font-bold text-[#111827]">₹0</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#ECFDF5] border border-[#6EE7B7]">
+              <span class="block text-[9px] uppercase tracking-wider text-[#6B7280]">Balance Due (60%)</span>
+              <strong id="a4BalanceAmount" class="font-display text-lg font-bold text-[#065F46]">₹0</strong>
+            </div>
+          </div>
+
+          <!-- A4 Terms & Conditions -->
+          <div class="space-y-1.5 text-[11px] text-[#374151] leading-relaxed">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#8A6508]">Agreed Terms &amp; Conditions</h3>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Slot Confirmation:</strong> Event dates are exclusively locked upon receipt of the 40% booking advance and digital signature on this contract.</li>
+              <li><strong>Balance Payment:</strong> The remaining 60% balance is payable on or before the main celebration day.</li>
+              <li><strong>Delivery Timelines:</strong> Highlight reels &amp; curated digital photos are delivered within 15–20 working days; full 4K cinematic films and 12x36 Karizma albums within 35–45 working days post photo selection.</li>
+              <li><strong>Rescheduling &amp; Jurisdiction:</strong> Rescheduling requires 15 days prior notice subject to crew availability; booking advance is non-refundable upon cancellation. Governed under Darbhanga, Bihar jurisdiction.</li>
+            </ul>
+          </div>
+
+          <!-- A4 Side-by-Side Signatures & Gold Verification Seal -->
+          <div class="pt-4 border-t border-[#D1D5DB] grid grid-cols-2 gap-6 items-end">
+            <div>
+              <div class="h-24 rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] p-2 flex flex-col items-center justify-center">
+                <img id="a4StudioSigImg" alt="Studio Signature" class="hidden max-h-16 object-contain" />
+                <span id="a4StudioSigFallback" class="font-script text-3xl text-[#111827]">Bhavishya Raj</span>
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#374151] mt-1.5">Authorized Signatory — Lumina Visuals</p>
+            </div>
+
+            <div>
+              <div class="h-24 rounded-xl border border-[#D4AF37] bg-white p-2 flex items-center justify-center">
+                <img id="a4ClientSigImg" alt="Client Digital Signature" class="max-h-20 object-contain" />
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#374151] mt-1.5">Digitally Signed By Client</p>
+            </div>
+          </div>
+
+          <!-- Gold Digital Verification Footer Seal -->
+          <div class="pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#4B5563]">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#FDF6E2] border border-[#D4AF37] font-bold text-[#8A6508]">
+              &#10003; DIGITALLY SIGNED &amp; VERIFIED
+            </span>
+            <span id="a4VerificationHash">HASH: LV-VERIFIED</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- =========================================================
-       MAIN JAVASCRIPT: STUDIO_CONFIG, TWO-MODE ROUTING & E-SIGN
+       MODE 2: DUAL ACCESS GATE (STUDIO ADMIN vs CREATOR PARTNER)
+  ========================================================== -->
+  <section id="accessGateSection" class="hidden py-14 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-md mx-auto rounded-3xl bg-charcoal border border-gold/40 p-7 sm:p-9 gold-glow space-y-6">
+      <div class="text-center space-y-2">
+        <span class="font-display text-[11px] uppercase tracking-[0.28em] text-gold">Lumina Visuals Portal</span>
+        <h1 class="font-display text-2xl font-bold text-ivory">Sign In To Dashboard</h1>
+        <p class="text-xs text-warmGrey">Select Studio Admin or Creator Partner access below.</p>
+      </div>
+
+      <!-- Two-Tab Switcher -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-obsidian border border-white/10">
+        <button
+          id="tabAdminLoginBtn"
+          type="button"
+          class="py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+        >
+          Studio Admin
+        </button>
+        <button
+          id="tabCreatorLoginBtn"
+          type="button"
+          class="py-2.5 rounded-xl text-warmGrey hover:text-ivory font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer"
+        >
+          Creator Partner
+        </button>
+      </div>
+
+      <!-- Form A: Studio Admin Login -->
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label for="adminUserInput" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+            Admin Username
+          </label>
+          <input
+            id="adminUserInput"
+            type="text"
+            required
+            placeholder="Enter admin username"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <label for="adminPassInput" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+            Admin Password
+          </label>
+          <input
+            id="adminPassInput"
+            type="password"
+            required
+            placeholder="Enter admin password"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+          />
+        </div>
+
+        <div id="adminLoginError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300 text-center">
+          Incorrect admin username or password.
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-gold-gradient text-obsidian font-display font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-gold/25 cursor-pointer"
+        >
+          Access Studio Dashboard
+        </button>
+      </form>
+
+      <!-- Form B: Creator Partner Login -->
+      <form id="creatorLoginForm" class="hidden space-y-4">
+        <div>
+          <label for="creatorCodeInput" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+            Your Referral / Partner Code
+          </label>
+          <input
+            id="creatorCodeInput"
+            type="text"
+            required
+            minlength="4"
+            placeholder="e.g. DARBHANGA10 or SHRUTI10"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase placeholder:normal-case placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <label for="creatorPasscodeInput" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+            Partner Portal Passcode
+          </label>
+          <input
+            id="creatorPasscodeInput"
+            type="password"
+            required
+            placeholder="Enter partner passcode"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+          />
+        </div>
+
+        <div id="creatorLoginError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300 text-center">
+          Invalid Referral Code (min 4 chars) or Partner Passcode.
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-gold-gradient text-obsidian font-display font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-gold/25 cursor-pointer"
+        >
+          View My Live Bookings &amp; Commission
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODE 3: STUDIO ADMIN DASHBOARD
+  ========================================================== -->
+  <section id="adminDashboardSection" class="hidden py-8 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <!-- Top Status & Sync Control Bar -->
+      <div class="rounded-3xl bg-charcoal border border-gold/35 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-ivory">Studio Admin Command Center</h1>
+            <span id="liveSyncStatusBadge" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 border border-amber-400/40 text-amber-300">
+              Local Browser Sync — Add Firebase URL for Live Multi-Device Sync
+            </span>
+          </div>
+          <p class="text-xs text-warmGrey mt-1">Manage live digitally signed agreements, track referral sources, and download official A4 PDFs.</p>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="refreshBookingsBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-obsidian border border-gold/45 text-xs font-semibold text-goldLight hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+          >
+            &#8635; Refresh Live Bookings
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <div class="flex flex-wrap gap-2.5 border-b border-white/10 pb-4">
+        <button
+          id="adminNavLiveTab"
+          type="button"
+          class="admin-subtab px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+          data-target="adminLiveBookingsPane"
+        >
+          1. Live Signed Bookings
+        </button>
+        <button
+          id="adminNavCreateTab"
+          type="button"
+          class="admin-subtab px-5 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer"
+          data-target="adminCreateAgreementPane"
+        >
+          2. Create &amp; Send Agreement
+        </button>
+        <button
+          id="adminNavGuideTab"
+          type="button"
+          class="admin-subtab px-5 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer"
+          data-target="adminGuidePane"
+        >
+          3. Creator Portal &amp; Live Sync Guide
+        </button>
+      </div>
+
+      <!-- TAB A: LIVE SIGNED BOOKINGS -->
+      <div id="adminLiveBookingsPane" class="space-y-6">
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
+            <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total Signed Bookings</span>
+            <strong id="kpiTotalBookings" class="font-display text-2xl sm:text-3xl font-bold text-ivory mt-1 block">0</strong>
+          </div>
+          <div class="rounded-2xl bg-charcoal border border-gold/35 p-5">
+            <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total Contract Value</span>
+            <strong id="kpiTotalValue" class="font-display text-2xl sm:text-3xl font-bold text-goldLight mt-1 block">₹0</strong>
+          </div>
+          <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
+            <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Referral Bookings</span>
+            <strong id="kpiReferralCount" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 block">0</strong>
+          </div>
+          <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
+            <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total 10% Commission</span>
+            <strong id="kpiTotalCommission" class="font-display text-2xl sm:text-3xl font-bold text-goldLight mt-1 block">₹0</strong>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="rounded-2xl bg-charcoal border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <label for="adminRefFilterSelect" class="text-xs font-semibold uppercase tracking-wider text-goldLight">Filter by Referral Code:</label>
+            <select id="adminRefFilterSelect" class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory focus:outline-none focus:border-gold">
+              <option value="ALL">All Bookings</option>
+              <option value="DIRECT">Direct (No Code)</option>
+            </select>
+          </div>
+          <span id="adminFilteredCountLabel" class="text-xs text-warmGrey">Showing 0 signed contracts</span>
+        </div>
+
+        <!-- Signed Bookings List Container -->
+        <div id="adminBookingsList" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- TAB B: CREATE & SEND AGREEMENT -->
+      <div id="adminCreateAgreementPane" class="hidden">
+        <div class="rounded-3xl bg-charcoal border border-gold/40 p-6 sm:p-9 gold-glow space-y-7">
+          <div class="border-b border-white/10 pb-4">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-ivory">Generate New Client Agreement Link</h2>
+            <p class="text-xs text-warmGrey mt-1">Fill in client details, draw your studio signature, and send the locked e-sign link on WhatsApp.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div>
+              <label for="newAgreementId" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Agreement ID</label>
+              <input id="newAgreementId" type="text" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/40 text-sm font-mono text-goldLight focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newClientName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Client Name *</label>
+              <input id="newClientName" type="text" placeholder="e.g. Rahul Kumar & Priya" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newClientPhone" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Client Phone / WhatsApp</label>
+              <input id="newClientPhone" type="tel" placeholder="e.g. 9876543210" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newEventType" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Event Type</label>
+              <select id="newEventType" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold">
+                <option value="Wedding" selected>Wedding</option>
+                <option value="Ring Ceremony / Tilak">Ring Ceremony / Tilak</option>
+                <option value="Pre-Wedding">Pre-Wedding</option>
+                <option value="Birthday / Anniversary">Birthday / Anniversary</option>
+                <option value="Custom Event">Custom Event</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="newEventDate" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Event Date(s)</label>
+              <input id="newEventDate" type="text" placeholder="e.g. 18–20 Dec 2026" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newVenue" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Venue / City</label>
+              <input id="newVenue" type="text" placeholder="Darbhanga, Bihar" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label for="newPackageName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Package Name &amp; Key Deliverables</label>
+              <input id="newPackageName" type="text" value="Gold Cinema Combo (2-3 Days) — Candid + Traditional Photo & Cinema, 4K Drone, 12x36 Karizma Album (35 Sheets)" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newNetAmount" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Net Amount (₹)</label>
+              <input id="newNetAmount" type="number" min="0" value="38499" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-sm font-bold text-goldLight focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newAdvanceAmount" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Advance Amount (40% Auto / Editable)</label>
+              <input id="newAdvanceAmount" type="number" min="0" value="15400" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="newReferralCode" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Referral / Partner Code (Optional)</label>
+              <input id="newReferralCode" type="text" placeholder="e.g. DARBHANGA10 or SHRUTI10" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase placeholder:normal-case placeholder:text-warmGrey/50 focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <!-- Studio Signature Pad -->
+          <div class="space-y-2.5 max-w-md">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-goldLight">Studio Authorized Signature (Optional — Pre-renders on Client Link)</label>
+              <button id="clearStudioSigBtn" type="button" class="text-xs text-warmGrey hover:text-goldLight underline cursor-pointer">Clear</button>
+            </div>
+            <div class="relative">
+              <canvas id="studioSigCanvas" width="360" height="110" class="sig-pad w-full h-28 rounded-2xl bg-obsidian border border-dashed border-gold/50"></canvas>
+              <span id="studioSigPlaceholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-warmGrey/45">
+                Draw Studio Signature (or leave blank for default Bhavishya Raj seal)
+              </span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3.5">
+            <button
+              id="generateSendWhatsappBtn"
+              type="button"
+              class="flex-1 py-4 px-6 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-gold text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl cursor-pointer"
+            >
+              Generate Client Link &amp; Send on WhatsApp
+            </button>
+            <button
+              id="copyGeneratedLinkBtn"
+              type="button"
+              class="py-4 px-6 rounded-xl bg-surface border border-gold/45 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+            >
+              Copy Client Link
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB C: CREATOR PORTAL & LIVE SYNC GUIDE -->
+      <div id="adminGuidePane" class="hidden grid lg:grid-cols-2 gap-6">
+        <!-- Creator Login Share Card -->
+        <div class="rounded-3xl bg-charcoal border border-gold/40 p-6 sm:p-8 space-y-4">
+          <span class="font-display text-xs uppercase tracking-widest text-gold">100% Creator Transparency</span>
+          <h3 class="font-display text-xl font-bold text-ivory">How Creators Check Their Live Bookings</h3>
+          <p class="text-xs sm:text-sm text-warmGrey leading-relaxed">
+            Share the exact instructions below with any influencer, makeup artist, or marriage hall partner. When they log in, they ONLY see bookings tied to their own Referral Code—with client surnames and phone numbers masked for privacy.
+          </p>
+          <div id="creatorShareBox" class="p-4 rounded-2xl bg-obsidian border border-white/10 text-xs font-mono text-ivory/90 whitespace-pre-wrap leading-relaxed"></div>
+          <button
+            id="copyCreatorInstructionsBtn"
+            type="button"
+            class="px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+          >
+            Copy Creator Login Message
+          </button>
+        </div>
+
+        <!-- Free Firebase Live Multi-Device Sync Guide -->
+        <div class="rounded-3xl bg-charcoal border border-white/15 p-6 sm:p-8 space-y-4">
+          <span class="font-display text-xs uppercase tracking-widest text-emerald-400">Cross-Device Real-Time Sync</span>
+          <h3 class="font-display text-xl font-bold text-ivory">Enable Live Cloud Sync (Free Firebase URL)</h3>
+          <p class="text-xs sm:text-sm text-warmGrey leading-relaxed">
+            Right now, signed agreements save to your browser's local storage automatically. To see agreements signed on a <strong class="text-ivory">client's phone</strong> appear live on <strong class="text-ivory">your phone &amp; creator dashboards</strong>:
+          </p>
+          <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-ivory/85">
+            <li>Open <strong>console.firebase.google.com</strong> &rarr; Create a free project (e.g. <code class="text-goldLight">lumina-visuals</code>).</li>
+            <li>Go to <strong>Build &rarr; Realtime Database &rarr; Create Database</strong> and start in <strong>Test Mode</strong>.</li>
+            <li>Copy your database URL (looks like <code class="text-goldLight">https://lumina-visuals-default-rtdb.firebaseio.com</code>).</li>
+            <li>Paste that URL inside <code class="text-goldLight">liveDbUrl: ""</code> at the bottom of <code class="text-goldLight">agreement.html</code> and commit on GitHub.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODE 4: CREATOR PARTNER DASHBOARD (READ-ONLY)
+  ========================================================== -->
+  <section id="creatorDashboardSection" class="hidden py-8 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <!-- Partner Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-[#1D170B] via-charcoal to-charcoal border border-gold/45 p-6 sm:p-8 gold-glow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="font-display text-xs uppercase tracking-[0.26em] text-gold">Official Referral Partner Portal</span>
+          <h1 id="creatorDashHeading" class="font-display text-2xl sm:text-3xl font-bold text-ivory mt-1">Partner Dashboard: CODE10</h1>
+          <p class="text-xs sm:text-sm text-warmGrey mt-1">
+            Live verified booking tracker &bull; You earn <strong class="text-goldLight">10% commission</strong> on every signed booking below (50% released on booking advance, 50% on event day).
+          </p>
+        </div>
+        <button
+          id="creatorRefreshBtn"
+          type="button"
+          class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-obsidian border border-gold/45 text-xs font-semibold text-goldLight hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+        >
+          &#8635; Refresh Status
+        </button>
+      </div>
+
+      <!-- Creator KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
+          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Confirmed Bookings via Your Code</span>
+          <strong id="creatorKpiCount" class="font-display text-3xl font-bold text-ivory mt-1 block">0</strong>
+        </div>
+        <div class="rounded-2xl bg-charcoal border border-gold/45 p-5">
+          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total 10% Commission Earned</span>
+          <strong id="creatorKpiEarned" class="font-display text-3xl font-bold text-goldLight mt-1 block">₹0</strong>
+        </div>
+        <div class="rounded-2xl bg-charcoal border border-emerald-500/35 p-5">
+          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Payout Status Summary</span>
+          <strong id="creatorKpiStatus" class="font-display text-base sm:text-lg font-bold text-emerald-400 mt-2 block">No Bookings Yet</strong>
+        </div>
+      </div>
+
+      <!-- Creator Read-Only Bookings List -->
+      <div id="creatorBookingsContainer" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Offscreen Container for On-Demand Admin PDF Downloads -->
+  <div class="fixed -left-[9999px] top-0 pointer-events-none" aria-hidden="true">
+    <div id="adminPdfRenderHost" class="a4-contract-sheet p-10 w-[760px] space-y-5"></div>
+  </div>
+
+  <!-- =========================================================
+       MAIN JAVASCRIPT: STUDIO_CONFIG, CLOUD/LOCAL DB, PDF & DASHBOARDS
   ========================================================== -->
   <script>
-    // =========================================================
-    // STUDIO CONFIGURATION (Edit WhatsApp Number Here)
-    // =========================================================
     const STUDIO_CONFIG = {
-      whatsappNumber: "91XXXXXXXXXX",
-      studioEmail: "luminavisuals.studio@gmail.com",
       studioName: "Lumina Visuals",
-      studioLocation: "Darbhanga, Bihar, India",
+      whatsappNumber: "91XXXXXXXXXX",
       adminUser: "bhavishya.xt",
-      adminPass: "Bhavishya01"
+      adminPass: "Bhavishya01",
+      creatorPasscode: "LUMINA10",
+      liveDbUrl: "" // Optional Firebase Realtime Database URL e.g. "https://your-project-default-rtdb.firebaseio.com"
     };
 
     document.addEventListener("DOMContentLoaded", () => {
-      const SESSION_AUTH_KEY = "lv_studio_auth";
-      const formatINR = (num) => "₹" + Math.round(Number(num || 0)).toLocaleString("en-IN");
+      const STORAGE_BOOKINGS_KEY = "lv_signed_bookings_v1";
+      const SESSION_ROLE_KEY = "lv_portal_role";
+      const SESSION_CREATOR_CODE_KEY = "lv_portal_creator_code";
+
+      const formatINR = (val) => "₹" + Math.round(Number(val || 0)).toLocaleString("en-IN");
 
       function showToast(msg) {
-        const toast = document.getElementById("toastBanner");
-        toast.textContent = msg;
-        toast.classList.remove("hidden");
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+        const el = document.getElementById("toastBanner");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(window.__lvToastTimer);
+        window.__lvToastTimer = setTimeout(() => el.classList.add("hidden"), 3800);
       }
 
-      // Build clean WhatsApp URL (safely falls back to wa.me/?text= if placeholder 'X' remains)
-      function buildWhatsAppUrl(messageText, targetPhone = "") {
-        const rawTarget = targetPhone || String(STUDIO_CONFIG.whatsappNumber || "");
+      function buildWhatsAppUrl(messageText, customPhone = "") {
+        const raw = customPhone || String(STUDIO_CONFIG.whatsappNumber || "");
         const encoded = encodeURIComponent(messageText);
-        if (rawTarget.toUpperCase().includes("X")) {
+        if (raw.toUpperCase().includes("X")) {
           return `https://wa.me/?text=${encoded}`;
         }
-        const digits = rawTarget.replace(/\D/g, "");
+        const digits = raw.replace(/\D/g, "");
         return digits ? `https://wa.me/${digits}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
       }
 
-      // Views
-      const loginGateView = document.getElementById("loginGateView");
-      const studioGeneratorView = document.getElementById("studioGeneratorView");
-      const clientEsignView = document.getElementById("clientEsignView");
-      const lockStudioBtn = document.getElementById("lockStudioBtn");
+      function maskClientName(fullName) {
+        const parts = String(fullName || "Client").trim().split(/\s+/);
+        if (parts.length === 1) return parts[0];
+        return `${parts[0]} ${parts[1][0].toUpperCase()}.`;
+      }
 
-      // =========================================================
-      // 1. MODE DETECTION (URLSearchParams)
-      // =========================================================
-      const urlParams = new URLSearchParams(window.location.search);
-      const isClientMode = urlParams.get("mode") === "client";
-
-      if (isClientMode) {
-        // CLIENT E-SIGN MODE: Bypass login completely & render locked read-only agreement
-        initClientEsignMode(urlParams);
-      } else {
-        // STUDIO EDITOR MODE: Protected by Login Gate
-        initStudioAdminMode();
+      function getCleanLiveDbBase() {
+        return String(STUDIO_CONFIG.liveDbUrl || "").trim().replace(/\/+$/, "");
       }
 
       // =========================================================
-      // STUDIO EDITOR MODE (LOGIN GATE + AGREEMENT GENERATOR)
+      // HYBRID LIVE CLOUD + LOCALSTORAGE BOOKING REPOSITORY
       // =========================================================
-      function initStudioAdminMode() {
-        const isAuthenticated = sessionStorage.getItem(SESSION_AUTH_KEY) === "true";
-        if (isAuthenticated) {
-          showStudioWorkspace();
-        } else {
-          loginGateView.classList.remove("hidden");
+      function readLocalBookings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_BOOKINGS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
         }
+      }
 
-        // Password Visibility Eye Toggle
-        const loginPassword = document.getElementById("loginPassword");
-        const eyeOpenSvg = document.getElementById("eyeOpenSvg");
-        const eyeClosedSvg = document.getElementById("eyeClosedSvg");
+      function writeLocalBookings(list) {
+        try {
+          localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(list));
+        } catch (err) {
+          console.warn("Local storage quota notice:", err);
+        }
+      }
 
-        document.getElementById("togglePwdVisibilityBtn").addEventListener("click", () => {
-          const isPwd = loginPassword.type === "password";
-          loginPassword.type = isPwd ? "text" : "password";
-          eyeOpenSvg.classList.toggle("hidden", isPwd);
-          eyeClosedSvg.classList.toggle("hidden", !isPwd);
-        });
+      async function saveSignedBookingRecord(record) {
+        // 1. Always save locally first
+        const localList = readLocalBookings().filter((b) => b.agreementId !== record.agreementId);
+        localList.unshift(record);
+        writeLocalBookings(localList);
 
-        // Login Submission
-        document.getElementById("studioLoginForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const enteredUser = document.getElementById("loginUsername").value.trim().toLowerCase();
-          const enteredPass = loginPassword.value;
-          const loginErrorMsg = document.getElementById("loginErrorMsg");
-
-          if (
-            enteredUser === STUDIO_CONFIG.adminUser.toLowerCase() &&
-            enteredPass === STUDIO_CONFIG.adminPass
-          ) {
-            loginErrorMsg.classList.add("hidden");
-            sessionStorage.setItem(SESSION_AUTH_KEY, "true");
-            showStudioWorkspace();
-            showToast("Welcome back, Bhavishya! Studio unlocked.");
-          } else {
-            loginErrorMsg.classList.remove("hidden");
+        // 2. Sync to Firebase Realtime Database if configured
+        const dbBase = getCleanLiveDbBase();
+        if (dbBase) {
+          try {
+            await fetch(`${dbBase}/bookings/${encodeURIComponent(record.agreementId)}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(record)
+            });
+          } catch (err) {
+            console.warn("Live DB sync fallback to local:", err);
           }
-        });
-
-        // Lock Studio (Logout)
-        lockStudioBtn.addEventListener("click", () => {
-          sessionStorage.removeItem(SESSION_AUTH_KEY);
-          studioGeneratorView.classList.add("hidden");
-          lockStudioBtn.classList.add("hidden");
-          loginGateView.classList.remove("hidden");
-          document.getElementById("studioLoginForm").reset();
-          showToast("Studio session locked.");
-        });
+        }
       }
 
-      function showStudioWorkspace() {
-        loginGateView.classList.add("hidden");
-        studioGeneratorView.classList.remove("hidden");
-        lockStudioBtn.classList.remove("hidden");
-
-        // Auto-generate Booking ID (e.g., LV-2026-4821)
-        const genBookingId = document.getElementById("genBookingId");
-        if (!genBookingId.value) {
-          const year = new Date().getFullYear();
-          const rand4 = Math.floor(1000 + Math.random() * 9000);
-          genBookingId.value = `LV-${year}-${rand4}`;
-        }
-
-        const genTotalAmount = document.getElementById("genTotalAmount");
-        const genAdvancePaid = document.getElementById("genAdvancePaid");
-        const genBalanceDisplay = document.getElementById("genBalanceDisplay");
-
-        function updateGeneratorBalance() {
-          const total = Math.max(0, Number(genTotalAmount.value) || 0);
-          const advance = Math.max(0, Number(genAdvancePaid.value) || 0);
-          const balance = Math.max(0, total - advance);
-          genBalanceDisplay.textContent = formatINR(balance);
-        }
-
-        genTotalAmount.addEventListener("input", updateGeneratorBalance);
-        genAdvancePaid.addEventListener("input", updateGeneratorBalance);
-        updateGeneratorBalance();
-
-        // Quick-Fill Preset Pills
-        document.querySelectorAll(".preset-pill").forEach((pill) => {
-          pill.addEventListener("click", () => {
-            document.getElementById("genEventType").value = pill.dataset.event;
-            document.getElementById("genPackageDetails").value = pill.dataset.pkg;
-            genTotalAmount.value = pill.dataset.total;
-            genAdvancePaid.value = pill.dataset.advance;
-            updateGeneratorBalance();
-            showToast("Package preset applied!");
-          });
+      async function fetchAllBookings() {
+        const localMap = new Map();
+        readLocalBookings().forEach((item) => {
+          if (item && item.agreementId) localMap.set(item.agreementId, item);
         });
 
-        // Construct ?mode=client URL from Studio Inputs
-        function buildClientAgreementUrl() {
-          const baseUrl = window.location.href.split("?")[0];
-          const todayStr = new Date().toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-          });
-
-          const params = new URLSearchParams({
-            mode: "client",
-            id: document.getElementById("genBookingId").value.trim() || "LV-2026-0001",
-            name: document.getElementById("genClientName").value.trim() || "Valued Client",
-            phone: document.getElementById("genClientPhone").value.trim(),
-            event: document.getElementById("genEventType").value,
-            date: document.getElementById("genEventDate").value.trim() || "As Scheduled",
-            venue: document.getElementById("genVenue").value.trim() || "Darbhanga, Bihar",
-            pkg: document.getElementById("genPackageDetails").value.trim(),
-            total: String(Math.max(0, Number(genTotalAmount.value) || 0)),
-            advance: String(Math.max(0, Number(genAdvancePaid.value) || 0)),
-            code: document.getElementById("genReferralCode").value.trim().toUpperCase(),
-            notes: document.getElementById("genSpecialNotes").value.trim(),
-            created: todayStr
-          });
-
-          return `${baseUrl}?${params.toString()}`;
-        }
-
-        // Action 1: Send Client Agreement Link on WhatsApp
-        document.getElementById("sendClientWaLinkBtn").addEventListener("click", () => {
-          const clientName = document.getElementById("genClientName").value.trim();
-          if (!clientName) {
-            showToast("Please enter the Client Full Name first.");
-            document.getElementById("genClientName").focus();
-            return;
+        const dbBase = getCleanLiveDbBase();
+        if (dbBase) {
+          try {
+            const res = await fetch(`${dbBase}/bookings.json`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && typeof data === "object") {
+                Object.values(data).forEach((item) => {
+                  if (item && item.agreementId) {
+                    localMap.set(item.agreementId, item);
+                  }
+                });
+                writeLocalBookings(Array.from(localMap.values()));
+              }
+            }
+          } catch (err) {
+            console.warn("Using local cache due to network/DB state:", err);
           }
+        }
 
-          const clientUrl = buildClientAgreementUrl();
-          const bookingId = document.getElementById("genBookingId").value.trim();
-          const inviteMsg = [
-            `Namaste *${clientName}* Ji!`,
-            `Aapki *${STUDIO_CONFIG.studioName}* booking (ID: *${bookingId}*) ka official digital agreement ready hai:`,
-            ``,
-            `${clientUrl}`,
-            ``,
-            `Kripya is link ko khol kar apne package details check karein, neeche apna digital signature draw karein, aur *"Confirm & Send Signed Agreement on WhatsApp"* par tap kar dein.`
-          ].join("\n");
+        return Array.from(localMap.values()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      }
 
-          const rawClientDigits = document.getElementById("genClientPhone").value.replace(/\D/g, "");
-          const recipient = rawClientDigits.length >= 10
-            ? (rawClientDigits.length === 10 ? `91${rawClientDigits}` : rawClientDigits)
-            : "";
+      async function updateBookingPayoutStatus(agreementId, newStatus) {
+        const list = await fetchAllBookings();
+        const target = list.find((b) => b.agreementId === agreementId);
+        if (!target) return;
+        target.payoutStatus = newStatus;
+        await saveSignedBookingRecord(target);
+      }
 
-          window.open(buildWhatsAppUrl(inviteMsg, recipient), "_blank", "noopener,noreferrer");
-        });
+      async function deleteBookingRecord(agreementId) {
+        const updated = readLocalBookings().filter((b) => b.agreementId !== agreementId);
+        writeLocalBookings(updated);
 
-        // Action 2: Copy Client Link
-        document.getElementById("copyClientLinkBtn").addEventListener("click", () => {
-          const clientUrl = buildClientAgreementUrl();
-          const tempArea = document.createElement("textarea");
-          tempArea.value = clientUrl;
-          document.body.appendChild(tempArea);
-          tempArea.select();
-          document.execCommand("copy");
-          document.body.removeChild(tempArea);
-          showToast("Copied! Client e-sign link copied to clipboard.");
-        });
-
-        // Action 3: Preview Client View in New Tab
-        document.getElementById("previewClientViewBtn").addEventListener("click", () => {
-          const clientUrl = buildClientAgreementUrl();
-          window.open(clientUrl, "_blank", "noopener,noreferrer");
-        });
+        const dbBase = getCleanLiveDbBase();
+        if (dbBase) {
+          try {
+            await fetch(`${dbBase}/bookings/${encodeURIComponent(agreementId)}.json`, {
+              method: "DELETE"
+            });
+          } catch (err) {
+            console.warn("Cloud delete notice:", err);
+          }
+        }
       }
 
       // =========================================================
-      // CLIENT E-SIGN MODE (?mode=client — READ-ONLY & SIGNATURE)
+      // PDF GENERATION HELPER (html2pdf.js)
       // =========================================================
-      function initClientEsignMode(params) {
-        clientEsignView.classList.remove("hidden");
+      function downloadA4PdfFromElement(element, clientName) {
+        const safeName = String(clientName || "Client").trim().replace(/[^A-Za-z0-9_-]+/g, "_");
+        const filename = `Lumina_Visuals_Agreement_${safeName}.pdf`;
 
-        // Extract parameters safely
-        const bookingId = params.get("id") || "LV-2026-0001";
-        const clientName = params.get("name") || "Valued Client";
-        const clientPhone = params.get("phone") || "Provided on Booking";
-        const eventType = params.get("event") || "Wedding";
-        const eventDate = params.get("date") || "As Scheduled";
-        const venue = params.get("venue") || "Darbhanga, Bihar";
-        const pkgDetails = params.get("pkg") || "Signature Wedding Photography & Cinema Package";
-        const totalAmt = Math.max(0, Number(params.get("total")) || 0);
-        const advanceAmt = Math.max(0, Number(params.get("advance")) || 0);
-        const balanceAmt = Math.max(0, totalAmt - advanceAmt);
-        const refCode = (params.get("code") || "").trim().toUpperCase() || "None";
-        const specialNotes = (params.get("notes") || "").trim();
-        const createdDate = params.get("created") || new Date().toLocaleDateString("en-IN", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        });
-
-        // Populate Read-Only Contract Fields
-        document.getElementById("cDispId").textContent = bookingId;
-        document.getElementById("cDispCreated").textContent = `Issued: ${createdDate}`;
-        document.getElementById("cDispName").textContent = clientName;
-        document.getElementById("cDispPhone").textContent = clientPhone;
-        document.getElementById("cDispEvent").textContent = eventType;
-        document.getElementById("cDispDate").textContent = eventDate;
-        document.getElementById("cDispVenue").textContent = venue;
-        document.getElementById("cDispPkg").textContent = pkgDetails;
-        document.getElementById("cDispCode").textContent = refCode;
-
-        document.getElementById("cDispTotal").textContent = formatINR(totalAmt);
-        document.getElementById("cDispAdvance").textContent = formatINR(advanceAmt);
-        document.getElementById("cDispBalance").textContent = formatINR(balanceAmt);
-
-        if (specialNotes) {
-          document.getElementById("cDispNotes").textContent = specialNotes;
-          document.getElementById("cNotesWrapper").classList.remove("hidden");
+        if (typeof html2pdf === "undefined") {
+          window.print();
+          return;
         }
 
-        // Interactive HTML5 Canvas Signature Pad (Touch + Mouse)
-        const canvas = document.getElementById("clientSignatureCanvas");
-        const ctx = canvas.getContext("2d");
-        const placeholder = document.getElementById("sigPadPlaceholder");
-        let isDrawing = false;
-        let hasSignature = false;
-        let isSignatureLocked = false;
+        const opt = {
+          margin: [8, 8, 8, 8],
+          filename: filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: "#FCFBF7" },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        };
+
+        html2pdf().set(opt).from(element).save();
+      }
+
+      // =========================================================
+      // SIGNATURE PAD UTILITY
+      // =========================================================
+      function setupSignaturePad(canvasEl, placeholderEl) {
+        const ctx = canvasEl.getContext("2d");
+        let drawing = false;
+        let hasStrokes = false;
+        let locked = false;
 
         ctx.strokeStyle = "#F3E5AB";
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.5;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        function getCanvasPoint(evt) {
-          const rect = canvas.getBoundingClientRect();
-          const scaleX = canvas.width / rect.width;
-          const scaleY = canvas.height / rect.height;
-          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-          return {
-            x: (clientX - rect.left) * scaleX,
-            y: (clientY - rect.top) * scaleY
-          };
+        function getPos(e) {
+          const rect = canvasEl.getBoundingClientRect();
+          const scaleX = canvasEl.width / rect.width;
+          const scaleY = canvasEl.height / rect.height;
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: (cx - rect.left) * scaleX, y: (cy - rect.top) * scaleY };
         }
 
-        function handleStart(evt) {
-          if (isSignatureLocked) return;
-          isDrawing = true;
-          hasSignature = true;
-          placeholder.classList.add("hidden");
-          const pt = getCanvasPoint(evt);
+        function start(e) {
+          if (locked) return;
+          drawing = true;
+          hasStrokes = true;
+          if (placeholderEl) placeholderEl.classList.add("hidden");
+          const p = getPos(e);
           ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y);
+          ctx.moveTo(p.x, p.y);
         }
 
-        function handleMove(evt) {
-          if (!isDrawing || isSignatureLocked) return;
-          evt.preventDefault();
-          const pt = getCanvasPoint(evt);
-          ctx.lineTo(pt.x, pt.y);
+        function move(e) {
+          if (!drawing || locked) return;
+          e.preventDefault();
+          const p = getPos(e);
+          ctx.lineTo(p.x, p.y);
           ctx.stroke();
         }
 
-        function handleEnd() {
-          isDrawing = false;
+        function end() {
+          drawing = false;
         }
 
-        canvas.addEventListener("mousedown", handleStart);
-        canvas.addEventListener("mousemove", handleMove);
-        window.addEventListener("mouseup", handleEnd);
+        canvasEl.addEventListener("mousedown", start);
+        canvasEl.addEventListener("mousemove", move);
+        window.addEventListener("mouseup", end);
 
-        canvas.addEventListener("touchstart", handleStart, { passive: false });
-        canvas.addEventListener("touchmove", handleMove, { passive: false });
-        canvas.addEventListener("touchend", handleEnd);
+        canvasEl.addEventListener("touchstart", start, { passive: false });
+        canvasEl.addEventListener("touchmove", move, { passive: false });
+        canvasEl.addEventListener("touchend", end);
 
-        // Clear Signature Button
-        const clearBtn = document.getElementById("clearClientSigBtn");
-        clearBtn.addEventListener("click", () => {
-          if (isSignatureLocked) return;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          hasSignature = false;
-          placeholder.classList.remove("hidden");
-        });
+        return {
+          clear() {
+            if (locked) return;
+            ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+            hasStrokes = false;
+            if (placeholderEl) placeholderEl.classList.remove("hidden");
+          },
+          isSigned() {
+            return hasStrokes;
+          },
+          lock() {
+            locked = true;
+            canvasEl.style.cursor = "default";
+          },
+          // Export dark-ink version on transparent background for crisp A4 ivory paper PDF
+          toDarkInkDataUrl() {
+            if (!hasStrokes) return "";
+            const off = document.createElement("canvas");
+            off.width = canvasEl.width;
+            off.height = canvasEl.height;
+            const octx = off.getContext("2d");
+            octx.drawImage(canvasEl, 0, 0);
+            const imgData = octx.getImageData(0, 0, off.width, off.height);
+            const data = imgData.data;
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i + 3] > 20) {
+                data[i] = 17;
+                data[i + 1] = 24;
+                data[i + 2] = 39;
+                data[i + 3] = 255;
+              }
+            }
+            octx.putImageData(imgData, 0, 0);
+            return off.toDataURL("image/png");
+          }
+        };
+      }
 
-        // Confirm & Send Signed Agreement on WhatsApp
-        document.getElementById("confirmSendWhatsappBtn").addEventListener("click", () => {
-          const checkbox = document.getElementById("clientTermsCheckbox");
-          const errorBox = document.getElementById("clientSignError");
+      // =========================================================
+      // ROUTE DETECTION
+      // =========================================================
+      const params = new URLSearchParams(window.location.search);
+      const isClientMode = params.get("mode") === "client";
 
-          if (!hasSignature) {
-            errorBox.textContent = "Please draw your signature inside the golden signature box above before confirming.";
-            errorBox.classList.remove("hidden");
+      if (isClientMode) {
+        initClientEsignFlow(params);
+      } else {
+        initPortalAccessFlow();
+      }
+
+      // =========================================================
+      // 1. CLIENT E-SIGN FLOW (?mode=client&...)
+      // =========================================================
+      function initClientEsignFlow(q) {
+        document.getElementById("clientEsignSection").classList.remove("hidden");
+        document.getElementById("headerSubtitle").textContent = "Official Client E-Sign Portal";
+
+        const agreementId = q.get("id") || `LV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        const clientName = q.get("name") || "Valued Client";
+        const clientPhone = q.get("phone") || "Registered Number";
+        const eventType = q.get("event") || "Wedding";
+        const eventDate = q.get("date") || "As Scheduled";
+        const venue = q.get("venue") || "Darbhanga, Bihar";
+        const packageName = q.get("pkg") || "Signature Wedding Photography & Cinema Package";
+        const netAmount = Math.max(0, Number(q.get("total")) || 0);
+        const advanceAmount = Math.max(0, Number(q.get("advance")) || Math.round(netAmount * 0.4));
+        const balanceAmount = Math.max(0, netAmount - advanceAmount);
+        const referralCode = (q.get("code") || "").trim().toUpperCase();
+        const issuedDate = q.get("created") || new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        const studioSigParam = q.get("ssig") || "";
+
+        // Populate Dark Review Card
+        document.getElementById("cViewAgreementId").textContent = agreementId;
+        document.getElementById("cViewIssuedDate").textContent = `Issued: ${issuedDate}`;
+        document.getElementById("cViewClientName").textContent = clientName;
+        document.getElementById("cViewClientPhone").textContent = clientPhone;
+        document.getElementById("cViewEventType").textContent = eventType;
+        document.getElementById("cViewEventDate").textContent = eventDate;
+        document.getElementById("cViewVenue").textContent = venue;
+        document.getElementById("cViewPackageName").textContent = packageName;
+        document.getElementById("cViewNetAmount").textContent = formatINR(netAmount);
+        document.getElementById("cViewAdvanceAmount").textContent = formatINR(advanceAmount);
+        document.getElementById("cViewBalanceAmount").textContent = formatINR(balanceAmount);
+
+        if (referralCode) {
+          document.getElementById("cViewRefCode").textContent = referralCode;
+          document.getElementById("cViewRefRow").classList.remove("hidden");
+        }
+
+        if (studioSigParam && studioSigParam.startsWith("data:image/")) {
+          const sImg = document.getElementById("cViewStudioSigImg");
+          sImg.src = studioSigParam;
+          sImg.classList.remove("hidden");
+          document.getElementById("cViewStudioSigDefault").classList.add("hidden");
+        }
+
+        // Initialize Client Signature Pad
+        const clientPad = setupSignaturePad(
+          document.getElementById("cSigCanvas"),
+          document.getElementById("cSigPlaceholder")
+        );
+
+        document.getElementById("cClearSigBtn").addEventListener("click", () => clientPad.clear());
+
+        // Handle "Sign Agreement & Download Official PDF"
+        document.getElementById("signAndDownloadPdfBtn").addEventListener("click", async () => {
+          const errBox = document.getElementById("cSignErrorBox");
+          const consent = document.getElementById("cConsentCheckbox");
+
+          if (!clientPad.isSigned()) {
+            errBox.textContent = "Please draw your signature inside the signature box above before signing.";
+            errBox.classList.remove("hidden");
             return;
           }
-          if (!checkbox.checked) {
-            errorBox.textContent = "Please tick the confirmation checkbox agreeing to the Lumina Visuals booking terms.";
-            errorBox.classList.remove("hidden");
+          if (!consent.checked) {
+            errBox.textContent = "Please tick the confirmation checkbox to accept the booking terms.";
+            errBox.classList.remove("hidden");
             return;
           }
 
-          errorBox.classList.add("hidden");
+          errBox.classList.add("hidden");
+          clientPad.lock();
 
-          // Lock Signature Pad & Show Signed & Verified Banner
-          isSignatureLocked = true;
-          canvas.style.cursor = "default";
-          clearBtn.classList.add("hidden");
-          document.getElementById("clientSignControls").classList.add("hidden");
-
-          const signedTimestamp = new Date().toLocaleString("en-IN", {
+          const signedAt = new Date().toLocaleString("en-IN", {
             timeZone: "Asia/Kolkata",
             day: "2-digit",
             month: "short",
             year: "numeric",
             hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
+            minute: "2-digit"
           }) + " IST";
 
-          // Generate Unique Verification Hash
-          const seedStr = `${bookingId}|${clientName}|${totalAmt}|${signedTimestamp}`;
-          let hashVal = 0;
-          for (let i = 0; i < seedStr.length; i++) {
-            hashVal = ((hashVal << 5) - hashVal + seedStr.charCodeAt(i)) | 0;
+          const clientDarkInkSig = clientPad.toDarkInkDataUrl();
+          const record = {
+            agreementId,
+            clientName,
+            clientPhone,
+            eventType,
+            eventDate,
+            venue,
+            packageName,
+            netAmount,
+            advanceAmount,
+            balanceAmount,
+            referralCode: referralCode || "",
+            clientSignatureDataUrl: clientDarkInkSig,
+            studioSignatureDataUrl: studioSigParam,
+            signedAt,
+            createdAtMs: Date.now(),
+            status: "Signed",
+            payoutStatus: "Awaiting Advance"
+          };
+
+          // Save to Live Cloud DB + localStorage
+          await saveSignedBookingRecord(record);
+
+          // Populate Formal A4 Luxury Contract Sheet
+          document.getElementById("a4AgreementId").textContent = agreementId;
+          document.getElementById("a4SignedDate").textContent = `Signed: ${signedAt}`;
+          document.getElementById("a4ClientName").textContent = clientName;
+          document.getElementById("a4ClientPhone").textContent = clientPhone;
+          document.getElementById("a4EventType").textContent = eventType;
+          document.getElementById("a4EventDate").textContent = eventDate;
+          document.getElementById("a4Venue").textContent = venue;
+          document.getElementById("a4PackageName").textContent = packageName;
+          document.getElementById("a4NetAmount").textContent = formatINR(netAmount);
+          document.getElementById("a4AdvanceAmount").textContent = formatINR(advanceAmount);
+          document.getElementById("a4BalanceAmount").textContent = formatINR(balanceAmount);
+          document.getElementById("a4ReferralInfo").textContent = referralCode
+            ? `${referralCode} (+1 Extra Reel & +20 Edited Photos FREE)`
+            : "Direct Booking";
+
+          if (studioSigParam && studioSigParam.startsWith("data:image/")) {
+            const a4S = document.getElementById("a4StudioSigImg");
+            a4S.src = studioSigParam;
+            a4S.classList.remove("hidden");
+            document.getElementById("a4StudioSigFallback").classList.add("hidden");
           }
-          const verifyHash = "LV-SIG-" + Math.abs(hashVal).toString(16).toUpperCase().padStart(8, "0");
 
-          document.getElementById("signedTimeDisplay").textContent = `Signed Timestamp: ${signedTimestamp}`;
-          document.getElementById("signedHashDisplay").textContent = `Verification Hash: ${verifyHash}`;
-          document.getElementById("signedVerifiedBanner").classList.remove("hidden");
+          document.getElementById("a4ClientSigImg").src = clientDarkInkSig;
+          document.getElementById("a4VerificationHash").textContent = `VERIFIED ID: ${agreementId} • ${signedAt}`;
 
-          const waMessage = [
-            `*SIGNED BOOKING AGREEMENT — ${STUDIO_CONFIG.studioName.toUpperCase()}*`,
-            `====================================`,
-            `*Booking ID:* ${bookingId}`,
-            `*Client Name:* ${clientName}`,
-            `*Client Phone:* ${clientPhone}`,
-            `*Event Type:* ${eventType}`,
-            `*Event Date(s):* ${eventDate}`,
-            `*Venue / City:* ${venue}`,
-            `*Package:* ${pkgDetails}`,
-            `*Total Amount:* ${formatINR(totalAmt)}`,
-            `*Advance Paid:* ${formatINR(advanceAmt)}`,
-            `*Balance Due:* ${formatINR(balanceAmt)}`,
-            `*Referral Code:* ${refCode}`,
-            `*Signed Timestamp:* ${signedTimestamp}`,
-            `*Verification Hash:* ${verifyHash}`,
+          // Wire Optional WhatsApp Confirmation Ping (Concise, no raw contract dump)
+          const quickWaPing = `Hi ${STUDIO_CONFIG.studioName}! I have digitally signed my booking agreement (${agreementId}) for ${eventDate} and downloaded my PDF copy.`;
+          document.getElementById("notifyStudioWhatsappBtn").href = buildWhatsAppUrl(quickWaPing);
+
+          // Switch UI to Signed A4 PDF Confirmation Screen
+          document.getElementById("clientReviewCard").classList.add("hidden");
+          document.getElementById("clientModeTopNotice").classList.add("hidden");
+          document.getElementById("clientSignedSuccessWrapper").classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+          // Automatically generate & download real PDF
+          const a4Target = document.getElementById("a4ContractRenderTarget");
+          setTimeout(() => {
+            downloadA4PdfFromElement(a4Target, clientName);
+          }, 300);
+
+          document.getElementById("downloadPdfAgainBtn").onclick = () => {
+            downloadA4PdfFromElement(a4Target, clientName);
+          };
+          document.getElementById("printSavePdfBtn").onclick = () => {
+            window.print();
+          };
+        });
+      }
+
+      // =========================================================
+      // 2. ACCESS GATE & DASHBOARD ROUTING
+      // =========================================================
+      function initPortalAccessFlow() {
+        const accessGate = document.getElementById("accessGateSection");
+        const adminSection = document.getElementById("adminDashboardSection");
+        const creatorSection = document.getElementById("creatorDashboardSection");
+        const logoutBtn = document.getElementById("headerLogoutBtn");
+
+        const savedRole = sessionStorage.getItem(SESSION_ROLE_KEY);
+        const savedCreatorCode = sessionStorage.getItem(SESSION_CREATOR_CODE_KEY);
+
+        if (savedRole === "admin") {
+          openAdminDashboard();
+        } else if (savedRole === "creator" && savedCreatorCode) {
+          openCreatorDashboard(savedCreatorCode);
+        } else {
+          accessGate.classList.remove("hidden");
+        }
+
+        // Login Tab Switcher
+        const tabAdminBtn = document.getElementById("tabAdminLoginBtn");
+        const tabCreatorBtn = document.getElementById("tabCreatorLoginBtn");
+        const adminForm = document.getElementById("adminLoginForm");
+        const creatorForm = document.getElementById("creatorLoginForm");
+
+        tabAdminBtn.addEventListener("click", () => {
+          tabAdminBtn.classList.add("bg-gold-gradient", "text-obsidian", "font-bold");
+          tabAdminBtn.classList.remove("text-warmGrey", "font-semibold");
+          tabCreatorBtn.classList.remove("bg-gold-gradient", "text-obsidian", "font-bold");
+          tabCreatorBtn.classList.add("text-warmGrey", "font-semibold");
+          adminForm.classList.remove("hidden");
+          creatorForm.classList.add("hidden");
+        });
+
+        tabCreatorBtn.addEventListener("click", () => {
+          tabCreatorBtn.classList.add("bg-gold-gradient", "text-obsidian", "font-bold");
+          tabCreatorBtn.classList.remove("text-warmGrey", "font-semibold");
+          tabAdminBtn.classList.remove("bg-gold-gradient", "text-obsidian", "font-bold");
+          tabAdminBtn.classList.add("text-warmGrey", "font-semibold");
+          creatorForm.classList.remove("hidden");
+          adminForm.classList.add("hidden");
+        });
+
+        // Admin Login Submit
+        adminForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const u = document.getElementById("adminUserInput").value.trim().toLowerCase();
+          const p = document.getElementById("adminPassInput").value;
+          const err = document.getElementById("adminLoginError");
+
+          if (u === STUDIO_CONFIG.adminUser.toLowerCase() && p === STUDIO_CONFIG.adminPass) {
+            err.classList.add("hidden");
+            sessionStorage.setItem(SESSION_ROLE_KEY, "admin");
+            accessGate.classList.add("hidden");
+            openAdminDashboard();
+          } else {
+            err.classList.remove("hidden");
+          }
+        });
+
+        // Creator Login Submit
+        creatorForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const code = document.getElementById("creatorCodeInput").value.trim().toUpperCase();
+          const pass = document.getElementById("creatorPasscodeInput").value.trim();
+          const err = document.getElementById("creatorLoginError");
+
+          if (/^[A-Z0-9_-]{4,20}$/.test(code) && pass === STUDIO_CONFIG.creatorPasscode) {
+            err.classList.add("hidden");
+            sessionStorage.setItem(SESSION_ROLE_KEY, "creator");
+            sessionStorage.setItem(SESSION_CREATOR_CODE_KEY, code);
+            accessGate.classList.add("hidden");
+            openCreatorDashboard(code);
+          } else {
+            err.classList.remove("hidden");
+          }
+        });
+
+        // Logout Handler
+        logoutBtn.addEventListener("click", () => {
+          sessionStorage.removeItem(SESSION_ROLE_KEY);
+          sessionStorage.removeItem(SESSION_CREATOR_CODE_KEY);
+          adminSection.classList.add("hidden");
+          creatorSection.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+          accessGate.classList.remove("hidden");
+          document.getElementById("headerSubtitle").textContent = "Agreement & Partner Portal";
+          showToast("Signed out securely.");
+        });
+      }
+
+      // =========================================================
+      // 3. STUDIO ADMIN DASHBOARD LOGIC
+      // =========================================================
+      function openAdminDashboard() {
+        document.getElementById("adminDashboardSection").classList.remove("hidden");
+        document.getElementById("headerLogoutBtn").classList.remove("hidden");
+        document.getElementById("headerSubtitle").textContent = "Studio Admin Workspace";
+
+        // Sync Badge Indicator
+        const syncBadge = document.getElementById("liveSyncStatusBadge");
+        if (getCleanLiveDbBase()) {
+          syncBadge.textContent = "Live Cloud Sync Active";
+          syncBadge.className = "px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300";
+        }
+
+        // Sub-tab Switching
+        const subTabs = document.querySelectorAll(".admin-subtab");
+        const panes = ["adminLiveBookingsPane", "adminCreateAgreementPane", "adminGuidePane"];
+        subTabs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            subTabs.forEach((b) => {
+              b.classList.remove("bg-gold-gradient", "text-obsidian", "font-bold");
+              b.classList.add("bg-charcoal", "border", "border-white/15", "text-ivory/85", "font-semibold");
+            });
+            btn.classList.remove("bg-charcoal", "border", "border-white/15", "text-ivory/85", "font-semibold");
+            btn.classList.add("bg-gold-gradient", "text-obsidian", "font-bold");
+
+            panes.forEach((pId) => {
+              document.getElementById(pId).classList.toggle("hidden", pId !== btn.dataset.target);
+            });
+          });
+        });
+
+        // Populate Creator Share Instructions Box
+        const portalCleanUrl = window.location.href.split("?")[0];
+        const shareInstructionText = [
+          `Lumina Visuals — Live Partner Portal Login`,
+          `Portal Link: ${portalCleanUrl}`,
+          `1. Tap "Creator Partner" tab`,
+          `2. Enter your Referral Code (e.g. DARBHANGA10 / SHRUTI10)`,
+          `3. Enter Partner Passcode: ${STUDIO_CONFIG.creatorPasscode}`,
+          `You can track every signed booking & your 10% commission live!`
+        ].join("\n");
+        document.getElementById("creatorShareBox").textContent = shareInstructionText;
+
+        document.getElementById("copyCreatorInstructionsBtn").addEventListener("click", () => {
+          const ta = document.createElement("textarea");
+          ta.value = shareInstructionText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Creator login instructions copied!");
+        });
+
+        // Create & Send Agreement Tab Initialization
+        const newIdInput = document.getElementById("newAgreementId");
+        newIdInput.value = `LV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const newNetInput = document.getElementById("newNetAmount");
+        const newAdvInput = document.getElementById("newAdvanceAmount");
+        let advManuallyEdited = false;
+
+        newNetInput.addEventListener("input", () => {
+          if (!advManuallyEdited) {
+            newAdvInput.value = Math.round((Number(newNetInput.value) || 0) * 0.4);
+          }
+        });
+        newAdvInput.addEventListener("input", () => {
+          advManuallyEdited = true;
+        });
+
+        const studioPad = setupSignaturePad(
+          document.getElementById("studioSigCanvas"),
+          document.getElementById("studioSigPlaceholder")
+        );
+        document.getElementById("clearStudioSigBtn").addEventListener("click", () => studioPad.clear());
+
+        function buildGeneratedClientLink() {
+          const base = window.location.href.split("?")[0];
+          const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+          const q = new URLSearchParams({
+            mode: "client",
+            id: newIdInput.value.trim() || "LV-2026-0001",
+            name: document.getElementById("newClientName").value.trim() || "Valued Client",
+            phone: document.getElementById("newClientPhone").value.trim(),
+            event: document.getElementById("newEventType").value,
+            date: document.getElementById("newEventDate").value.trim() || "As Scheduled",
+            venue: document.getElementById("newVenue").value.trim() || "Darbhanga, Bihar",
+            pkg: document.getElementById("newPackageName").value.trim(),
+            total: String(Math.max(0, Number(newNetInput.value) || 0)),
+            advance: String(Math.max(0, Number(newAdvInput.value) || 0)),
+            code: document.getElementById("newReferralCode").value.trim().toUpperCase(),
+            created: todayStr
+          });
+
+          if (studioPad.isSigned()) {
+            q.set("ssig", studioPad.toDarkInkDataUrl());
+          }
+          return `${base}?${q.toString()}`;
+        }
+
+        document.getElementById("generateSendWhatsappBtn").addEventListener("click", () => {
+          const cName = document.getElementById("newClientName").value.trim();
+          if (!cName) {
+            showToast("Please enter Client Name first.");
+            document.getElementById("newClientName").focus();
+            return;
+          }
+          const link = buildGeneratedClientLink();
+          const agId = newIdInput.value.trim();
+          const msg = [
+            `Namaste *${cName}* Ji!`,
+            `Your official *${STUDIO_CONFIG.studioName}* booking agreement (*${agId}*) is ready for digital signature:`,
             ``,
-            `I have digitally signed and accepted the booking terms of ${STUDIO_CONFIG.studioName}.`
+            `${link}`,
+            ``,
+            `Please open this link, review your package details, sign at the bottom, and download your official PDF contract.`
           ].join("\n");
 
-          // Wire Secondary Email Link
-          const emailSubject = `Signed Booking Agreement [${bookingId}] — ${clientName}`;
-          document.getElementById("sendSignedEmailLink").href =
-            `mailto:${STUDIO_CONFIG.studioEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(waMessage.replace(/\*/g, ""))}`;
-
-          // Immediately Open Studio WhatsApp
-          window.open(buildWhatsAppUrl(waMessage), "_blank", "noopener,noreferrer");
+          const digits = document.getElementById("newClientPhone").value.replace(/\D/g, "");
+          const recipient = digits.length >= 10 ? (digits.length === 10 ? `91${digits}` : digits) : "";
+          window.open(buildWhatsAppUrl(msg, recipient), "_blank", "noopener,noreferrer");
         });
 
-        // Print / Save PDF Button
-        document.getElementById("savePrintPdfBtn").addEventListener("click", () => {
-          window.print();
+        document.getElementById("copyGeneratedLinkBtn").addEventListener("click", () => {
+          const link = buildGeneratedClientLink();
+          const ta = document.createElement("textarea");
+          ta.value = link;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Client e-sign link copied!");
         });
+
+        // Live Bookings Renderer & Filter
+        const filterSelect = document.getElementById("adminRefFilterSelect");
+        filterSelect.addEventListener("change", renderAdminBookings);
+        document.getElementById("refreshBookingsBtn").addEventListener("click", async () => {
+          await renderAdminBookings();
+          showToast("Live bookings refreshed.");
+        });
+
+        renderAdminBookings();
+      }
+
+      async function renderAdminBookings() {
+        const allBookings = await fetchAllBookings();
+        const filterSelect = document.getElementById("adminRefFilterSelect");
+        const previousFilter = filterSelect.value || "ALL";
+
+        // Populate dynamic referral codes in filter dropdown
+        const distinctCodes = Array.from(
+          new Set(allBookings.map((b) => (b.referralCode || "").trim().toUpperCase()).filter(Boolean))
+        ).sort();
+
+        filterSelect.innerHTML = `<option value="ALL">All Bookings (${allBookings.length})</option><option value="DIRECT">Direct (No Code)</option>`;
+        distinctCodes.forEach((code) => {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = `Code: ${code}`;
+          filterSelect.appendChild(opt);
+        });
+        if (["ALL", "DIRECT", ...distinctCodes].includes(previousFilter)) {
+          filterSelect.value = previousFilter;
+        }
+
+        // Update KPI Summary Cards (across all signed bookings)
+        const totalValue = allBookings.reduce((sum, b) => sum + (Number(b.netAmount) || 0), 0);
+        const refBookings = allBookings.filter((b) => Boolean((b.referralCode || "").trim()));
+        const totalCommission = refBookings.reduce((sum, b) => sum + Math.round((Number(b.netAmount) || 0) * 0.1), 0);
+
+        document.getElementById("kpiTotalBookings").textContent = String(allBookings.length);
+        document.getElementById("kpiTotalValue").textContent = formatINR(totalValue);
+        document.getElementById("kpiReferralCount").textContent = String(refBookings.length);
+        document.getElementById("kpiTotalCommission").textContent = formatINR(totalCommission);
+
+        // Apply selected filter
+        const activeFilter = filterSelect.value;
+        const filtered = allBookings.filter((b) => {
+          const code = (b.referralCode || "").trim().toUpperCase();
+          if (activeFilter === "DIRECT") return !code;
+          if (activeFilter !== "ALL") return code === activeFilter;
+          return true;
+        });
+
+        document.getElementById("adminFilteredCountLabel").textContent = `Showing ${filtered.length} signed contract(s)`;
+
+        const listContainer = document.getElementById("adminBookingsList");
+        if (!filtered.length) {
+          listContainer.innerHTML = `
+            <div class="rounded-3xl bg-charcoal border border-white/10 p-10 text-center space-y-2">
+              <p class="font-display text-lg font-bold text-ivory">No Signed Agreements Found</p>
+              <p class="text-xs text-warmGrey">Create an agreement link in Tab 2 and send it to your client—once signed, it appears here live.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listContainer.innerHTML = filtered.map((b) => {
+          const code = (b.referralCode || "").trim().toUpperCase();
+          const net = Number(b.netAmount) || 0;
+          const comm = code ? Math.round(net * 0.1) : 0;
+          const payoutStatus = b.payoutStatus || "Awaiting Advance";
+
+          const refBadgeHtml = code
+            ? `<span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-xs font-mono font-bold text-goldLight">Creator Code: ${code} (10% Comm: ${formatINR(comm)})</span>`
+            : `<span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-xs text-warmGrey">Direct Booking (No Referral Code)</span>`;
+
+          return `
+            <div class="rounded-3xl bg-charcoal border border-white/12 hover:border-gold/45 p-6 space-y-4 transition-all">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-white/10">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-lg bg-obsidian border border-gold/40 font-mono text-xs font-bold text-goldLight">${b.agreementId}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-300">&#10003; Digitally Signed</span>
+                  <span class="text-xs text-warmGrey">${b.signedAt || ""}</span>
+                </div>
+                <div>${refBadgeHtml}</div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Client Name &amp; Phone</span>
+                  <strong class="text-sm text-ivory block mt-0.5">${b.clientName}</strong>
+                  <span class="text-warmGrey">${b.clientPhone || "N/A"}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Event &amp; Date</span>
+                  <strong class="text-sm text-ivory block mt-0.5">${b.eventType}</strong>
+                  <span class="text-warmGrey">${b.eventDate} &bull; ${b.venue || "Darbhanga"}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Package</span>
+                  <p class="text-ivory/90 mt-0.5 line-clamp-2">${b.packageName}</p>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Net Deal / Advance</span>
+                  <strong class="font-display text-lg font-bold text-goldLight block">${formatINR(net)}</strong>
+                  <span class="text-warmGrey">Adv: ${formatINR(b.advanceAmount || 0)}</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="text-xs text-warmGrey">Commission / Payment Status:</label>
+                  <select
+                    data-status-id="${b.agreementId}"
+                    class="admin-status-select px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory focus:outline-none focus:border-gold"
+                  >
+                    <option value="Awaiting Advance" ${payoutStatus === "Awaiting Advance" ? "selected" : ""}>Awaiting Advance</option>
+                    <option value="Advance Paid (50% Commission Due)" ${payoutStatus === "Advance Paid (50% Commission Due)" ? "selected" : ""}>Advance Paid (50% Commission Due)</option>
+                    <option value="Commission Paid & Settled" ${payoutStatus === "Commission Paid & Settled" ? "selected" : ""}>Commission Paid &amp; Settled</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    data-pdf-id="${b.agreementId}"
+                    class="admin-download-pdf-btn px-4 py-2 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+                  >
+                    Download Signed PDF
+                  </button>
+                  <button
+                    type="button"
+                    data-del-id="${b.agreementId}"
+                    class="admin-delete-btn px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-400/35 text-xs font-semibold text-red-300 hover:bg-red-500/25 transition-all cursor-pointer"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // Wire Status Change Selectors
+        document.querySelectorAll(".admin-status-select").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            await updateBookingPayoutStatus(sel.dataset.statusId, sel.value);
+            showToast(`Status updated to: ${sel.value}`);
+          });
+        });
+
+        // Wire On-Demand Signed PDF Download Buttons
+        document.querySelectorAll(".admin-download-pdf-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const record = allBookings.find((item) => item.agreementId === btn.dataset.pdfId);
+            if (!record) return;
+            renderAndDownloadStoredBookingPdf(record);
+          });
+        });
+
+        // Wire Delete Buttons (Two-tap inline confirmation — no confirm() dialog)
+        document.querySelectorAll(".admin-delete-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (btn.dataset.armed !== "true") {
+              btn.dataset.armed = "true";
+              btn.textContent = "Confirm Delete?";
+              setTimeout(() => {
+                btn.dataset.armed = "false";
+                btn.textContent = "Delete";
+              }, 3000);
+              return;
+            }
+            await deleteBookingRecord(btn.dataset.delId);
+            showToast("Booking record removed.");
+            renderAdminBookings();
+          });
+        });
+      }
+
+      function renderAndDownloadStoredBookingPdf(b) {
+        const host = document.getElementById("adminPdfRenderHost");
+        const net = Number(b.netAmount) || 0;
+        const adv = Number(b.advanceAmount) || 0;
+        const bal = Math.max(0, net - adv);
+        const code = (b.referralCode || "").trim().toUpperCase();
+
+        const studioSigHtml = b.studioSignatureDataUrl && b.studioSignatureDataUrl.startsWith("data:image/")
+          ? `<img src="${b.studioSignatureDataUrl}" alt="Studio Signature" class="max-h-16 object-contain" />`
+          : `<span class="font-script text-3xl text-[#111827]">Bhavishya Raj</span>`;
+
+        const clientSigHtml = b.clientSignatureDataUrl && b.clientSignatureDataUrl.startsWith("data:image/")
+          ? `<img src="${b.clientSignatureDataUrl}" alt="Client Signature" class="max-h-20 object-contain" />`
+          : `<span class="text-xs italic text-[#4B5563]">Digitally Signed On File</span>`;
+
+        host.innerHTML = `
+          <div class="flex items-center justify-between pb-4 border-b-2 border-[#D4AF37]">
+            <div>
+              <span class="block font-display text-[10px] uppercase tracking-[0.28em] text-[#9A7B1C]">Official Client Service Agreement</span>
+              <h2 class="font-display text-2xl font-bold text-[#111827]">LUMINA VISUALS</h2>
+              <p class="text-[11px] text-[#4B5563]">Wedding Photography &amp; Cinematic Films &bull; Darbhanga, Bihar</p>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-3 py-1 rounded bg-[#FDF6E2] border border-[#D4AF37] font-mono text-xs font-bold text-[#8A6508]">${b.agreementId}</span>
+              <p class="text-[11px] text-[#4B5563] mt-1">Signed: ${b.signedAt || ""}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F8F6F0] border border-[#D1D5DB] text-xs">
+            <div><span class="text-[#6B7280] block text-[9px] uppercase">Client Name</span><strong>${b.clientName}</strong></div>
+            <div><span class="text-[#6B7280] block text-[9px] uppercase">Event Type &amp; Date</span><strong>${b.eventType} (${b.eventDate})</strong></div>
+            <div><span class="text-[#6B7280] block text-[9px] uppercase">Client Contact</span><strong>${b.clientPhone || "N/A"}</strong></div>
+            <div><span class="text-[#6B7280] block text-[9px] uppercase">Venue / Referral Code</span><strong>${b.venue || "Darbhanga"} &bull; ${code || "Direct"}</strong></div>
+            <div class="col-span-2 pt-2 border-t border-[#D1D5DB]"><span class="text-[#6B7280] block text-[9px] uppercase">Package &amp; Deliverables</span><strong>${b.packageName}</strong></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-[#FDF6E2] border border-[#D4AF37]"><span class="text-[9px] uppercase text-[#6B7280] block">Total Net Amount</span><strong class="font-display text-lg text-[#8A6508]">${formatINR(net)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB]"><span class="text-[9px] uppercase text-[#6B7280] block">Advance (40%)</span><strong class="font-display text-lg text-[#111827]">${formatINR(adv)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#ECFDF5] border border-[#6EE7B7]"><span class="text-[9px] uppercase text-[#6B7280] block">Balance Due (60%)</span><strong class="font-display text-lg text-[#065F46]">${formatINR(bal)}</strong></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 pt-3 border-t border-[#D1D5DB]">
+            <div>
+              <div class="h-24 rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] flex items-center justify-center p-2">${studioSigHtml}</div>
+              <p class="text-[10px] font-bold uppercase text-[#374151] mt-1">Authorized Signatory — Lumina Visuals</p>
+            </div>
+            <div>
+              <div class="h-24 rounded-xl border border-[#D4AF37] bg-white flex items-center justify-center p-2">${clientSigHtml}</div>
+              <p class="text-[10px] font-bold uppercase text-[#374151] mt-1">Digitally Signed By Client</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[#E5E7EB] flex justify-between text-[10px] font-mono text-[#4B5563]">
+            <span class="font-bold text-[#8A6508]">&#10003; DIGITALLY SIGNED &amp; VERIFIED</span>
+            <span>${b.agreementId} &bull; ${b.signedAt || ""}</span>
+          </div>
+        `;
+
+        downloadA4PdfFromElement(host, b.clientName);
+      }
+
+      // =========================================================
+      // 4. CREATOR PARTNER DASHBOARD (READ-ONLY & PRIVACY-SAFE)
+      // =========================================================
+      function openCreatorDashboard(partnerCode) {
+        const cleanCode = partnerCode.trim().toUpperCase();
+        document.getElementById("creatorDashboardSection").classList.remove("hidden");
+        document.getElementById("headerLogoutBtn").classList.remove("hidden");
+        document.getElementById("headerSubtitle").textContent = `Partner Portal • ${cleanCode}`;
+        document.getElementById("creatorDashHeading").textContent = `Partner Dashboard: ${cleanCode}`;
+
+        document.getElementById("creatorRefreshBtn").addEventListener("click", async () => {
+          await renderCreatorBookings(cleanCode);
+          showToast("Partner tracker refreshed.");
+        });
+
+        renderCreatorBookings(cleanCode);
+      }
+
+      async function renderCreatorBookings(cleanCode) {
+        const all = await fetchAllBookings();
+        const mine = all.filter(
+          (b) => (b.referralCode || "").trim().toUpperCase() === cleanCode
+        );
+
+        const totalCommEarned = mine.reduce(
+          (sum, b) => sum + Math.round((Number(b.netAmount) || 0) * 0.1),
+          0
+        );
+
+        document.getElementById("creatorKpiCount").textContent = String(mine.length);
+        document.getElementById("creatorKpiEarned").textContent = formatINR(totalCommEarned);
+
+        if (!mine.length) {
+          document.getElementById("creatorKpiStatus").textContent = "Awaiting First Signed Booking";
+          document.getElementById("creatorBookingsContainer").innerHTML = `
+            <div class="rounded-3xl bg-charcoal border border-white/10 p-10 text-center space-y-2">
+              <p class="font-display text-lg font-bold text-ivory">No Signed Bookings Yet for ${cleanCode}</p>
+              <p class="text-xs sm:text-sm text-warmGrey max-w-lg mx-auto">
+                Share your referral code <strong class="text-goldLight">${cleanCode}</strong> on Instagram Stories &amp; Reels. As soon as a client signs their booking agreement using your code, it appears here live!
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const settledCount = mine.filter((b) => (b.payoutStatus || "").includes("Settled")).length;
+        const advPaidCount = mine.filter((b) => (b.payoutStatus || "").includes("Advance Paid")).length;
+        document.getElementById("creatorKpiStatus").textContent =
+          settledCount === mine.length
+            ? "All Commissions Settled"
+            : advPaidCount > 0
+              ? `${advPaidCount} Advance Verified • Payout Active`
+              : "Awaiting Client Booking Advance";
+
+        document.getElementById("creatorBookingsContainer").innerHTML = mine.map((b) => {
+          const net = Number(b.netAmount) || 0;
+          const comm = Math.round(net * 0.1);
+          const maskedName = maskClientName(b.clientName);
+          const statusLabel =
+            b.payoutStatus === "Advance Paid (50% Commission Due)"
+              ? "Advance Paid - 50% Released"
+              : b.payoutStatus === "Commission Paid & Settled"
+                ? "Settled"
+                : "Awaiting Advance";
+
+          return `
+            <div class="rounded-3xl bg-charcoal border border-gold/30 p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-lg bg-obsidian border border-gold/40 font-mono text-xs font-bold text-goldLight">${b.agreementId}</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-xs font-semibold text-emerald-300">Digitally Signed &#10004;</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-xs font-semibold text-goldLight">
+                  Payout: ${statusLabel}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Client (Privacy Protected)</span>
+                  <strong class="text-sm text-ivory block mt-0.5">${maskedName}</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Event Date</span>
+                  <strong class="text-sm text-ivory block mt-0.5">${b.eventDate || "Scheduled"}</strong>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Package Selected</span>
+                  <p class="text-ivory/90 mt-0.5 line-clamp-2">${b.packageName}</p>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Net Deal Value</span>
+                  <strong class="font-display text-base font-bold text-ivory block mt-0.5">${formatINR(net)}</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-goldLight">Your 10% Commission</span>
+                  <strong class="font-display text-lg font-bold text-goldLight block mt-0.5">${formatINR(comm)}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
     });
   </script>
