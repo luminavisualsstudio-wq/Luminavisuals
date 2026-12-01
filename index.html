@@ -1,17 +1,18 @@
+html
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumina Visuals — Photography &amp; Cinematic Films | Darbhanga</title>
-  <meta name="description" content="Lumina Visuals — Luxury Wedding Photography, Pre-Weddings, Events & Cinematic Films in Darbhanga, Bihar & Pan-India." />
+  <title>Lumina Visuals — Digital Client Agreement &amp; E-Sign Portal</title>
+  <meta name="description" content="Official Wedding Photography & Cinematography Booking Agreement for Lumina Visuals, Darbhanga, Bihar." />
 
-  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,21 +20,21 @@
         extend: {
           colors: {
             obsidian: '#070709',
-            surface: '#101014',
-            surfaceElevated: '#15151B',
+            charcoal: '#101014',
+            surface: '#17171D',
             gold: '#D4AF37',
-            goldLight: '#F3D98B',
-            ivory: '#F5F5F7',
-            muted: '#9CA3AF'
+            goldLight: '#F3E5AB',
+            goldDark: '#AA822B',
+            ivory: '#F8F6F0',
+            warmGrey: '#9CA3AF'
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
           },
-          boxShadow: {
-            goldGlow: '0 0 36px rgba(212, 175, 55, 0.16)',
-            goldStrong: '0 10px 40px -10px rgba(212, 175, 55, 0.35)'
+          backgroundImage: {
+            'gold-gradient': 'linear-gradient(135deg, #F3E5AB 0%, #D4AF37 52%, #AA822B 100%)'
           }
         }
       }
@@ -41,1872 +42,678 @@
   </script>
 
   <style>
-    /* Base Obsidian Canvas & Subtle Noise Texture */
     body {
       background-color: #070709;
-      color: #F5F5F7;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #F8F6F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
 
-    /* Elevated Glass Card Styling */
-    .luxury-card {
-      background: linear-gradient(165deg, rgba(21, 21, 27, 0.88) 0%, rgba(16, 16, 20, 0.94) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    canvas.sig-pad {
+      touch-action: none;
+      cursor: crosshair;
     }
 
-    .luxury-card:hover {
-      border-color: rgba(212, 175, 55, 0.42);
-    }
-
-    /* Interactive Golden Studio Light Beam */
-    #studioSpotlight {
-      background: radial-gradient(
-        620px circle at var(--spot-x, 50%) var(--spot-y, 38%),
-        rgba(212, 175, 55, 0.14),
-        rgba(243, 217, 139, 0.04) 40%,
-        transparent 72%
-      );
-      transition: opacity 0.4s ease;
-    }
-
-    /* F/1.2 Anamorphic Flare Mode */
-    .flare-active #anamorphicStreak {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-    #anamorphicStreak {
-      opacity: 0;
-      transform: scaleX(0.65);
-      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.12) 25%, rgba(243, 217, 139, 0.42) 50%, rgba(212, 175, 55, 0.12) 75%, transparent 100%);
-    }
-
-    /* Animated 8-Blade Iris Transitions */
-    .iris-blades-group {
-      transform-origin: 120px 120px;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .iris-outer-ring {
-      transform-origin: 120px 120px;
-      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .lens-stage:hover .iris-blades-group,
-    .lens-stage.iris-open .iris-blades-group {
-      transform: rotate(34deg) scale(1.13);
-    }
-    .lens-stage:hover .iris-outer-ring,
-    .lens-stage.iris-open .iris-outer-ring {
-      transform: rotate(-22deg);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #070709;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(212, 175, 55, 0.28);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(212, 175, 55, 0.5);
+    /* Clean Print Stylesheet for Saving Official PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printableContract {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        border: 2px solid #B8860B !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 24px !important;
+      }
+      .print-dark-text {
+        color: #111827 !important;
+      }
+      .print-gold-text {
+        color: #8A6508 !important;
+      }
+      .print-box {
+        background: #F9FAFB !important;
+        border-color: #D1D5DB !important;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-obsidian">
+<body class="selection:bg-gold selection:text-obsidian">
 
-  <!-- =====================================================================
-       TOP STICKY GLASS HEADER
-       ===================================================================== -->
-  <header class="sticky top-0 z-50 border-b border-gold/15 bg-obsidian/80 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Logo + Wordmark -->
-      <a href="#studio" class="flex items-center gap-3.5 group focus:outline-none">
-        <!-- Custom Gold LV Aperture SVG Logo -->
-        <div class="w-11 h-11 rounded-xl bg-surface border border-gold/30 flex items-center justify-center shadow-goldGlow group-hover:border-gold transition-colors">
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="27" stroke="#D4AF37" stroke-width="2" />
-            <circle cx="32" cy="32" r="21" stroke="#F3D98B" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
-            <!-- Subtle Aperture Blades -->
-            <path d="M32 6 L42 22 L24 22 Z" fill="#D4AF37" fill-opacity="0.18" />
-            <path d="M56 24 L42 36 L36 18 Z" fill="#D4AF37" fill-opacity="0.18" />
-            <path d="M48 54 L30 46 L44 33 Z" fill="#D4AF37" fill-opacity="0.18" />
-            <path d="M16 54 L22 35 L38 45 Z" fill="#D4AF37" fill-opacity="0.18" />
-            <path d="M8 24 L26 20 L20 38 Z" fill="#D4AF37" fill-opacity="0.18" />
-            <!-- LV Monogram -->
-            <text x="32" y="37" text-anchor="middle" fill="#F3D98B" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="18" letter-spacing="1">LV</text>
-          </svg>
-        </div>
+  <!-- =========================================================
+       TOP STUDIO HEADER BAR
+  ========================================================== -->
+  <header class="no-print bg-charcoal border-b border-white/10 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <svg viewBox="0 0 80 80" class="w-10 h-10 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="agGold" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F3E5AB" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#AA822B" />
+            </linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="37" stroke="url(#agGold)" stroke-width="2.4" />
+          <circle cx="40" cy="40" r="22" fill="#070709" stroke="url(#agGold)" stroke-width="1.2" />
+          <text x="40" y="46.5" text-anchor="middle" fill="url(#agGold)" font-family="Cinzel, serif" font-weight="800" font-size="21">LV</text>
+        </svg>
         <div>
-          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-ivory leading-none">
-            Lumina <span class="text-gold italic">Visuals</span>
-          </span>
-          <span class="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted mt-1">
-            Films &amp; Photography
-          </span>
+          <span class="block font-display text-sm sm:text-base font-bold tracking-[0.2em] text-ivory">LUMINA VISUALS</span>
+          <span class="block text-[10px] tracking-[0.22em] uppercase text-goldLight/85">Digital Agreement &amp; E-Sign Portal</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory/80" aria-label="Primary Navigation">
-        <a href="#studio" class="hover:text-goldLight transition-colors">Studio</a>
-        <a href="#standard-packs" class="hover:text-goldLight transition-colors">Standard Packs</a>
-        <a href="#mega-combos" class="hover:text-goldLight transition-colors">Mega Combos</a>
-        <a href="#quote-builder" class="hover:text-goldLight transition-colors">Quote Builder</a>
-      </nav>
-
-      <!-- Primary CTA -->
-      <div class="flex items-center gap-3">
-        <a href="#quote-builder" class="px-5 py-2.5 rounded-xl bg-gold text-obsidian font-semibold text-xs sm:text-sm tracking-wide hover:bg-goldLight transition-all shadow-goldGlow">
-          Get Quote
+      <div class="flex items-center gap-2.5">
+        <button
+          id="modeToggleBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-surface border border-gold/40 text-xs font-semibold text-goldLight hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+        >
+          Switch to Client E-Sign View
+        </button>
+        <a
+          href="index.html"
+          class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-medium text-warmGrey hover:text-ivory transition-colors"
+        >
+          &larr; Main Website
         </a>
       </div>
     </div>
   </header>
 
-  <!-- =====================================================================
-       INTERACTIVE HERO SECTION — CINEMA VIEWFINDER & OPTICAL STAGE
-       ===================================================================== -->
-  <section id="studio" class="relative min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-gold/15">
-    <!-- Interactive Cursor/Touch Studio Spotlight -->
-    <div id="studioSpotlight" class="pointer-events-none absolute inset-0 z-0"></div>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
 
-    <!-- Subtle Ambient Radial Backdrop -->
-    <div class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.08),transparent_60%)]"></div>
-
-    <!-- Toggleable Rule-of-Thirds Camera Grid Overlay -->
-    <div id="thirdsGridOverlay" class="pointer-events-none absolute inset-0 z-10 hidden opacity-35 transition-opacity duration-300" aria-hidden="true">
-      <div class="w-full h-full grid grid-cols-3 grid-rows-3">
-        <div class="border-r border-b border-gold/40"></div>
-        <div class="border-r border-b border-gold/40"></div>
-        <div class="border-b border-gold/40"></div>
-        <div class="border-r border-b border-gold/40"></div>
-        <div class="border-r border-b border-gold/40 flex items-center justify-center">
-          <div class="w-4 h-4 border border-gold/70 rounded-full"></div>
-        </div>
-        <div class="border-b border-gold/40"></div>
-        <div class="border-r border-gold/40"></div>
-        <div class="border-r border-gold/40"></div>
-        <div></div>
-      </div>
-    </div>
-
-    <!-- Camera Viewfinder Corner Brackets -->
-    <div class="pointer-events-none absolute inset-4 sm:inset-7 z-10" aria-hidden="true">
-      <div class="absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-gold/55 rounded-tl-md"></div>
-      <div class="absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-gold/55 rounded-tr-md"></div>
-      <div class="absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-gold/55 rounded-bl-md"></div>
-      <div class="absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-gold/55 rounded-br-md"></div>
-    </div>
-
-    <!-- Top Viewfinder HUD Bar -->
-    <div class="relative z-20 max-w-7xl w-full mx-auto px-6 sm:px-10 pt-8 sm:pt-10 flex flex-wrap items-center justify-between gap-4">
-      <!-- Live Telemetry Status -->
-      <div class="flex items-center gap-3 font-mono text-[11px] sm:text-xs text-muted tracking-wider">
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/90 border border-gold/25 text-ivory">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          REC &bull; 4K RAW 24FPS
-        </span>
-        <span class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-surface/70 border border-gold/15">
-          ISO 400 &bull; 5600K
-        </span>
-      </div>
-
-      <!-- Interactive HUD Toggles -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
-          id="toggleGridBtn"
-          aria-pressed="false"
-          class="px-3.5 py-2 rounded-xl bg-surface/90 border border-gold/25 text-xs font-mono text-ivory/90 hover:border-gold hover:text-goldLight transition-all cursor-pointer flex items-center gap-2"
-        >
-          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
-          </svg>
-          <span>Rule-of-Thirds Grid</span>
-        </button>
-
-        <button
-          type="button"
-          id="toggleFlareBtn"
-          aria-pressed="false"
-          class="px-3.5 py-2 rounded-xl bg-surface/90 border border-gold/25 text-xs font-mono text-ivory/90 hover:border-gold hover:text-goldLight transition-all cursor-pointer flex items-center gap-2"
-        >
-          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-          </svg>
-          <span>Aperture F/1.2 Flare</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Hero Centerpiece: 240px SVG Cinema Lens + Editorial Headline -->
-    <div class="relative z-20 max-w-5xl mx-auto px-6 sm:px-10 py-12 sm:py-16 text-center flex flex-col items-center">
-      <!-- Anamorphic Horizontal Lens Flare Streak (Visible when F/1.2 Flare active) -->
-      <div id="anamorphicStreak" class="pointer-events-none absolute top-28 sm:top-32 left-1/2 -translate-x-1/2 w-[92vw] max-w-4xl h-16 blur-xl rounded-full"></div>
-
-      <!-- Interactive 240px SVG Cinema Lens & 8-Blade Iris -->
-      <div
-        id="cinemaLensStage"
-        role="button"
-        tabindex="0"
-        aria-label="Interactive Lumina Visuals Cinema Lens — Click or hover to actuate aperture blades"
-        class="lens-stage relative w-[220px] h-[220px] sm:w-[240px] sm:h-[240px] mb-8 cursor-pointer select-none group focus:outline-none"
-      >
-        <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_0_32px_rgba(212,175,55,0.22)]" fill="none">
-          <defs>
-            <radialGradient id="lensGlassGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#1E1B14" />
-              <stop offset="65%" stop-color="#0D0D12" />
-              <stop offset="100%" stop-color="#070709" />
-            </radialGradient>
-            <linearGradient id="goldRimGrad" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F3D98B" />
-              <stop offset="50%" stop-color="#D4AF37" />
-              <stop offset="100%" stop-color="#8C6D1F" />
-            </linearGradient>
-            <clipPath id="irisClip">
-              <circle cx="120" cy="120" r="82" />
-            </clipPath>
-          </defs>
-
-          <!-- Outer Precision Knurled Barrel -->
-          <circle cx="120" cy="120" r="114" fill="#0B0B0F" stroke="url(#goldRimGrad)" stroke-width="2" />
-          <g class="iris-outer-ring">
-            <circle cx="120" cy="120" r="105" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="2 6" opacity="0.7" />
-            <circle cx="120" cy="120" r="95" stroke="#F3D98B" stroke-width="0.75" opacity="0.35" />
-            <!-- Focal Length & Aperture Markings -->
-            <text x="120" y="21" text-anchor="middle" fill="#D4AF37" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="2">50MM PRIME &bull; F/1.2</text>
-            <text x="120" y="226" text-anchor="middle" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="2">LUMINA OPTICS</text>
-          </g>
-
-          <!-- Inner Optical Glass Chamber -->
-          <circle cx="120" cy="120" r="84" fill="url(#lensGlassGrad)" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.55" />
-
-          <!-- 8-Blade Mechanical Iris -->
-          <g clip-path="url(#irisClip)" class="iris-blades-group">
-            <path d="M120 32 L175 82 L125 88 Z" fill="#17171F" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M182 58 L186 132 L144 102 Z" fill="#14141B" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M208 120 L158 175 L152 125 Z" fill="#17171F" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M182 182 L108 186 L138 144 Z" fill="#14141B" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M120 208 L65 158 L115 152 Z" fill="#17171F" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M58 182 L54 108 L96 138 Z" fill="#14141B" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M32 120 L82 65 L88 115 Z" fill="#17171F" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-            <path d="M58 58 L132 54 L102 96 Z" fill="#14141B" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.65" />
-          </g>
-
-          <!-- Center Aperture Core & LV Monogram -->
-          <circle cx="120" cy="120" r="38" fill="#09090D" stroke="url(#goldRimGrad)" stroke-width="1.75" />
-          <circle cx="120" cy="120" r="32" stroke="#F3D98B" stroke-width="0.6" stroke-opacity="0.4" />
-          <!-- Subtle Glass Reflection Arc -->
-          <path d="M98 102 A28 28 0 0 1 136 96" stroke="#F3D98B" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
-          <text x="120" y="128" text-anchor="middle" fill="#F3D98B" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="26" letter-spacing="2">LV</text>
-        </svg>
-        <span class="block mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-gold/80 group-hover:text-goldLight transition-colors">
-          Tap / Hover Lens Iris
-        </span>
-      </div>
-
-      <!-- Location Eyebrow -->
-      <p class="font-mono text-xs uppercase tracking-[0.26em] text-gold mb-4">
-        Darbhanga, Bihar &bull; Available Pan-India
-      </p>
-
-      <!-- Editorial Headline -->
-      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-ivory leading-[1.08] max-w-4xl">
-        Chasing Light, Creating <span class="text-goldLight italic font-semibold">Timeless Visuals.</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="mt-6 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-        Bespoke <span class="text-ivory font-medium">Weddings</span>, <span class="text-ivory font-medium">Pre-Weddings</span>, <span class="text-ivory font-medium">Events</span> &amp; <span class="text-ivory font-medium">Cinematic Reels</span> crafted with cinema-grade optics, calibrated color grading, and story-first direction.
-      </p>
-
-      <!-- Hero Dual CTAs -->
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-        <a href="#standard-packs" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold text-obsidian font-semibold text-sm tracking-wide hover:bg-goldLight transition-all shadow-goldStrong">
-          Explore Packages
-        </a>
-        <a href="#quote-builder" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-surface border border-gold/35 text-ivory font-semibold text-sm tracking-wide hover:border-gold hover:text-goldLight transition-all">
-          Build Custom Quote
-        </a>
-      </div>
-    </div>
-
-    <!-- Bottom Viewfinder Telemetry Strip -->
-    <div class="relative z-20 max-w-7xl w-full mx-auto px-6 sm:px-10 pb-8 sm:pb-10 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted">
-      <span>OPTICAL STUDIO &bull; ZERO STOCK IMAGERY</span>
-      <span class="text-gold/85">FOUNDING 5 LAUNCH PRIVILEGE: 30% OFF LIVE</span>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION A — STANDARD & SINGLE-EVENT PACKAGES (4 CARDS + CUSTOMISABLE)
-       ===================================================================== -->
-  <section id="standard-packs" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="max-w-3xl mb-14 sm:mb-16">
-      <span class="font-mono text-xs uppercase tracking-[0.24em] text-gold">01 // Single-Session &amp; Day Coverage</span>
-      <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-ivory leading-tight">
-        Standard &amp; Single-Event <span class="text-goldLight italic">Packages</span>
-      </h2>
-      <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
-        Transparent INR pricing tailored for portraits, intimate celebrations, pre-weddings, and individual wedding days—or build a bespoke package from scratch.
-      </p>
-    </div>
-
-    <!-- 5-Card Spacious Responsive Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-      <!-- Card 1: Portraits & Reels Shoot -->
-      <article class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300">
+    <!-- =========================================================
+         SECTION 1: STUDIO EDITOR PANEL (Hidden in ?mode=client)
+    ========================================================== -->
+    <section id="studioEditorPanel" class="no-print rounded-3xl bg-charcoal border border-gold/35 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
         <div>
-          <div class="flex items-center justify-between gap-4 mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold">
-              <!-- Bespoke Gold SVG Line-Art: Portrait Prime Lens -->
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="10" r="4" />
-                <path d="M5 20a7 7 0 0 1 14 0" />
-                <rect x="2" y="3" width="20" height="18" rx="4" />
-              </svg>
-            </div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">Half-Day</span>
-          </div>
-
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Portraits &amp; Reels Shoot</h3>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="font-mono text-3xl font-semibold text-goldLight">&#8377;2,999</span>
-            <span class="font-mono text-xs text-muted">/ session</span>
-          </div>
-
-          <ul class="mt-6 space-y-3 text-sm text-ivory/85 border-t border-gold/15 pt-6">
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Half-Day Directed Outdoor / Studio Session</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>15 Magazine-Retouched High-Res Portraits</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>1 Beat-Synced 4K Vertical Cinematic Reel</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Private High-Speed Google Drive Delivery</span></li>
-          </ul>
+          <span class="font-display text-xs uppercase tracking-[0.25em] text-gold">Studio Control Desk</span>
+          <h1 class="font-display text-2xl font-bold text-ivory mt-1">Prepare Client Booking Agreement</h1>
         </div>
-
-        <button
-          type="button"
-          data-select-mode="standard"
-          data-select-pack="portraits"
-          class="select-in-builder-btn mt-8 w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/35 text-goldLight font-semibold text-sm hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-        >
-          Select in Builder &rarr;
-        </button>
-      </article>
-
-      <!-- Card 2: Birthday & Family Event -->
-      <article class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300">
-        <div>
-          <div class="flex items-center justify-between gap-4 mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold">
-              <!-- Bespoke Gold SVG Line-Art: Cinema Clapper & Spark -->
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="7" width="18" height="14" rx="3" />
-                <path d="M3 11h18M7 3l2 4M14 3l2 4" />
-                <path d="M12 14v4M10 16h4" />
-              </svg>
-            </div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">Full Event</span>
-          </div>
-
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Birthday &amp; Family Event</h3>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="font-mono text-3xl font-semibold text-goldLight">&#8377;6,999</span>
-            <span class="font-mono text-xs text-muted">/ event</span>
-          </div>
-
-          <ul class="mt-6 space-y-3 text-sm text-ivory/85 border-t border-gold/15 pt-6">
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Full Event Coverage (Birthdays, Ring Ceremony, Anniversaries)</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Dedicated Photo + Candid Video Setup</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>All Color-Corrected High-Resolution Photos</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Edited Cinematic Event Highlight Film</span></li>
-          </ul>
-        </div>
-
-        <button
-          type="button"
-          data-select-mode="standard"
-          data-select-pack="event"
-          class="select-in-builder-btn mt-8 w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/35 text-goldLight font-semibold text-sm hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-        >
-          Select in Builder &rarr;
-        </button>
-      </article>
-
-      <!-- Card 3: Pre-Wedding Shoot -->
-      <article class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300">
-        <div>
-          <div class="flex items-center justify-between gap-4 mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold">
-              <!-- Bespoke Gold SVG Line-Art: Gimbal Stabilizer & Heart Horizon -->
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="8" r="5" />
-                <path d="M12 13v8M8 21h8M7 8h10" />
-              </svg>
-            </div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">Full-Day Concept</span>
-          </div>
-
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Pre-Wedding Shoot</h3>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="font-mono text-3xl font-semibold text-goldLight">&#8377;7,999</span>
-            <span class="font-mono text-xs text-muted">/ full day</span>
-          </div>
-
-          <ul class="mt-6 space-y-3 text-sm text-ivory/85 border-t border-gold/15 pt-6">
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Full-Day Multi-Outfit Concept Shoot</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Motorized Gimbal Cinema Motion Rig</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>35 Signature Retouched Editorial Stills</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>1 Save-the-Date Cinematic Teaser Reel</span></li>
-          </ul>
-        </div>
-
-        <button
-          type="button"
-          data-select-mode="standard"
-          data-select-pack="prewedding"
-          class="select-in-builder-btn mt-8 w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/35 text-goldLight font-semibold text-sm hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-        >
-          Select in Builder &rarr;
-        </button>
-      </article>
-
-      <!-- Card 4: Wedding Full Day -->
-      <article class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300">
-        <div>
-          <div class="flex items-center justify-between gap-4 mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold">
-              <!-- Bespoke Gold SVG Line-Art: Dual Cinema Cameras -->
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="2" y="7" width="13" height="10" rx="2.5" />
-                <path d="M15 10l6-3v10l-6-3z" />
-                <circle cx="8.5" cy="12" r="2.2" />
-              </svg>
-            </div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">Per Wedding Day</span>
-          </div>
-
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Wedding Full Day</h3>
-          <div class="mt-3 flex items-baseline gap-2">
-            <span class="font-mono text-3xl font-semibold text-goldLight">&#8377;11,999</span>
-            <span class="font-mono text-xs text-muted">/ day</span>
-          </div>
-
-          <ul class="mt-6 space-y-3 text-sm text-ivory/85 border-t border-gold/15 pt-6">
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Dedicated Multi-Cam Photo &amp; Video Team</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Complete Ritual &amp; Stage Coverage</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>All Edited High-Res Photos on Cloud Drive</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-gold mt-0.5">&#10022;</span><span>Full-Length Edited Wedding Documentary Video</span></li>
-          </ul>
-        </div>
-
-        <button
-          type="button"
-          data-select-mode="standard"
-          data-select-pack="wedding_day"
-          class="select-in-builder-btn mt-8 w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/35 text-goldLight font-semibold text-sm hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-        >
-          Select in Builder &rarr;
-        </button>
-      </article>
-
-      <!-- Card 5: Highlighted Customisable Pack (Build Your Own) -->
-      <article class="md:col-span-2 lg:col-span-2 rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#17150F] via-surface to-surfaceElevated border border-gold/45 shadow-goldGlow flex flex-col justify-between transition-all duration-300">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/50 flex items-center justify-center text-goldLight">
-                <!-- Bespoke Gold SVG Line-Art: Precision Sliders / Custom Rig -->
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                  <circle cx="9" cy="7" r="2.5" fill="#101014" />
-                  <circle cx="15" cy="12" r="2.5" fill="#101014" />
-                  <circle cx="10" cy="17" r="2.5" fill="#101014" />
-                </svg>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-[11px] uppercase tracking-wider text-goldLight">
-                Bespoke Studio Configurator
-              </span>
-            </div>
-            <span class="font-mono text-xs text-gold">Flexible Shoot Days &amp; Add-Ons</span>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-7">
-              <h3 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">
-                Customisable Pack <span class="text-goldLight italic">(Build Your Own)</span>
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
-                Need 2 wedding days + 1 day of 4K Aerial Drone + 2 Karizma Luxury Albums? Dial in exact shoot days, drone coverage, albums, and extra reels with live INR calculation.
-              </p>
-            </div>
-            <div class="lg:col-span-5 lg:text-right">
-              <span class="block font-mono text-xs uppercase tracking-widest text-muted">Starting From</span>
-              <span class="font-mono text-3xl sm:text-4xl font-semibold text-goldLight">&#8377;2,999</span>
-              <span class="block font-mono text-[11px] text-emerald-400 mt-1">Eligible for 30% Launch Privilege</span>
-            </div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          data-select-mode="custom"
-          data-select-pack="portraits"
-          class="select-in-builder-btn mt-8 w-full py-4 px-6 rounded-2xl bg-gold text-obsidian font-bold text-sm tracking-wide hover:bg-goldLight transition-all shadow-goldStrong cursor-pointer"
-        >
-          Open Customisable Pack Builder &rarr;
-        </button>
-      </article>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION B — 3 TIERED MEGA WEDDING & EVENT COMBO PACKS (DRONE INCLUDED)
-       ===================================================================== -->
-  <section id="mega-combos" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-b border-gold/15 bg-[#09090D]">
-    <div class="max-w-7xl mx-auto">
-      <div class="max-w-3xl mb-14 sm:mb-16">
-        <span class="font-mono text-xs uppercase tracking-[0.24em] text-gold">02 // Complete Multi-Function Production</span>
-        <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-ivory leading-tight">
-          Mega Wedding &amp; Event <span class="text-goldLight italic">Combo Packs</span>
-        </h2>
-        <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
-          All-inclusive wedding collections with <span class="text-ivory font-medium">4K Aerial Drone coverage already included</span> in every tier—crafted for seamless storytelling from Pre-Wedding to Vidaai.
-        </p>
+        <span class="text-xs text-warmGrey">Fill details below &amp; generate the client's WhatsApp e-sign link</span>
       </div>
 
-      <!-- 3 Balanced Tiered Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-        <!-- Tier 1: Essential Mega Combo -->
-        <article class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-6">
-              <span class="px-3 py-1 rounded-full bg-surfaceElevated border border-gold/30 font-mono text-[10px] font-semibold uppercase tracking-wider text-goldLight">
-                BUDGET-FRIENDLY
-              </span>
-              <!-- Gold Crest SVG -->
-              <svg class="w-8 h-8 text-gold" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
-                <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" />
-                <circle cx="16" cy="16" r="4" />
-              </svg>
-            </div>
-
-            <h3 class="font-serif text-3xl font-bold text-ivory">Essential Mega Combo</h3>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span class="font-mono text-4xl font-semibold text-goldLight">&#8377;34,999</span>
-              <span class="font-mono text-xs text-muted">all-inclusive</span>
-            </div>
-
-            <ul class="mt-6 space-y-3.5 text-sm text-ivory/90 border-t border-gold/15 pt-6">
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>1-Day Pre-Wedding + Main Wedding Day</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong class="text-goldLight">1-Day 4K Aerial Drone</strong> Included</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>2 Cinematic Reels + Wedding Highlights Film</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>Complete High-Res Google Drive Gallery</span></li>
-              <li class="flex items-start gap-2.5 text-muted"><span class="text-gold">&#43;</span><span>Optional 12x36 Karizma Album add-on available</span></li>
-            </ul>
-          </div>
-
-          <button
-            type="button"
-            data-select-mode="mega"
-            data-select-pack="essential_mega"
-            class="select-in-builder-btn mt-8 w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/40 text-goldLight font-semibold text-sm hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-          >
-            Customize This Combo &rarr;
-          </button>
-        </article>
-
-        <!-- Tier 2: Royal Signature Combo (Featured Gold-Bordered Card) -->
-        <article class="relative rounded-3xl p-7 sm:p-9 bg-gradient-to-b from-[#1A170E] via-[#121217] to-[#101014] border-2 border-gold shadow-goldStrong flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-6">
-              <span class="px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[10px] font-bold uppercase tracking-wider">
-                MOST POPULAR &bull; BEST VALUE
-              </span>
-              <!-- Royal Crown Crest SVG -->
-              <svg class="w-8 h-8 text-goldLight" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M5 23L3 10l7 5 6-8 6 8 7-5-2 13H5z" />
-                <path d="M5 26h22" />
-              </svg>
-            </div>
-
-            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Royal Signature Combo</h3>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span class="font-mono text-4xl font-semibold text-goldLight">&#8377;54,999</span>
-              <span class="font-mono text-xs text-muted">complete suite</span>
-            </div>
-
-            <ul class="mt-6 space-y-3.5 text-sm text-ivory/95 border-t border-gold/25 pt-6">
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>Pre-Wedding + <strong class="text-ivory">All Wedding Functions</strong> (Haldi, Mehendi, Sangeet, Wedding &amp; Vidaai)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong class="text-goldLight">Dual 4K Aerial Drone Coverage</strong> Included</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>3 Cinematic Reels + Full Wedding Documentary Film</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong class="text-goldLight">1x 12x36 Karizma Luxury Album</strong> (25 Sheets / 50 Pages) Included</span></li>
-            </ul>
-          </div>
-
-          <button
-            type="button"
-            data-select-mode="mega"
-            data-select-pack="royal_mega"
-            class="select-in-builder-btn mt-8 w-full py-4 px-5 rounded-2xl bg-gold text-obsidian font-bold text-sm hover:bg-goldLight transition-all shadow-goldGlow cursor-pointer"
-          >
-            Customize This Combo &rarr;
-          </button>
-        </article>
-
-        <!-- Tier 3: Imperial Grand Combo -->
-        <article class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-6">
-              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-[10px] font-semibold uppercase tracking-wider text-goldLight">
-                ALL-INCLUSIVE LUXURY
-              </span>
-              <!-- Imperial Diamond Crest SVG -->
-              <svg class="w-8 h-8 text-gold" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
-                <polygon points="16,2 30,16 16,30 2,16" />
-                <polygon points="16,7 25,16 16,25 7,16" />
-              </svg>
-            </div>
-
-            <h3 class="font-serif text-3xl font-bold text-ivory">Imperial Grand Combo</h3>
-            <div class="mt-3 flex items-baseline gap-2">
-              <span class="font-mono text-4xl font-semibold text-goldLight">&#8377;74,999</span>
-              <span class="font-mono text-xs text-muted">flagship</span>
-            </div>
-
-            <ul class="mt-6 space-y-3.5 text-sm text-ivory/90 border-t border-gold/15 pt-6">
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>Luxury Pre-Wedding + Multi-Day 4K Multi-Cam Production</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong class="text-goldLight">2-Day 4K Aerial Drone Coverage</strong> Included</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>5 Cinematic Reels + Same-Day Teaser Edit</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong class="text-goldLight">2x 12x36 Karizma Luxury Albums</strong> (Couple + Family Edition) Included</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>Full RAW + Edited Cloud Vault</span></li>
-            </ul>
-          </div>
-
-          <button
-            type="button"
-            data-select-mode="mega"
-            data-select-pack="imperial_mega"
-            class="select-in-builder-btn mt-8 w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/40 text-goldLight font-semibold text-sm hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
-          >
-            Customize This Combo &rarr;
-          </button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION C — SMART INTERACTIVE QUOTE & CUSTOM PACK BUILDER
-       ===================================================================== -->
-  <section id="quote-builder" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="max-w-3xl mb-12 sm:mb-14">
-      <span class="font-mono text-xs uppercase tracking-[0.24em] text-gold">03 // Live Interactive Estimate &amp; Booking</span>
-      <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-ivory leading-tight">
-        Smart Shoot <span class="text-goldLight italic">Quote Builder</span>
-      </h2>
-      <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
-        Select a Standard Package, customize a Mega Combo (with zero duplicate add-ons), or build your own shoot from scratch—then dispatch your quote directly via Email or WhatsApp.
-      </p>
-    </div>
-
-    <!-- 2-Column Responsive Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-      <!-- LEFT COLUMN: Configuration Panel (7 Cols on Desktop) -->
-      <div class="lg:col-span-7 luxury-card rounded-3xl p-6 sm:p-8 lg:p-9 space-y-8">
-        <!-- Top 3-Tab Mode Switcher -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
-          <label class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">
-            Step 1 &bull; Choose Booking Mode
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-1.5 rounded-2xl bg-obsidian border border-gold/20" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              id="tabStandardBtn"
-              data-mode="standard"
-              class="builder-tab-btn py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer"
-            >
-              Standard Packages
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tabMegaBtn"
-              data-mode="mega"
-              class="builder-tab-btn py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer"
-            >
-              Mega Combos
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tabCustomBtn"
-              data-mode="custom"
-              class="builder-tab-btn py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer"
-            >
-              Customisable Pack
-            </button>
-          </div>
+          <label for="edClientName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Client Full Name</label>
+          <input id="edClientName" type="text" placeholder="e.g. Rahul Kumar & Priya Kumari" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
         </div>
 
-        <!-- Dynamic Mode Body (Injected Cleanly via JS) -->
-        <div id="builderDynamicContainer" class="space-y-8"></div>
-
-        <!-- Founding 5 Launch Privilege Toggle (30% OFF) -->
-        <div class="rounded-2xl p-5 bg-gradient-to-r from-[#1A160C] to-obsidian border border-gold/40 flex items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-gold text-obsidian font-mono text-[10px] font-bold uppercase">30% OFF</span>
-              <h4 class="font-serif text-xl font-bold text-goldLight">Founding 5 Launch Privilege</h4>
-            </div>
-            <p class="text-xs sm:text-sm text-muted mt-1">
-              Exclusive Darbhanga launch offer for our first 5 bookings—applies 30% instant discount.
-            </p>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input type="checkbox" id="launchDiscountToggle" class="sr-only peer" checked />
-            <div class="w-14 h-8 bg-surface border border-gold/35 peer-focus:outline-none rounded-full peer peer-checked:bg-gold transition-colors after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-ivory peer-checked:after:bg-obsidian after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6"></div>
-          </label>
+        <div>
+          <label for="edClientPhone" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Client Mobile / WhatsApp</label>
+          <input id="edClientPhone" type="tel" placeholder="e.g. +91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
         </div>
 
-        <!-- Client Contact & Event Details Form -->
-        <div class="border-t border-gold/15 pt-8 space-y-5">
+        <div>
+          <label for="edEventType" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Event Type</label>
+          <input id="edEventType" type="text" value="Wedding Celebration" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="edEventDates" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Event Date(s)</label>
+          <input id="edEventDates" type="text" placeholder="e.g. 24–26 Nov 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="edVenue" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">City / Venue</label>
+          <input id="edVenue" type="text" placeholder="e.g. Darbhanga, Bihar" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="edReferralCode" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Referral Code (Optional)</label>
+          <input id="edReferralCode" type="text" placeholder="e.g. NONE or CODE10" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase focus:outline-none focus:border-gold" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="edPackageName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Selected Package &amp; Deliverables</label>
+          <input id="edPackageName" type="text" value="Gold Cinema Combo (2-3 Days) — Candid + Traditional Photo & Cinema, 4K Drone, 35-Sheet Karizma Album" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="edTotalAmount" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">Final Agreed Amount (₹)</label>
+          <input id="edTotalAmount" type="number" value="38499" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gold/45 text-sm text-goldLight font-bold focus:outline-none focus:border-gold" />
+        </div>
+      </div>
+
+      <!-- Studio Signature Pad + Share Link Actions -->
+      <div class="grid md:grid-cols-12 gap-6 items-end pt-2 border-t border-white/10">
+        <div class="md:col-span-5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] uppercase tracking-widest text-gold">
-              Step 3 &bull; Your Event &amp; Contact Details
-            </span>
-            <span class="font-mono text-[11px] text-muted">No spam, instant quote</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-goldLight">Studio Authorized Signature</span>
+            <button type="button" id="clearStudioSigBtn" class="text-xs text-warmGrey hover:text-goldLight underline cursor-pointer">Clear</button>
           </div>
+          <canvas id="studioSigCanvas" width="380" height="110" class="sig-pad w-full h-28 rounded-xl bg-obsidian border border-gold/40"></canvas>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Full Name -->
-            <div>
-              <label for="clientNameInput" class="block text-xs font-medium text-ivory/85 mb-1.5">Full Name *</label>
-              <input
-                type="text"
-                id="clientNameInput"
-                placeholder="e.g. Aarav Jha"
-                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-gold/25 text-ivory placeholder-muted/55 text-sm focus:outline-none focus:border-gold transition-colors"
-              />
-            </div>
-
-            <!-- Phone / WhatsApp -->
-            <div>
-              <label for="clientPhoneInput" class="block text-xs font-medium text-ivory/85 mb-1.5">Phone / WhatsApp *</label>
-              <input
-                type="tel"
-                id="clientPhoneInput"
-                placeholder="e.g. 9876543210"
-                class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-gold/25 text-ivory placeholder-muted/55 text-sm focus:outline-none focus:border-gold transition-colors"
-              />
-            </div>
-          </div>
-
-          <!-- Email Address + 1-Tap Domain Helper Chips -->
-          <div>
-            <label for="clientEmailInput" class="block text-xs font-medium text-ivory/85 mb-1.5">Email Address *</label>
-            <input
-              type="email"
-              id="clientEmailInput"
-              placeholder="yourname@gmail.com"
-              autocomplete="email"
-              class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-gold/25 text-ivory placeholder-muted/55 text-sm focus:outline-none focus:border-gold transition-colors"
-            />
-            <!-- 1-Tap Domain Helper Chips -->
-            <div class="mt-2.5 flex flex-wrap items-center gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Quick Complete:</span>
-              <button type="button" data-domain="@gmail.com" class="email-domain-chip px-2.5 py-1 rounded-lg bg-obsidian border border-gold/25 font-mono text-xs text-goldLight hover:border-gold hover:bg-gold/10 transition-colors cursor-pointer">
-                @gmail.com
-              </button>
-              <button type="button" data-domain="@yahoo.com" class="email-domain-chip px-2.5 py-1 rounded-lg bg-obsidian border border-gold/25 font-mono text-xs text-goldLight hover:border-gold hover:bg-gold/10 transition-colors cursor-pointer">
-                @yahoo.com
-              </button>
-              <button type="button" data-domain="@outlook.com" class="email-domain-chip px-2.5 py-1 rounded-lg bg-obsidian border border-gold/25 font-mono text-xs text-goldLight hover:border-gold hover:bg-gold/10 transition-colors cursor-pointer">
-                @outlook.com
-              </button>
-            </div>
-          </div>
-
-          <!-- Event Date & City -->
-          <div>
-            <label for="eventDateCityInput" class="block text-xs font-medium text-ivory/85 mb-1.5">Event Date &amp; City / Venue *</label>
-            <input
-              type="text"
-              id="eventDateCityInput"
-              placeholder="e.g. 18 Dec 2026 &bull; Darbhanga"
-              class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-gold/25 text-ivory placeholder-muted/55 text-sm focus:outline-none focus:border-gold transition-colors"
-            />
-          </div>
+        <div class="md:col-span-7 flex flex-col sm:flex-row flex-wrap gap-3">
+          <button
+            id="shareClientWhatsappBtn"
+            type="button"
+            class="flex-1 py-3.5 px-5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer text-center"
+          >
+            Send E-Sign Link to Client on WhatsApp
+          </button>
+          <button
+            id="copyClientLinkBtn"
+            type="button"
+            class="py-3.5 px-5 rounded-xl bg-surface border border-gold/40 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+          >
+            Copy Client Link
+          </button>
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: Live Sticky Estimate & Instant Booking Card (5 Cols on Desktop) -->
-      <aside class="lg:col-span-5 lg:sticky lg:top-28 luxury-card rounded-3xl p-6 sm:p-8 border-gold/30 shadow-goldGlow space-y-6">
-        <div class="flex items-center justify-between border-b border-gold/15 pb-4">
-          <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">Live Estimate Sheet</span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mt-0.5">Your Shoot Summary</h3>
-          </div>
-          <span id="summaryModeBadge" class="px-3 py-1 rounded-full bg-obsidian border border-gold/30 font-mono text-[10px] uppercase text-goldLight">
-            Mega Combo
+      <div id="studioShareFeedback" class="hidden p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs text-emerald-300 font-medium"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: OFFICIAL PRINTABLE AGREEMENT + CLIENT SIGNATURE
+    ========================================================== -->
+    <article id="printableContract" class="rounded-3xl bg-charcoal border border-gold/40 p-6 sm:p-10 lg:p-12 space-y-8 shadow-2xl">
+      <!-- Contract Letterhead -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gold/30">
+        <div>
+          <span class="font-display text-xs uppercase tracking-[0.28em] text-gold print-gold-text">Official Service Contract</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ivory print-dark-text mt-1">LUMINA VISUALS</h2>
+          <p class="text-xs text-warmGrey print-dark-text mt-0.5">Films &amp; Photography &bull; Darbhanga, Bihar &bull; luminavisuals.studio@gmail.com</p>
+        </div>
+        <div class="sm:text-right">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] font-mono text-goldLight print-gold-text" id="contractRefId">
+            REF: LV-2026-001
           </span>
+          <p class="text-xs text-warmGrey print-dark-text mt-1.5" id="contractIssueDate"></p>
         </div>
-
-        <!-- Itemized Breakdown List -->
-        <div id="quoteBreakdownList" class="space-y-3 text-sm"></div>
-
-        <!-- Included Highlights Pills (Visible in Mega Combo Mode) -->
-        <div id="quoteIncludedHighlights" class="hidden pt-2 border-t border-gold/15">
-          <span class="block font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">Included in Your Combo:</span>
-          <div id="quoteIncludedPills" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <!-- Subtotal, Launch Discount & Final INR Total -->
-        <div class="border-t border-gold/20 pt-5 space-y-2.5">
-          <div class="flex items-center justify-between text-sm text-muted">
-            <span>Subtotal</span>
-            <span id="quoteSubtotalText" class="font-mono">&#8377;54,999</span>
-          </div>
-
-          <div id="quoteDiscountRow" class="flex items-center justify-between text-sm text-emerald-400">
-            <span>Founding 5 Launch Privilege (30% Off)</span>
-            <span id="quoteDiscountText" class="font-mono">-&#8377;16,500</span>
-          </div>
-
-          <div class="pt-3 border-t border-gold/20 flex items-baseline justify-between gap-4">
-            <div>
-              <span class="block font-mono text-[11px] uppercase tracking-widest text-gold">Final Estimate</span>
-              <span class="text-xs text-muted">Inclusive of editing &amp; cloud delivery</span>
-            </div>
-            <div class="text-right">
-              <span id="quoteOriginalStrike" class="block font-mono text-xs text-muted line-through">&#8377;54,999</span>
-              <span id="quoteFinalTotalText" class="font-mono text-3xl sm:text-4xl font-semibold text-goldLight">&#8377;38,499</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Graceful Inline Status / Confirmation Card (Never Ugly Red Boxes) -->
-        <div id="bookingFeedbackCard" class="hidden rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed"></div>
-
-        <!-- Two Primary Action Buttons -->
-        <div class="space-y-3 pt-1">
-          <button
-            type="button"
-            id="sendDirectEmailBtn"
-            class="w-full py-4 px-5 rounded-2xl bg-gold text-obsidian font-bold text-sm tracking-wide hover:bg-goldLight disabled:opacity-65 disabled:cursor-not-allowed transition-all shadow-goldStrong flex items-center justify-center gap-2.5 cursor-pointer"
-          >
-            <svg id="emailBtnIcon" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <svg id="emailBtnSpinner" class="hidden w-5 h-5 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-            </svg>
-            <span id="sendDirectEmailLabel">Send Quote Directly via Email</span>
-          </button>
-
-          <button
-            type="button"
-            id="lockWhatsappBtn"
-            class="w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-emerald-500/45 text-emerald-300 font-semibold text-sm hover:bg-emerald-500/15 hover:border-emerald-400 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
-          >
-            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
-            </svg>
-            <span>Lock Quote via WhatsApp</span>
-          </button>
-        </div>
-
-        <p class="text-center font-mono text-[11px] text-muted">
-          Direct dispatch to <span class="text-ivory/80">luminavisuals.studio@gmail.com</span>
-        </p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       LUXURY FOOTER
-       ===================================================================== -->
-  <footer class="border-t border-gold/15 bg-[#050507] py-14 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div>
-        <div class="flex items-center gap-3">
-          <span class="font-serif text-2xl font-bold text-ivory">Lumina <span class="text-gold italic">Visuals</span></span>
-          <span class="px-2.5 py-0.5 rounded-full bg-surface border border-gold/25 font-mono text-[10px] text-goldLight">EST. 2026</span>
-        </div>
-        <p class="mt-2 text-sm text-muted">
-          Photography &amp; Cinematic Films &bull; Darbhanga, Bihar, India (Available Pan-India)
-        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-5 text-sm">
-        <a
-          id="footerInstagramLink"
-          href="https://instagram.com/luminavisuals.studio"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-4 py-2.5 rounded-xl bg-surface border border-gold/25 text-ivory/90 hover:border-gold hover:text-goldLight transition-colors font-mono text-xs"
-        >
-          Instagram: @luminavisuals.studio &#8599;
-        </a>
-        <a
-          href="mailto:luminavisuals.studio@gmail.com"
-          class="px-4 py-2.5 rounded-xl bg-surface border border-gold/25 text-ivory/90 hover:border-gold hover:text-goldLight transition-colors font-mono text-xs"
-        >
-          luminavisuals.studio@gmail.com
-        </a>
+      <!-- Booking Details Summary Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 p-5 rounded-2xl bg-obsidian border border-white/10 print-box">
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Client Name</span>
+          <strong class="text-sm sm:text-base text-ivory print-dark-text" id="dispClientName">Valued Client</strong>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Client Contact</span>
+          <strong class="text-sm sm:text-base text-ivory print-dark-text" id="dispClientPhone">Provided on Booking</strong>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Event Type</span>
+          <strong class="text-sm sm:text-base text-ivory print-dark-text" id="dispEventType">Wedding Celebration</strong>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Event Date(s)</span>
+          <strong class="text-sm sm:text-base text-ivory print-dark-text" id="dispEventDates">As Scheduled</strong>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">City / Venue</span>
+          <strong class="text-sm sm:text-base text-ivory print-dark-text" id="dispVenue">Darbhanga, Bihar</strong>
+        </div>
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Referral Code</span>
+          <strong class="text-sm sm:text-base text-goldLight print-gold-text" id="dispReferralCode">None</strong>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3 pt-2 border-t border-white/10">
+          <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Booked Package &amp; Deliverables</span>
+          <strong class="text-sm text-ivory print-dark-text" id="dispPackageName">Gold Cinema Combo (2-3 Days)</strong>
+        </div>
       </div>
-    </div>
-  </footer>
 
-  <!-- =====================================================================
-       APPLICATION CONFIGURATION & INTERACTIVE LOGIC
-       ===================================================================== -->
+      <!-- Payment Schedule Breakdown (40% / 50% / 10%) -->
+      <div class="space-y-3">
+        <h3 class="font-display text-sm uppercase tracking-widest text-goldLight print-gold-text">Payment Schedule &amp; Investment</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-obsidian border border-gold/35 print-box">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Total Net Package</span>
+            <strong class="font-display text-lg sm:text-xl text-goldLight print-gold-text" id="dispTotalAmt">₹38,499</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 print-box">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Booking Advance (40%)</span>
+            <strong class="font-display text-base sm:text-lg text-ivory print-dark-text" id="dispAdvanceAmt">₹15,400</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 print-box">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">On Event Day (50%)</span>
+            <strong class="font-display text-base sm:text-lg text-ivory print-dark-text" id="dispEventDayAmt">₹19,250</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 print-box">
+            <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Album Delivery (10%)</span>
+            <strong class="font-display text-base sm:text-lg text-ivory print-dark-text" id="dispDeliveryAmt">₹3,849</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Terms & Conditions -->
+      <div class="space-y-2.5 text-xs sm:text-sm text-ivory/80 print-dark-text leading-relaxed">
+        <h3 class="font-display text-sm uppercase tracking-widest text-goldLight print-gold-text">Standard Studio Terms</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Date Reservation:</strong> Dates are exclusively locked upon receipt of the 40% booking advance and signed agreement.</li>
+          <li><strong>Delivery Timelines:</strong> Edited digital photos &amp; highlight reels are delivered within 15–20 working days; full cinematic wedding films and 12x36 Karizma albums are delivered within 35–45 working days after photo selection.</li>
+          <li><strong>Travel &amp; Hospitality:</strong> Outstation travel/accommodation beyond Darbhanga city limits (if applicable) will be arranged or reimbursed as discussed.</li>
+          <li><strong>Data Backup &amp; Copyright:</strong> Lumina Visuals retains safe raw backups until final delivery and reserves portfolio showcase rights unless requested otherwise in writing.</li>
+        </ul>
+      </div>
+
+      <!-- =========================================================
+           BOTTOM SIGNATURE SECTION (Studio + Interactive Client E-Sign)
+      ========================================================== -->
+      <div class="pt-6 border-t border-gold/30 grid md:grid-cols-2 gap-8 items-start">
+        <!-- Left: Studio Authorized Signatory Display -->
+        <div class="space-y-2.5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-goldLight print-gold-text">
+            For Lumina Visuals (Authorized Studio Signatory)
+          </span>
+          <div class="h-32 rounded-2xl bg-obsidian border border-white/15 print-box flex items-center justify-center p-3 overflow-hidden">
+            <img id="studioSigPreviewImg" alt="Lumina Visuals Signature" class="max-h-24 object-contain hidden" />
+            <span id="studioSigTextStamp" class="font-serif italic text-2xl text-goldLight print-gold-text">Lumina Visuals — Darbhanga</span>
+          </div>
+          <p class="text-[11px] text-warmGrey">Verified Digital Studio Seal</p>
+        </div>
+
+        <!-- Right: Client Interactive E-Signature Pad & Submit -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="clientTypedSigner" class="text-xs font-semibold uppercase tracking-wider text-goldLight print-gold-text">
+              Client Digital Signature <span class="text-red-400">*</span>
+            </label>
+            <button type="button" id="clearClientSigBtn" class="no-print text-xs text-warmGrey hover:text-goldLight underline cursor-pointer">
+              Clear Signature
+            </button>
+          </div>
+
+          <!-- Touch & Mouse HTML5 Canvas Signature Pad -->
+          <canvas id="clientSigCanvas" width="440" height="130" class="sig-pad w-full h-32 rounded-2xl bg-obsidian border-2 border-dashed border-gold/55 print-box"></canvas>
+
+          <div class="no-print space-y-3 pt-1">
+            <input
+              id="clientTypedSigner"
+              type="text"
+              placeholder="Type your full name to confirm signature"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+            />
+
+            <label class="flex items-start gap-2.5 text-xs text-ivory/85 cursor-pointer">
+              <input id="agreeTermsCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D4AF37] rounded" />
+              <span>I have reviewed the package deliverables, payment schedule, and terms above, and confirm my digital signature.</span>
+            </label>
+
+            <!-- Inline Validation Alert -->
+            <div id="signErrorAlert" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300"></div>
+
+            <!-- PRIMARY ACTION: Confirm & Send Signed Agreement on WhatsApp -->
+            <button
+              id="sendSignedWhatsappBtn"
+              type="button"
+              class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-gold text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-emerald-950/50 cursor-pointer flex items-center justify-center gap-2.5"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>Confirm &amp; Send Signed Agreement on WhatsApp</span>
+            </button>
+
+            <!-- Secondary Actions: Email Signed Copy & Download/Print PDF -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                id="sendSignedEmailBtn"
+                type="button"
+                class="py-2.5 px-3 rounded-xl bg-surface border border-gold/35 text-goldLight font-semibold text-xs hover:bg-gold hover:text-obsidian transition-all cursor-pointer"
+              >
+                Send via Email
+              </button>
+              <button
+                id="printPdfBtn"
+                type="button"
+                class="py-2.5 px-3 rounded-xl bg-obsidian border border-white/15 text-ivory/85 font-semibold text-xs hover:border-gold/50 transition-all cursor-pointer"
+              >
+                Save / Print PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Signed Confirmation Stamp -->
+          <div id="signedConfirmationBox" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-300 space-y-1">
+            <p class="font-bold">&#10003; Agreement Digitally Signed &amp; Timestamped!</p>
+            <p id="signedTimestampText" class="font-mono text-[11px]"></p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT: STUDIO_CONFIG, URL PARAMS, CANVAS SIGNATURES & SEND
+  ========================================================== -->
   <script>
-    /**
-     * STUDIO_CONFIG — Edit your contact handles or optional Web3Forms key here.
-     * - whatsappNumber: Include country code without '+' (e.g., "919876543210")
-     * - web3formsKey: "52581672-3f60-4232-a8cf-45b2d2552b2f"
-     */
     const STUDIO_CONFIG = {
       studioName: "Lumina Visuals",
-      email: "luminavisuals.studio@gmail.com",
-      whatsappNumber: "918207407889",
-      instagramHandle: "luminavisuals.studio",
-      web3formsKey: "",
-      launchDiscountPercent: 30,
-
-      standardPackages: [
-        {
-          id: "portraits",
-          name: "Portraits & Reels Shoot",
-          price: 2999,
-          unit: "session",
-          summary: "Half-Day Session • 15 Retouched Portraits • 1 Cinematic Reel • Drive Delivery"
-        },
-        {
-          id: "event",
-          name: "Birthday & Family Event",
-          price: 6999,
-          unit: "event",
-          summary: "Full Event Coverage • Photo + Candid Video Setup • Edited Photos + Highlight Film"
-        },
-        {
-          id: "prewedding",
-          name: "Pre-Wedding Shoot",
-          price: 7999,
-          unit: "full day",
-          summary: "Full-Day Concept Shoot • Gimbal Cinema Rig • 35 Retouched Stills • 1 Teaser Reel"
-        },
-        {
-          id: "wedding_day",
-          name: "Wedding Full Day",
-          price: 11999,
-          unit: "day",
-          multiDay: true,
-          summary: "Multi-Cam Photo & Video Team • Full Ritual Coverage • Edited Photos + Full Video"
-        }
-      ],
-
-      standardAddOns: [
-        {
-          id: "drone",
-          name: "4K Aerial Drone Coverage",
-          price: 4999,
-          desc: "Licensed drone pilot with 4K cinematic aerial sequences"
-        },
-        {
-          id: "album",
-          name: "12x36 Karizma Luxury Album (50 Pages)",
-          price: 9999,
-          desc: "25 non-tearable sheets / 50 pages with custom presentation box"
-        },
-        {
-          id: "extra_reel",
-          name: "Extra Cinematic Reel",
-          price: 2499,
-          desc: "Additional beat-synced 4K vertical reel with custom color grade"
-        }
-      ],
-
-      megaCombos: [
-        {
-          id: "essential_mega",
-          badge: "BUDGET-FRIENDLY",
-          name: "Essential Mega Combo",
-          price: 34999,
-          includedPills: [
-            "1-Day Pre-Wedding + Main Wedding Day",
-            "1-Day 4K Aerial Drone Included",
-            "2 Cinematic Reels + Highlights Film",
-            "High-Res Google Drive Gallery"
-          ],
-          allowedUpgrades: [
-            {
-              id: "karizma_album_1",
-              name: "1x 12x36 Karizma Album (50 Pages)",
-              price: 9999,
-              desc: "Add a 25-sheet / 50-page luxury Karizma album to your combo"
-            },
-            {
-              id: "extra_reel",
-              name: "Extra Cinematic Reel",
-              price: 2499,
-              desc: "Additional beat-synced 4K vertical reel"
-            }
-          ]
-        },
-        {
-          id: "royal_mega",
-          badge: "MOST POPULAR • BEST VALUE",
-          name: "Royal Signature Combo",
-          price: 54999,
-          includedPills: [
-            "Pre-Wedding + All Wedding Functions",
-            "Dual 4K Aerial Drone Coverage Included",
-            "3 Cinematic Reels + Full Wedding Film",
-            "1x 12x36 Karizma Luxury Album Included"
-          ],
-          allowedUpgrades: [
-            {
-              id: "family_karizma_album",
-              name: "2nd Family 12x36 Karizma Album",
-              price: 9999,
-              desc: "Matching 25-sheet / 50-page Karizma edition for family"
-            },
-            {
-              id: "extra_reel",
-              name: "Extra Cinematic Reel",
-              price: 2499,
-              desc: "Additional beat-synced 4K vertical reel"
-            }
-          ]
-        },
-        {
-          id: "imperial_mega",
-          badge: "ALL-INCLUSIVE LUXURY",
-          name: "Imperial Grand Combo",
-          price: 74999,
-          includedPills: [
-            "Luxury Pre-Wedding + Multi-Day 4K Multi-Cam",
-            "2-Day 4K Aerial Drone Coverage Included",
-            "5 Cinematic Reels + Same-Day Teaser Edit",
-            "2x 12x36 Karizma Luxury Albums Included",
-            "Full RAW + Edited Cloud Vault"
-          ],
-          allowedUpgrades: [] // Zero extra add-ons needed
-        }
-      ],
-
-      customRates: {
-        dronePerDay: 4999,
-        albumEach: 9999,
-        reelEach: 2499
-      }
+      city: "Darbhanga, Bihar",
+      whatsappNumber: "91XXXXXXXXXX", // Replace XXXXXXXXXX with your 10-digit mobile number; falls back to https://wa.me/?text= if 'X' remains
+      email: "luminavisuals.studio@gmail.com"
     };
 
     document.addEventListener("DOMContentLoaded", () => {
-      // Builder State
-      const state = {
-        mode: "mega", // 'standard' | 'mega' | 'custom'
-        selectedStandardId: "wedding_day",
-        standardWeddingDays: 1,
-        standardAddons: new Set(),
-        selectedMegaId: "royal_mega",
-        megaUpgrades: new Set(),
-        customBaseId: "wedding_day",
-        customShootDays: 2,
-        customDroneDays: 1,
-        customAlbums: 1,
-        customReels: 2,
-        launchDiscountActive: true
-      };
+      const formatINR = (num) => "₹" + Math.round(Number(num || 0)).toLocaleString("en-IN");
 
-      const formatINR = (num) => "₹" + Math.round(num).toLocaleString("en-IN");
-
-      // ===================================================================
-      // 1. HERO INTERACTIVE SPOTLIGHT, VIEWFINDER GRID, FLARE & LENS IRIS
-      // ===================================================================
-      const studioSection = document.getElementById("studio");
-      const spotlight = document.getElementById("studioSpotlight");
-      const toggleGridBtn = document.getElementById("toggleGridBtn");
-      const thirdsGridOverlay = document.getElementById("thirdsGridOverlay");
-      const toggleFlareBtn = document.getElementById("toggleFlareBtn");
-      const cinemaLensStage = document.getElementById("cinemaLensStage");
-
-      const updateSpotlight = (clientX, clientY) => {
-        const rect = studioSection.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width) * 100;
-        const y = ((clientY - rect.top) / rect.height) * 100;
-        spotlight.style.setProperty("--spot-x", `${x.toFixed(1)}%`);
-        spotlight.style.setProperty("--spot-y", `${y.toFixed(1)}%`);
-      };
-
-      studioSection.addEventListener("mousemove", (e) => updateSpotlight(e.clientX, e.clientY));
-      studioSection.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches[0]) {
-          updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+      function buildWhatsAppUrl(text, customRecipientNumber = "") {
+        const target = customRecipientNumber || String(STUDIO_CONFIG.whatsappNumber || "");
+        const encoded = encodeURIComponent(text);
+        if (target.toUpperCase().includes("X")) {
+          return `https://wa.me/?text=${encoded}`;
         }
-      }, { passive: true });
+        const digits = target.replace(/\D/g, "");
+        return digits ? `https://wa.me/${digits}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      }
 
-      toggleGridBtn.addEventListener("click", () => {
-        const isHidden = thirdsGridOverlay.classList.toggle("hidden");
-        const active = !isHidden;
-        toggleGridBtn.setAttribute("aria-pressed", String(active));
-        toggleGridBtn.classList.toggle("border-gold", active);
-        toggleGridBtn.classList.toggle("text-goldLight", active);
-      });
+      document.getElementById("contractIssueDate").textContent =
+        "Issued: " + new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 
-      toggleFlareBtn.addEventListener("click", () => {
-        const active = studioSection.classList.toggle("flare-active");
-        toggleFlareBtn.setAttribute("aria-pressed", String(active));
-        toggleFlareBtn.classList.toggle("border-gold", active);
-        toggleFlareBtn.classList.toggle("text-goldLight", active);
-      });
+      // ---------------------------------------------------------
+      // Signature Pad Helper (Mouse + Touch Support)
+      // ---------------------------------------------------------
+      function setupSignaturePad(canvasId, onDrawCallback) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+        let hasStrokes = false;
 
-      const toggleIrisState = () => cinemaLensStage.classList.toggle("iris-open");
-      cinemaLensStage.addEventListener("click", toggleIrisState);
-      cinemaLensStage.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleIrisState();
+        ctx.strokeStyle = "#F3E5AB";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        function getCoords(evt) {
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
+          };
         }
-      });
 
-      // ===================================================================
-      // 2. QUOTE CALCULATION ENGINE
-      // ===================================================================
-      function calculateQuote() {
-        const lineItems = [];
-        let includedPills = [];
-        let modeBadge = "";
+        function startDraw(evt) {
+          drawing = true;
+          hasStrokes = true;
+          const pos = getCoords(evt);
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y);
+          if (onDrawCallback) onDrawCallback();
+        }
 
-        if (state.mode === "standard") {
-          modeBadge = "Standard Pack";
-          const pkg = STUDIO_CONFIG.standardPackages.find((p) => p.id === state.selectedStandardId) || STUDIO_CONFIG.standardPackages[0];
-          const qty = pkg.multiDay ? state.standardWeddingDays : 1;
-          const baseTotal = pkg.price * qty;
-          lineItems.push({
-            label: pkg.multiDay ? `${pkg.name} (${qty} ${qty > 1 ? "Days" : "Day"})` : pkg.name,
-            amount: baseTotal
-          });
+        function moveDraw(evt) {
+          if (!drawing) return;
+          evt.preventDefault();
+          const pos = getCoords(evt);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+          if (onDrawCallback) onDrawCallback();
+        }
 
-          STUDIO_CONFIG.standardAddOns.forEach((addon) => {
-            if (state.standardAddons.has(addon.id)) {
-              lineItems.push({ label: addon.name, amount: addon.price });
-            }
-          });
-        } else if (state.mode === "mega") {
-          modeBadge = "Mega Combo";
-          const combo = STUDIO_CONFIG.megaCombos.find((c) => c.id === state.selectedMegaId) || STUDIO_CONFIG.megaCombos[1];
-          lineItems.push({ label: combo.name, amount: combo.price });
-          includedPills = combo.includedPills;
+        function endDraw() {
+          drawing = false;
+        }
 
-          combo.allowedUpgrades.forEach((upg) => {
-            if (state.megaUpgrades.has(upg.id)) {
-              lineItems.push({ label: upg.name, amount: upg.price });
-            }
-          });
-        } else {
-          modeBadge = "Custom Pack";
-          const basePkg = STUDIO_CONFIG.standardPackages.find((p) => p.id === state.customBaseId) || STUDIO_CONFIG.standardPackages[3];
-          lineItems.push({
-            label: `${basePkg.name} (${state.customShootDays} ${state.customShootDays > 1 ? "Days" : "Day"})`,
-            amount: basePkg.price * state.customShootDays
-          });
-          if (state.customDroneDays > 0) {
-            lineItems.push({
-              label: `4K Aerial Drone (${state.customDroneDays} ${state.customDroneDays > 1 ? "Days" : "Day"})`,
-              amount: state.customDroneDays * STUDIO_CONFIG.customRates.dronePerDay
-            });
+        canvas.addEventListener("mousedown", startDraw);
+        canvas.addEventListener("mousemove", moveDraw);
+        window.addEventListener("mouseup", endDraw);
+
+        canvas.addEventListener("touchstart", startDraw, { passive: false });
+        canvas.addEventListener("touchmove", moveDraw, { passive: false });
+        canvas.addEventListener("touchend", endDraw);
+
+        return {
+          clear() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasStrokes = false;
+          },
+          isSigned() {
+            return hasStrokes;
+          },
+          toDataURL() {
+            return canvas.toDataURL("image/png");
           }
-          if (state.customAlbums > 0) {
-            lineItems.push({
-              label: `12x36 Karizma Luxury Album (${state.customAlbums}x)`,
-              amount: state.customAlbums * STUDIO_CONFIG.customRates.albumEach
-            });
-          }
-          if (state.customReels > 0) {
-            lineItems.push({
-              label: `Extra Cinematic Reels (${state.customReels}x)`,
-              amount: state.customReels * STUDIO_CONFIG.customRates.reelEach
-            });
-          }
-        }
-
-        const subtotal = lineItems.reduce((sum, item) => sum + item.amount, 0);
-        const discountAmount = state.launchDiscountActive
-          ? Math.round(subtotal * (STUDIO_CONFIG.launchDiscountPercent / 100))
-          : 0;
-        const finalTotal = subtotal - discountAmount;
-
-        return { modeBadge, lineItems, includedPills, subtotal, discountAmount, finalTotal };
+        };
       }
 
-      // ===================================================================
-      // 3. RENDER BUILDER CONTROLS & LIVE SUMMARY
-      // ===================================================================
-      const builderDynamicContainer = document.getElementById("builderDynamicContainer");
-      const tabButtons = document.querySelectorAll(".builder-tab-btn");
+      const studioSigPreviewImg = document.getElementById("studioSigPreviewImg");
+      const studioSigTextStamp = document.getElementById("studioSigTextStamp");
 
-      function renderBuilderControls() {
-        // Update Tab Styling
-        tabButtons.forEach((btn) => {
-          const isActive = btn.dataset.mode === state.mode;
-          btn.className = isActive
-            ? "builder-tab-btn py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-gold text-obsidian shadow-goldGlow transition-all cursor-pointer"
-            : "builder-tab-btn py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm text-muted hover:text-ivory transition-all cursor-pointer";
-        });
-
-        if (state.mode === "standard") {
-          const selectedPkg = STUDIO_CONFIG.standardPackages.find((p) => p.id === state.selectedStandardId);
-          builderDynamicContainer.innerHTML = `
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">
-                Step 2 &bull; Select Standard Package
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                ${STUDIO_CONFIG.standardPackages.map((pkg) => {
-                  const selected = pkg.id === state.selectedStandardId;
-                  return `
-                    <button type="button" data-std-id="${pkg.id}" class="std-radio-card text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                      selected
-                        ? "bg-gold/10 border-gold shadow-goldGlow"
-                        : "bg-obsidian/80 border-gold/20 hover:border-gold/45"
-                    }">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="font-serif text-xl font-bold text-ivory">${pkg.name}</span>
-                        <span class="w-4 h-4 rounded-full border flex items-center justify-center ${selected ? "border-gold" : "border-muted"}">
-                          ${selected ? '<span class="w-2 h-2 rounded-full bg-gold"></span>' : ""}
-                        </span>
-                      </div>
-                      <div class="mt-1.5 font-mono text-base font-semibold text-goldLight">${formatINR(pkg.price)} <span class="text-xs text-muted font-normal">/ ${pkg.unit}</span></div>
-                      <p class="mt-1.5 text-xs text-muted leading-relaxed">${pkg.summary}</p>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-
-              ${selectedPkg && selectedPkg.multiDay ? `
-                <div class="mt-4 p-4 rounded-2xl bg-obsidian border border-gold/30 flex items-center justify-between gap-4">
-                  <div>
-                    <span class="block text-sm font-semibold text-ivory">Number of Wedding Days</span>
-                    <span class="text-xs text-muted">Multiplies &#8377;11,999/day coverage</span>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <button type="button" id="stdDaysMinus" class="w-9 h-9 rounded-xl bg-surface border border-gold/30 text-ivory font-mono hover:border-gold cursor-pointer">-</button>
-                    <span class="font-mono text-base font-semibold text-goldLight w-6 text-center">${state.standardWeddingDays}</span>
-                    <button type="button" id="stdDaysPlus" class="w-9 h-9 rounded-xl bg-surface border border-gold/30 text-ivory font-mono hover:border-gold cursor-pointer">+</button>
-                  </div>
-                </div>
-              ` : ""}
-            </div>
-
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">
-                Optional Add-Ons
-              </label>
-              <div class="space-y-3">
-                ${STUDIO_CONFIG.standardAddOns.map((addon) => {
-                  const checked = state.standardAddons.has(addon.id);
-                  return `
-                    <label class="flex items-start justify-between gap-4 p-4 rounded-2xl border transition-all cursor-pointer ${
-                      checked ? "bg-gold/10 border-gold" : "bg-obsidian/80 border-gold/20 hover:border-gold/40"
-                    }">
-                      <div class="flex items-start gap-3">
-                        <input type="checkbox" data-std-addon="${addon.id}" ${checked ? "checked" : ""} class="std-addon-cb mt-1 accent-[#D4AF37] w-4 h-4 cursor-pointer" />
-                        <div>
-                          <span class="block text-sm font-semibold text-ivory">${addon.name}</span>
-                          <span class="block text-xs text-muted mt-0.5">${addon.desc}</span>
-                        </div>
-                      </div>
-                      <span class="font-mono text-sm font-semibold text-goldLight shrink-0">+${formatINR(addon.price)}</span>
-                    </label>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          `;
-        } else if (state.mode === "mega") {
-          const selectedCombo = STUDIO_CONFIG.megaCombos.find((c) => c.id === state.selectedMegaId) || STUDIO_CONFIG.megaCombos[1];
-          builderDynamicContainer.innerHTML = `
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">
-                Step 2 &bull; Select Mega Wedding Combo (4K Drone Included)
-              </label>
-              <div class="space-y-3">
-                ${STUDIO_CONFIG.megaCombos.map((combo) => {
-                  const selected = combo.id === state.selectedMegaId;
-                  return `
-                    <button type="button" data-mega-id="${combo.id}" class="mega-radio-card w-full text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
-                      selected
-                        ? "bg-gold/10 border-gold shadow-goldGlow"
-                        : "bg-obsidian/80 border-gold/20 hover:border-gold/45"
-                    }">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <span class="font-mono text-[10px] uppercase tracking-wider text-gold">${combo.badge}</span>
-                          <h4 class="font-serif text-2xl font-bold text-ivory">${combo.name}</h4>
-                        </div>
-                        <div class="flex items-center gap-3">
-                          <span class="font-mono text-xl font-semibold text-goldLight">${formatINR(combo.price)}</span>
-                          <span class="w-4 h-4 rounded-full border flex items-center justify-center ${selected ? "border-gold" : "border-muted"}">
-                            ${selected ? '<span class="w-2 h-2 rounded-full bg-gold"></span>' : ""}
-                          </span>
-                        </div>
-                      </div>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-
-            <!-- Smart Non-Redundant Included Pills -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-950/25 border border-emerald-500/30">
-              <span class="block font-mono text-[11px] uppercase tracking-wider text-emerald-300 mb-3">
-                Already Included in ${selectedCombo.name} (Zero Extra Charge):
-              </span>
-              <div class="flex flex-wrap gap-2">
-                ${selectedCombo.includedPills.map((pill) => `
-                  <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/35 text-xs font-medium text-emerald-200">
-                    ${pill} &#10003;
-                  </span>
-                `).join("")}
-              </div>
-            </div>
-
-            <!-- Only Non-Included Upgrades -->
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">
-                Optional Upgrades (Non-Included Items Only)
-              </label>
-              ${
-                selectedCombo.allowedUpgrades.length === 0
-                  ? `
-                    <div class="p-4 rounded-2xl bg-gold/10 border border-gold/40 text-center">
-                      <span class="font-mono text-xs uppercase tracking-wider text-goldLight font-semibold">
-                        &#10022; All-Inclusive Package &mdash; Zero Extra Add-Ons Needed &#10022;
-                      </span>
-                    </div>
-                  `
-                  : `
-                    <div class="space-y-3">
-                      ${selectedCombo.allowedUpgrades.map((upg) => {
-                        const checked = state.megaUpgrades.has(upg.id);
-                        return `
-                          <label class="flex items-start justify-between gap-4 p-4 rounded-2xl border transition-all cursor-pointer ${
-                            checked ? "bg-gold/10 border-gold" : "bg-obsidian/80 border-gold/20 hover:border-gold/40"
-                          }">
-                            <div class="flex items-start gap-3">
-                              <input type="checkbox" data-mega-upg="${upg.id}" ${checked ? "checked" : ""} class="mega-upg-cb mt-1 accent-[#D4AF37] w-4 h-4 cursor-pointer" />
-                              <div>
-                                <span class="block text-sm font-semibold text-ivory">${upg.name}</span>
-                                <span class="block text-xs text-muted mt-0.5">${upg.desc}</span>
-                              </div>
-                            </div>
-                            <span class="font-mono text-sm font-semibold text-goldLight shrink-0">+${formatINR(upg.price)}</span>
-                          </label>
-                        `;
-                      }).join("")}
-                    </div>
-                  `
-              }
-            </div>
-          `;
-        } else {
-          // Tab 3: Customisable Pack (Build Your Own)
-          builderDynamicContainer.innerHTML = `
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">
-                Step 2A &bull; Choose Base Shoot Type
-              </label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                ${STUDIO_CONFIG.standardPackages.map((pkg) => {
-                  const active = pkg.id === state.customBaseId;
-                  return `
-                    <button type="button" data-custom-base="${pkg.id}" class="custom-base-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                      active ? "bg-gold/15 border-gold text-ivory" : "bg-obsidian border-gold/20 text-muted hover:text-ivory"
-                    }">
-                      <span class="block text-xs font-semibold leading-snug">${pkg.name.replace(" Shoot", "")}</span>
-                      <span class="block font-mono text-sm font-semibold text-goldLight mt-1">${formatINR(pkg.price)}</span>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-
-            <div class="space-y-3.5">
-              <label class="block font-mono text-[11px] uppercase tracking-widest text-muted">
-                Step 2B &bull; Dial In Days &amp; Production Add-Ons
-              </label>
-
-              ${renderStepperRow("Shoot Days", "Base coverage days (1–5)", state.customShootDays, "customShootDays", 1, 5)}
-              ${renderStepperRow("4K Aerial Drone Days", "₹4,999 per drone day (0–3)", state.customDroneDays, "customDroneDays", 0, 3)}
-              ${renderStepperRow("12x36 Karizma Luxury Albums", "₹9,999 per 50-page album (0–3)", state.customAlbums, "customAlbums", 0, 3)}
-              ${renderStepperRow("Extra Cinematic Reels", "₹2,499 per 4K vertical reel (0–5)", state.customReels, "customReels", 0, 5)}
-            </div>
-          `;
-        }
-
-        attachDynamicListeners();
-        renderLiveSummary();
-      }
-
-      function renderStepperRow(title, subtitle, value, stateKey, min, max) {
-        return `
-          <div class="p-4 rounded-2xl bg-obsidian/90 border border-gold/20 flex items-center justify-between gap-4">
-            <div>
-              <span class="block text-sm font-semibold text-ivory">${title}</span>
-              <span class="block text-xs text-muted">${subtitle}</span>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <button type="button" data-step-key="${stateKey}" data-step-delta="-1" data-step-min="${min}" data-step-max="${max}" class="custom-stepper-btn w-9 h-9 rounded-xl bg-surface border border-gold/30 text-ivory font-mono hover:border-gold cursor-pointer">-</button>
-              <span class="font-mono text-base font-semibold text-goldLight w-6 text-center">${value}</span>
-              <button type="button" data-step-key="${stateKey}" data-step-delta="1" data-step-min="${min}" data-step-max="${max}" class="custom-stepper-btn w-9 h-9 rounded-xl bg-surface border border-gold/30 text-ivory font-mono hover:border-gold cursor-pointer">+</button>
-            </div>
-          </div>
-        `;
-      }
-
-      function attachDynamicListeners() {
-        document.querySelectorAll(".std-radio-card").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.selectedStandardId = btn.dataset.stdId;
-            renderBuilderControls();
-          });
-        });
-
-        const minusBtn = document.getElementById("stdDaysMinus");
-        const plusBtn = document.getElementById("stdDaysPlus");
-        if (minusBtn) {
-          minusBtn.addEventListener("click", () => {
-            state.standardWeddingDays = Math.max(1, state.standardWeddingDays - 1);
-            renderBuilderControls();
-          });
-        }
-        if (plusBtn) {
-          plusBtn.addEventListener("click", () => {
-            state.standardWeddingDays = Math.min(4, state.standardWeddingDays + 1);
-            renderBuilderControls();
-          });
-        }
-
-        document.querySelectorAll(".std-addon-cb").forEach((cb) => {
-          cb.addEventListener("change", () => {
-            const id = cb.dataset.stdAddon;
-            if (cb.checked) state.standardAddons.add(id);
-            else state.standardAddons.delete(id);
-            renderBuilderControls();
-          });
-        });
-
-        document.querySelectorAll(".mega-radio-card").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.selectedMegaId = btn.dataset.megaId;
-            state.megaUpgrades.clear(); // Reset upgrades cleanly when switching combo tier
-            renderBuilderControls();
-          });
-        });
-
-        document.querySelectorAll(".mega-upg-cb").forEach((cb) => {
-          cb.addEventListener("change", () => {
-            const id = cb.dataset.megaUpg;
-            if (cb.checked) state.megaUpgrades.add(id);
-            else state.megaUpgrades.delete(id);
-            renderBuilderControls();
-          });
-        });
-
-        document.querySelectorAll(".custom-base-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.customBaseId = btn.dataset.customBase;
-            renderBuilderControls();
-          });
-        });
-
-        document.querySelectorAll(".custom-stepper-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const key = btn.dataset.stepKey;
-            const delta = Number(btn.dataset.stepDelta);
-            const min = Number(btn.dataset.stepMin);
-            const max = Number(btn.dataset.stepMax);
-            state[key] = Math.min(max, Math.max(min, state[key] + delta));
-            renderBuilderControls();
-          });
-        });
-      }
-
-      function renderLiveSummary() {
-        const calc = calculateQuote();
-        document.getElementById("summaryModeBadge").textContent = calc.modeBadge;
-
-        const breakdownEl = document.getElementById("quoteBreakdownList");
-        breakdownEl.innerHTML = calc.lineItems.map((item) => `
-          <div class="flex items-start justify-between gap-4">
-            <span class="text-ivory/90 leading-snug">${item.label}</span>
-            <span class="font-mono text-ivory shrink-0">${formatINR(item.amount)}</span>
-          </div>
-        `).join("");
-
-        const incWrap = document.getElementById("quoteIncludedHighlights");
-        const incPills = document.getElementById("quoteIncludedPills");
-        if (calc.includedPills.length > 0) {
-          incWrap.classList.remove("hidden");
-          incPills.innerHTML = calc.includedPills.map((p) => `
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-[11px] text-emerald-200">${p} &#10003;</span>
-          `).join("");
-        } else {
-          incWrap.classList.add("hidden");
-        }
-
-        document.getElementById("quoteSubtotalText").textContent = formatINR(calc.subtotal);
-        const discountRow = document.getElementById("quoteDiscountRow");
-        const strikeEl = document.getElementById("quoteOriginalStrike");
-
-        if (state.launchDiscountActive) {
-          discountRow.classList.remove("hidden");
-          strikeEl.classList.remove("hidden");
-          document.getElementById("quoteDiscountText").textContent = "-" + formatINR(calc.discountAmount);
-          strikeEl.textContent = formatINR(calc.subtotal);
-        } else {
-          discountRow.classList.add("hidden");
-          strikeEl.classList.add("hidden");
-        }
-
-        document.getElementById("quoteFinalTotalText").textContent = formatINR(calc.finalTotal);
-      }
-
-      // Tab Click Handlers
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.mode = btn.dataset.mode;
-          renderBuilderControls();
-        });
+      const studioPad = setupSignaturePad("studioSigCanvas", () => {
+        studioSigPreviewImg.src = studioPad.toDataURL();
+        studioSigPreviewImg.classList.remove("hidden");
+        studioSigTextStamp.classList.add("hidden");
       });
 
-      // Pricing Card "Select in Builder" Buttons
-      document.querySelectorAll(".select-in-builder-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const mode = btn.dataset.selectMode;
-          const pack = btn.dataset.selectPack;
-          state.mode = mode;
-          if (mode === "standard") state.selectedStandardId = pack;
-          if (mode === "mega") {
-            state.selectedMegaId = pack;
-            state.megaUpgrades.clear();
-          }
-          if (mode === "custom") state.customBaseId = pack;
-          renderBuilderControls();
-          document.getElementById("quote-builder").scrollIntoView({ behavior: "smooth" });
-        });
+      const clientPad = setupSignaturePad("clientSigCanvas");
+
+      document.getElementById("clearStudioSigBtn").addEventListener("click", () => {
+        studioPad.clear();
+        studioSigPreviewImg.classList.add("hidden");
+        studioSigTextStamp.classList.remove("hidden");
       });
 
-      // Founding 5 Launch Discount Switch
-      document.getElementById("launchDiscountToggle").addEventListener("change", (e) => {
-        state.launchDiscountActive = e.target.checked;
-        renderLiveSummary();
+      document.getElementById("clearClientSigBtn").addEventListener("click", () => {
+        clientPad.clear();
       });
 
-      // 1-Tap Email Domain Helper Chips
-      const clientEmailInput = document.getElementById("clientEmailInput");
-      document.querySelectorAll(".email-domain-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const domain = chip.dataset.domain;
-          const current = clientEmailInput.value.trim();
-          const prefix = current.includes("@") ? current.split("@")[0] : current;
-          clientEmailInput.value = (prefix || "yourname") + domain;
-          clientEmailInput.focus();
-        });
-      });
+      // ---------------------------------------------------------
+      // Live Sync Between Studio Editor & Contract Preview
+      // ---------------------------------------------------------
+      const edClientName = document.getElementById("edClientName");
+      const edClientPhone = document.getElementById("edClientPhone");
+      const edEventType = document.getElementById("edEventType");
+      const edEventDates = document.getElementById("edEventDates");
+      const edVenue = document.getElementById("edVenue");
+      const edReferralCode = document.getElementById("edReferralCode");
+      const edPackageName = document.getElementById("edPackageName");
+      const edTotalAmount = document.getElementById("edTotalAmount");
 
-      // ===================================================================
-      // 4. DIRECT EMAIL & WHATSAPP BOOKING SYSTEM (GRACEFUL RESPONSE STATES)
-      // ===================================================================
-      const sendDirectEmailBtn = document.getElementById("sendDirectEmailBtn");
-      const sendDirectEmailLabel = document.getElementById("sendDirectEmailLabel");
-      const emailBtnIcon = document.getElementById("emailBtnIcon");
-      const emailBtnSpinner = document.getElementById("emailBtnSpinner");
-      const bookingFeedbackCard = document.getElementById("bookingFeedbackCard");
+      function syncContractDisplay() {
+        const cName = edClientName.value.trim() || "Valued Client";
+        const cPhone = edClientPhone.value.trim() || "Provided on Booking";
+        const eType = edEventType.value.trim() || "Wedding Celebration";
+        const eDates = edEventDates.value.trim() || "As Scheduled";
+        const venue = edVenue.value.trim() || "Darbhanga, Bihar";
+        const refCode = edReferralCode.value.trim().toUpperCase() || "None";
+        const pkg = edPackageName.value.trim() || "Gold Cinema Combo (2-3 Days)";
+        const total = Math.max(0, Number(edTotalAmount.value) || 0);
 
-      function generateReferenceId() {
-        const rand = Math.floor(1000 + Math.random() * 9000);
-        return `LV-2026-${rand}`;
+        const advance = Math.round(total * 0.4);
+        const eventDay = Math.round(total * 0.5);
+        const delivery = total - advance - eventDay;
+
+        document.getElementById("dispClientName").textContent = cName;
+        document.getElementById("dispClientPhone").textContent = cPhone;
+        document.getElementById("dispEventType").textContent = eType;
+        document.getElementById("dispEventDates").textContent = eDates;
+        document.getElementById("dispVenue").textContent = venue;
+        document.getElementById("dispReferralCode").textContent = refCode;
+        document.getElementById("dispPackageName").textContent = pkg;
+
+        document.getElementById("dispTotalAmt").textContent = formatINR(total);
+        document.getElementById("dispAdvanceAmt").textContent = formatINR(advance);
+        document.getElementById("dispEventDayAmt").textContent = formatINR(eventDay);
+        document.getElementById("dispDeliveryAmt").textContent = formatINR(delivery);
+
+        if (edClientName.value.trim() && !document.getElementById("clientTypedSigner").value.trim()) {
+          document.getElementById("clientTypedSigner").value = edClientName.value.trim();
+        }
       }
 
-      function buildFormattedQuoteText(refId, client) {
-        const calc = calculateQuote();
-        const lines = [
-          `LUMINA VISUALS — SHOOT QUOTE (${refId})`,
-          `----------------------------------------`,
-          `Client: ${client.name}`,
-          `Phone: ${client.phone}`,
-          `Email: ${client.email}`,
-          `Event Date & City: ${client.dateCity}`,
-          `Category: ${calc.modeBadge}`,
+      [edClientName, edClientPhone, edEventType, edEventDates, edVenue, edReferralCode, edPackageName, edTotalAmount].forEach((el) => {
+        el.addEventListener("input", syncContractDisplay);
+      });
+
+      // ---------------------------------------------------------
+      // Mode Switching (?mode=client vs Studio Editor Mode)
+      // ---------------------------------------------------------
+      const studioEditorPanel = document.getElementById("studioEditorPanel");
+      const modeToggleBtn = document.getElementById("modeToggleBtn");
+      let isClientMode = false;
+
+      function setClientMode(enabled) {
+        isClientMode = enabled;
+        studioEditorPanel.classList.toggle("hidden", enabled);
+        modeToggleBtn.textContent = enabled ? "Switch to Studio Editor" : "Switch to Client E-Sign View";
+      }
+
+      modeToggleBtn.addEventListener("click", () => setClientMode(!isClientMode));
+
+      // Read URL query parameters if opened from a shared client link
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("cname")) edClientName.value = params.get("cname");
+      if (params.has("cphone")) edClientPhone.value = params.get("cphone");
+      if (params.has("etype")) edEventType.value = params.get("etype");
+      if (params.has("edates")) edEventDates.value = params.get("edates");
+      if (params.has("venue")) edVenue.value = params.get("venue");
+      if (params.has("ref")) edReferralCode.value = params.get("ref");
+      if (params.has("pkg")) edPackageName.value = params.get("pkg");
+      if (params.has("amt")) edTotalAmount.value = params.get("amt");
+      if (params.get("mode") === "client") {
+        setClientMode(true);
+      }
+
+      syncContractDisplay();
+
+      // ---------------------------------------------------------
+      // Generate & Share Client E-Sign Link (Studio Action)
+      // ---------------------------------------------------------
+      function buildShareableClientUrl() {
+        const baseUrl = window.location.href.split("?")[0];
+        const shareParams = new URLSearchParams({
+          mode: "client",
+          cname: edClientName.value.trim() || "Valued Client",
+          cphone: edClientPhone.value.trim(),
+          etype: edEventType.value.trim(),
+          edates: edEventDates.value.trim(),
+          venue: edVenue.value.trim(),
+          ref: edReferralCode.value.trim().toUpperCase(),
+          pkg: edPackageName.value.trim(),
+          amt: edTotalAmount.value.trim()
+        });
+        return `${baseUrl}?${shareParams.toString()}`;
+      }
+
+      const studioShareFeedback = document.getElementById("studioShareFeedback");
+
+      document.getElementById("copyClientLinkBtn").addEventListener("click", () => {
+        const url = buildShareableClientUrl();
+        const tempInput = document.createElement("textarea");
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        studioShareFeedback.textContent = "Client E-Sign Link copied! Paste and send it to your client on WhatsApp.";
+        studioShareFeedback.classList.remove("hidden");
+      });
+
+      document.getElementById("shareClientWhatsappBtn").addEventListener("click", () => {
+        const url = buildShareableClientUrl();
+        const cName = edClientName.value.trim() || "Ji";
+        const inviteMsg = [
+          `Namaste *${cName}*!`,
+          `Here is your official digital booking agreement from *${STUDIO_CONFIG.studioName}*:`,
           ``,
-          `ITEMIZED BREAKDOWN:`
-        ];
-        calc.lineItems.forEach((item) => {
-          lines.push(`• ${item.label}: ${formatINR(item.amount)}`);
-        });
-        if (calc.includedPills.length > 0) {
-          lines.push(``, `INCLUDED IN COMBO:`);
-          calc.includedPills.forEach((pill) => lines.push(`✓ ${pill}`));
-        }
-        lines.push(
+          `${url}`,
           ``,
-          `Subtotal: ${formatINR(calc.subtotal)}`,
-          state.launchDiscountActive
-            ? `Founding 5 Launch Privilege (30% Off): -${formatINR(calc.discountAmount)}`
-            : `Launch Discount: Not Applied`,
-          `FINAL ESTIMATE: ${formatINR(calc.finalTotal)}`
-        );
-        return lines.join("\n");
-      }
+          `Please open the link, review your package details, draw your digital signature at the bottom, and tap *"Confirm & Send Signed Agreement on WhatsApp"*.`
+        ].join("\n");
 
-      function buildGmailWebUrl(refId, client) {
-        const calc = calculateQuote();
-        const subject = `Lumina Visuals Quote [${refId}] — ${client.name} (${formatINR(calc.finalTotal)})`;
-        const body = buildFormattedQuoteText(refId, client);
-        return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(STUDIO_CONFIG.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
+        const clientDigits = edClientPhone.value.replace(/\D/g, "");
+        const waTarget = clientDigits.length >= 10
+          ? (clientDigits.length === 10 ? `91${clientDigits}` : clientDigits)
+          : "";
 
-      function showFeedbackCard(variant, innerHtml) {
-        bookingFeedbackCard.classList.remove(
-          "hidden",
-          "bg-emerald-950/60",
-          "border-emerald-500/50",
-          "text-emerald-100",
-          "bg-[#1D180B]",
-          "border-gold/55",
-          "text-ivory"
-        );
-        if (variant === "emerald") {
-          bookingFeedbackCard.classList.add("bg-emerald-950/60", "border-emerald-500/50", "text-emerald-100");
-        } else {
-          // Graceful warm champagne gold notice (never an ugly red error box)
-          bookingFeedbackCard.classList.add("bg-[#1D180B]", "border-gold/55", "text-ivory");
-        }
-        bookingFeedbackCard.innerHTML = innerHtml;
-      }
-
-      function setEmailLoading(loading) {
-        sendDirectEmailBtn.disabled = loading;
-        emailBtnIcon.classList.toggle("hidden", loading);
-        emailBtnSpinner.classList.toggle("hidden", !loading);
-        sendDirectEmailLabel.textContent = loading ? "Sending Quote..." : "Send Quote Directly via Email";
-      }
-
-      function getValidatedClientInputs() {
-        const nameEl = document.getElementById("clientNameInput");
-        const phoneEl = document.getElementById("clientPhoneInput");
-        const emailEl = document.getElementById("clientEmailInput");
-        const dateCityEl = document.getElementById("eventDateCityInput");
-
-        const name = nameEl.value.trim();
-        const phone = phoneEl.value.trim();
-        const email = emailEl.value.trim();
-        const dateCity = dateCityEl.value.trim();
-
-        if (!name) {
-          nameEl.focus();
-          showFeedbackCard("gold", `<strong class="text-goldLight">Almost ready:</strong> Please enter your <strong>Full Name</strong> to generate your quote.`);
-          return null;
-        }
-        if (!phone || phone.replace(/\D/g, "").length < 10) {
-          phoneEl.focus();
-          showFeedbackCard("gold", `<strong class="text-goldLight">Almost ready:</strong> Please enter a valid 10-digit <strong>Phone / WhatsApp</strong> number.`);
-          return null;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          emailEl.focus();
-          showFeedbackCard("gold", `<strong class="text-goldLight">Almost ready:</strong> Please enter a valid <strong>Email Address</strong> (or tap <code>@gmail.com</code> below the email field).`);
-          return null;
-        }
-        if (!dateCity) {
-          dateCityEl.focus();
-          showFeedbackCard("gold", `<strong class="text-goldLight">Almost ready:</strong> Please enter your <strong>Event Date &amp; City</strong> (e.g. 18 Dec 2026 &bull; Darbhanga).`);
-          return null;
-        }
-
-        return { name, phone, email, dateCity };
-      }
-
-      sendDirectEmailBtn.addEventListener("click", async () => {
-        const client = getValidatedClientInputs();
-        if (!client) return;
-
-        const refId = generateReferenceId();
-        const calc = calculateQuote();
-        const gmailWebUrl = buildGmailWebUrl(refId, client);
-        const itemizedString = calc.lineItems.map((i) => `${i.label} (${formatINR(i.amount)})`).join(" | ");
-
-        // Check if running locally via file:// or sandboxed preview without https:// origin
-        const isLocalOrSandboxed = window.location.protocol === "file:" || window.location.origin === "null";
-        if (isLocalOrSandboxed) {
-          showFeedbackCard(
-            "gold",
-            `<div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-goldLight">Offline / Preview Mode (${refId})</span>
-                <span class="font-mono text-xs text-gold">${formatINR(calc.finalTotal)}</span>
-              </div>
-              <p class="text-ivory/85">
-                Direct background mail runs automatically once hosted on your live <code class="text-goldLight">https://</code> GitHub Pages URL. You can send this quote right now in 1 click:
-              </p>
-              <a href="${gmailWebUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition-colors">
-                Open Pre-Filled in Gmail Web &#8599;
-              </a>
-            </div>`
-          );
-          return;
-        }
-
-        setEmailLoading(true);
-        bookingFeedbackCard.classList.add("hidden");
-
-        try {
-          const w3Key = (STUDIO_CONFIG.web3formsKey || "").trim();
-          let response;
-          let resultData = {};
-
-          if (w3Key) {
-            response = await fetch("https://api.web3forms.com/submit", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json"
-              },
-              body: JSON.stringify({
-                access_key: w3Key,
-                subject: `Lumina Visuals Quote [${refId}] — ${client.name}`,
-                from_name: STUDIO_CONFIG.studioName,
-                replyto: client.email,
-                Reference_ID: refId,
-                Client_Name: client.name,
-                Client_Phone: client.phone,
-                Client_Email: client.email,
-                Event_Date_City: client.dateCity,
-                Category: calc.modeBadge,
-                Itemized_Quote: itemizedString,
-                Subtotal: formatINR(calc.subtotal),
-                Launch_Discount: state.launchDiscountActive ? `-${formatINR(calc.discountAmount)} (30% Off)` : "None",
-                Final_Total: formatINR(calc.finalTotal)
-              })
-            });
-            resultData = await response.json().catch(() => ({}));
-          } else {
-            response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(STUDIO_CONFIG.email)}`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json"
-              },
-              body: JSON.stringify({
-                _subject: `Lumina Visuals Quote [${refId}] — ${client.name}`,
-                _template: "table",
-                _captcha: "false",
-                _replyto: client.email,
-                Reference_ID: refId,
-                Client_Name: client.name,
-                Client_Phone: client.phone,
-                Client_Email: client.email,
-                Event_Date_City: client.dateCity,
-                Category: calc.modeBadge,
-                Itemized_Quote: itemizedString,
-                Subtotal: formatINR(calc.subtotal),
-                Launch_Discount: state.launchDiscountActive ? `-${formatINR(calc.discountAmount)} (30% Off)` : "None",
-                Final_Total: formatINR(calc.finalTotal)
-              })
-            });
-            resultData = await response.json().catch(() => ({}));
-          }
-
-          setEmailLoading(false);
-          const msgLower = String(resultData.message || "").toLowerCase();
-
-          // Check if FormSubmit requires 1-time activation click in Gmail
-          if (msgLower.includes("activate") || msgLower.includes("activation")) {
-            showFeedbackCard(
-              "gold",
-              `<div class="space-y-2.5">
-                <div class="font-semibold text-goldLight">1-Time Studio Email Activation Sent (${refId})</div>
-                <p class="text-ivory/90">
-                  FormSubmit just sent a 1-time verification email to <strong class="text-goldLight">${STUDIO_CONFIG.email}</strong>. Open Gmail and click <strong>"Activate Form"</strong> once—or dispatch immediately below:
-                </p>
-                <a href="${gmailWebUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition-colors">
-                  Send via Gmail Web Now &#8599;
-                </a>
-              </div>`
-            );
-            return;
-          }
-
-          if (response.ok && (resultData.success === true || resultData.success === "true" || !resultData.message)) {
-            showFeedbackCard(
-              "emerald",
-              `<div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-emerald-300">&#10003; Quote Delivered Directly!</span>
-                  <span class="px-2.5 py-0.5 rounded-lg bg-obsidian border border-gold/40 font-mono text-xs text-goldLight">${refId}</span>
-                </div>
-                <p>
-                  Your itemized estimate (<strong class="text-goldLight">${formatINR(calc.finalTotal)}</strong>) has been sent directly to <strong>${STUDIO_CONFIG.email}</strong>. Our team will reach out shortly.
-                </p>
-              </div>`
-            );
-          } else {
-            showFeedbackCard(
-              "gold",
-              `<div class="space-y-2.5">
-                <div class="font-semibold text-goldLight">Quote Ready for Instant Dispatch (${refId})</div>
-                <p class="text-ivory/85">
-                  Click below to send your pre-filled quote directly to <strong>${STUDIO_CONFIG.email}</strong> via Gmail Web:
-                </p>
-                <a href="${gmailWebUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition-colors">
-                  Open Pre-Filled in Gmail Web &#8599;
-                </a>
-              </div>`
-            );
-          }
-        } catch (_) {
-          setEmailLoading(false);
-          showFeedbackCard(
-            "gold",
-            `<div class="space-y-2.5">
-              <div class="font-semibold text-goldLight">Instant Gmail Web Dispatch (${refId})</div>
-              <p class="text-ivory/85">
-                Your network blocked background relay requests, so we prepared your exact quote for 1-click delivery:
-              </p>
-              <a href="${gmailWebUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition-colors">
-                Open Pre-Filled in Gmail Web &#8599;
-              </a>
-            </div>`
-          );
-        }
+        window.open(buildWhatsAppUrl(inviteMsg, waTarget), "_blank", "noopener,noreferrer");
       });
 
-      // Lock Quote via WhatsApp Button
-      document.getElementById("lockWhatsappBtn").addEventListener("click", () => {
-        const client = getValidatedClientInputs();
-        if (!client) return;
-        const refId = generateReferenceId();
-        const message = buildFormattedQuoteText(refId, client);
-        const cleanWa = STUDIO_CONFIG.whatsappNumber.replace(/\D/g, "");
-        const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
+      // ---------------------------------------------------------
+      // Client E-Sign Verification & Send to Studio WhatsApp / Email
+      // ---------------------------------------------------------
+      const signErrorAlert = document.getElementById("signErrorAlert");
+      const signedConfirmationBox = document.getElementById("signedConfirmationBox");
+      const signedTimestampText = document.getElementById("signedTimestampText");
+
+      function validateAndBuildSignedPayload() {
+        const typedName = document.getElementById("clientTypedSigner").value.trim();
+        const agreed = document.getElementById("agreeTermsCheckbox").checked;
+
+        if (!clientPad.isSigned()) {
+          signErrorAlert.textContent = "Please draw your signature inside the golden signature box above.";
+          signErrorAlert.classList.remove("hidden");
+          return null;
+        }
+        if (!typedName) {
+          signErrorAlert.textContent = "Please type your full name below the signature pad to confirm.";
+          signErrorAlert.classList.remove("hidden");
+          return null;
+        }
+        if (!agreed) {
+          signErrorAlert.textContent = "Please tick the checkbox confirming you agree to the studio terms.";
+          signErrorAlert.classList.remove("hidden");
+          return null;
+        }
+
+        signErrorAlert.classList.add("hidden");
+        const timestamp = new Date().toLocaleString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        signedTimestampText.textContent = `Signed by: ${typedName} | Timestamp: ${timestamp}`;
+        signedConfirmationBox.classList.remove("hidden");
+
+        return [
+          `*SIGNED BOOKING AGREEMENT — ${STUDIO_CONFIG.studioName.toUpperCase()}*`,
+          `====================================`,
+          `*Client Name:* ${document.getElementById("dispClientName").textContent}`,
+          `*Signed By:* ${typedName}`,
+          `*Client Phone:* ${document.getElementById("dispClientPhone").textContent}`,
+          `*Event Type:* ${document.getElementById("dispEventType").textContent}`,
+          `*Event Date(s):* ${document.getElementById("dispEventDates").textContent}`,
+          `*City / Venue:* ${document.getElementById("dispVenue").textContent}`,
+          `*Package:* ${document.getElementById("dispPackageName").textContent}`,
+          `*Total Net Amount:* ${document.getElementById("dispTotalAmt").textContent}`,
+          `*Booking Advance (40%):* ${document.getElementById("dispAdvanceAmt").textContent}`,
+          `*Referral Code:* ${document.getElementById("dispReferralCode").textContent}`,
+          `*Signed Timestamp:* ${timestamp}`,
+          ``,
+          `I confirm & accept the booking terms of ${STUDIO_CONFIG.studioName}.`
+        ].join("\n");
+      }
+
+      // Send Signed Agreement to Studio WhatsApp
+      document.getElementById("sendSignedWhatsappBtn").addEventListener("click", () => {
+        const signedMsg = validateAndBuildSignedPayload();
+        if (!signedMsg) return;
+        window.open(buildWhatsAppUrl(signedMsg), "_blank", "noopener,noreferrer");
       });
 
-      // Initial Boot
-      renderBuilderControls();
+      // Secondary: Send Signed Agreement via Email
+      document.getElementById("sendSignedEmailBtn").addEventListener("click", () => {
+        const signedMsg = validateAndBuildSignedPayload();
+        if (!signedMsg) return;
+        const cName = document.getElementById("dispClientName").textContent;
+        const subject = `Signed Booking Agreement: ${cName} — ${STUDIO_CONFIG.studioName}`;
+        window.location.href = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(signedMsg.replace(/\*/g, ""))}`;
+      });
+
+      // Print / Save PDF
+      document.getElementById("printPdfBtn").addEventListener("click", () => {
+        window.print();
+      });
     });
   </script>
 </body>
