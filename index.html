@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumina Visuals — Luxury Editorial Cinema &amp; Photography | Darbhanga</title>
-  <meta name="description" content="Lumina Visuals is Darbhanga's premier 4K cinema and editorial photography studio — covering Weddings, Pre-Wedding Films, Birthdays, Private Parties & Brand Productions with Flat 30% OFF Launch Pricing and Digital E-Sign Agreements." />
+  <title>Lumina Visuals — Luxury Wedding, Event &amp; Commercial Cinema | Darbhanga</title>
+  <meta name="description" content="Lumina Visuals is Darbhanga's premier 4K cinema and editorial photography studio — covering Weddings, Pre-Weddings, Birthdays, Private Parties & Brand Productions with Flat 30% OFF Launch Pricing." />
 
   <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,12 +19,12 @@
         extend: {
           colors: {
             obsidian: '#060608',
-            charcoal: '#111116',
-            elevate: '#17171F',
+            charcoal: '#0E0E13',
+            surface: '#15151D',
             gold: '#E2B857',
-            goldGlow: '#F5D580',
+            warmGold: '#C89B3C',
             ivory: '#F7F4EE',
-            muted: '#9D9990'
+            muted: '#9C968B'
           },
           fontFamily: {
             serif: ['Playfair Display', 'Georgia', 'serif'],
@@ -32,7 +32,7 @@
             mono: ['JetBrains Mono', 'monospace']
           },
           backgroundImage: {
-            'gold-foil': 'linear-gradient(135deg, #F5D580 0%, #E2B857 52%, #B8872A 100%)',
+            'gold-foil': 'linear-gradient(135deg, #F3D785 0%, #E2B857 52%, #C89B3C 100%)',
             'ambient-gold': 'radial-gradient(circle at 50% 0%, rgba(226, 184, 87, 0.16) 0%, rgba(6, 6, 8, 0) 68%)'
           }
         }
@@ -48,32 +48,31 @@
       overflow-x: hidden;
     }
 
-    /* Subtle Editorial Film Grain Overlay */
     .film-grain::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 40;
-      opacity: 0.024;
+      opacity: 0.022;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .gold-gradient-text {
-      background: linear-gradient(135deg, #F5D580 0%, #E2B857 52%, #B8872A 100%);
+      background: linear-gradient(135deg, #F3D785 0%, #E2B857 52%, #C89B3C 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .luxury-card {
-      background: linear-gradient(180deg, rgba(23, 23, 31, 0.94) 0%, rgba(17, 17, 22, 0.98) 100%);
-      box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.82), 0 0 32px rgba(226, 184, 87, 0.06);
+      background: linear-gradient(180deg, rgba(21, 21, 29, 0.95) 0%, rgba(14, 14, 19, 0.98) 100%);
+      box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.85), 0 0 32px rgba(226, 184, 87, 0.05);
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .luxury-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 26px 58px -14px rgba(0, 0, 0, 0.9), 0 0 42px rgba(226, 184, 87, 0.14);
+      box-shadow: 0 26px 58px -14px rgba(0, 0, 0, 0.9), 0 0 40px rgba(226, 184, 87, 0.13);
     }
 
     /* Cinema Viewfinder Corner Reticles */
@@ -81,7 +80,7 @@
       position: absolute;
       width: 28px;
       height: 28px;
-      border-color: rgba(226, 184, 87, 0.7);
+      border-color: rgba(226, 184, 87, 0.72);
       pointer-events: none;
       transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -93,12 +92,12 @@
     .vf-frame:hover .vf-bracket {
       width: 38px;
       height: 38px;
-      border-color: #F5D580;
+      border-color: #F3D785;
     }
 
     @keyframes recBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 0.25; transform: scale(0.82); }
     }
     .rec-dot {
       animation: recBlink 1.5s infinite ease-in-out;
@@ -110,31 +109,37 @@
   <!-- =========================================================
        TOP LAUNCH OFFER RIBBON
   ========================================================== -->
-  <div class="bg-gradient-to-r from-[#130F08] via-[#241B0D] to-[#130F08] border-b border-gold/30 py-2 px-4 text-center">
+  <div class="bg-gradient-to-r from-[#120E07] via-[#21190C] to-[#120E07] border-b border-gold/30 py-2 px-4 text-center">
     <p class="text-[11px] sm:text-xs font-medium tracking-wide text-ivory/90">
-      <span class="font-mono font-bold uppercase text-gold">Launch Offer:</span> Flat <strong class="text-emerald-300">30% OFF</strong> Across All Weddings, Pre-Weddings, Birthdays &amp; Brand Shoots &bull; <strong class="text-goldGlow">+1 Extra Reel &amp; +20 Edited Photos FREE</strong> with Referral Code
+      <span class="font-mono font-bold uppercase text-gold">Launch Offer:</span> Flat <strong class="text-emerald-300">30% OFF</strong> Across All Weddings, Pre-Weddings, Birthdays &amp; Brand Shoots &bull; <strong class="text-[#F3D785]">+1 Extra Reel &amp; +20 Edited Photos FREE</strong> with Referral Code
     </p>
   </div>
 
   <!-- =========================================================
-       STICKY FROSTED GLASS NAVIGATION HEADER
+       1. STICKY HEADER (100% CLIENT-FOCUSED)
   ========================================================== -->
   <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-      <!-- Monogram Logo -->
+      <!-- Brand Logo with Gold Camera Aperture SVG -->
       <a href="#top" class="flex items-center gap-3 group">
-        <svg viewBox="0 0 80 80" class="w-10 h-10 shrink-0 transition-transform duration-500 group-hover:rotate-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg viewBox="0 0 80 80" class="w-10 h-10 shrink-0 transition-transform duration-500 group-hover:rotate-45" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="lvLogoGrad" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F5D580" />
+            <linearGradient id="lvApertureGold" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F3D785" />
               <stop offset="52%" stop-color="#E2B857" />
-              <stop offset="100%" stop-color="#B8872A" />
+              <stop offset="100%" stop-color="#C89B3C" />
             </linearGradient>
           </defs>
-          <circle cx="40" cy="40" r="37" stroke="url(#lvLogoGrad)" stroke-width="2.2" />
-          <circle cx="40" cy="40" r="30" stroke="#F7F4EE" stroke-opacity="0.24" stroke-width="1" />
-          <circle cx="40" cy="40" r="21" fill="#060608" stroke="url(#lvLogoGrad)" stroke-width="1.2" />
-          <text x="40" y="46.5" text-anchor="middle" fill="url(#lvLogoGrad)" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="21">LV</text>
+          <circle cx="40" cy="40" r="37" stroke="url(#lvApertureGold)" stroke-width="2.2" />
+          <circle cx="40" cy="40" r="29" stroke="#F7F4EE" stroke-opacity="0.2" stroke-width="1" />
+          <!-- Camera Aperture Blades -->
+          <path d="M40 13 L53 33 L27 33 Z" stroke="url(#lvApertureGold)" stroke-width="1.3" fill="none" opacity="0.75" />
+          <path d="M63 27 L52 48 L39 26 Z" stroke="url(#lvApertureGold)" stroke-width="1.3" fill="none" opacity="0.75" />
+          <path d="M63 53 L40 53 L53 31 Z" stroke="url(#lvApertureGold)" stroke-width="1.3" fill="none" opacity="0.75" />
+          <path d="M40 67 L27 47 L53 47 Z" stroke="url(#lvApertureGold)" stroke-width="1.3" fill="none" opacity="0.75" />
+          <path d="M17 53 L28 32 L41 54 Z" stroke="url(#lvApertureGold)" stroke-width="1.3" fill="none" opacity="0.75" />
+          <path d="M17 27 L40 27 L27 49 Z" stroke="url(#lvApertureGold)" stroke-width="1.3" fill="none" opacity="0.75" />
+          <circle cx="40" cy="40" r="11" fill="#060608" stroke="url(#lvApertureGold)" stroke-width="1.6" />
         </svg>
         <div>
           <span class="block font-serif text-base sm:text-lg font-bold tracking-[0.14em] text-ivory">LUMINA VISUALS</span>
@@ -143,28 +148,24 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em] text-ivory/85">
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.16em] text-ivory/85">
         <a href="#events" class="hover:text-gold transition-colors">Events</a>
         <a href="#packages" class="hover:text-gold transition-colors">Collections</a>
         <a href="#builder" class="hover:text-gold transition-colors">Custom Builder</a>
-        <a href="agreement.html" class="inline-flex items-center gap-1.5 text-goldGlow hover:text-gold transition-colors">
-          <span>Digital Agreement</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        </a>
       </nav>
 
-      <!-- Right Action Buttons -->
+      <!-- Gold CTA Button + Mobile Hamburger -->
       <div class="flex items-center gap-2.5">
         <a
-          href="agreement.html"
-          class="px-4 py-2.5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-gold/20"
+          href="#builder"
+          class="hidden sm:inline-block px-4 sm:px-5 py-2.5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-gold/20"
         >
-          Book / E-Sign
+          Get Custom Quote
         </a>
         <button
           id="mobileMenuBtn"
           type="button"
-          aria-label="Open Menu"
+          aria-label="Toggle Menu"
           class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-white/15 text-ivory hover:border-gold/50 transition-colors cursor-pointer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -174,107 +175,99 @@
       </div>
     </div>
 
-    <!-- Responsive Mobile Hamburger Drawer -->
+    <!-- Mobile Hamburger Menu (Exact 4 Links) -->
     <div id="mobileMenuDrawer" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 py-4 space-y-2">
-      <a href="#events" class="mob-nav-link block w-full py-2.5 px-3.5 rounded-xl hover:bg-elevate text-xs font-semibold uppercase tracking-widest text-ivory">
-        Events &amp; Celebrations
+      <a href="#events" class="mob-nav-link block w-full py-2.5 px-3.5 rounded-xl hover:bg-surface text-xs font-semibold uppercase tracking-widest text-ivory">
+        Events
       </a>
-      <a href="#packages" class="mob-nav-link block w-full py-2.5 px-3.5 rounded-xl hover:bg-elevate text-xs font-semibold uppercase tracking-widest text-ivory">
-        Collections (Flat 30% OFF)
+      <a href="#packages" class="mob-nav-link block w-full py-2.5 px-3.5 rounded-xl hover:bg-surface text-xs font-semibold uppercase tracking-widest text-ivory">
+        Collections
       </a>
-      <a href="#builder" class="mob-nav-link block w-full py-2.5 px-3.5 rounded-xl hover:bg-elevate text-xs font-semibold uppercase tracking-widest text-ivory">
-        Custom Package Builder
+      <a href="#builder" class="mob-nav-link block w-full py-2.5 px-3.5 rounded-xl hover:bg-surface text-xs font-semibold uppercase tracking-widest text-ivory">
+        Custom Builder
       </a>
-      <a href="agreement.html" class="block w-full py-3 px-3.5 rounded-xl bg-gold/15 border border-gold/40 text-xs font-mono font-bold uppercase tracking-wider text-goldGlow">
-        Digital Booking Agreement (agreement.html)
-      </a>
-      <a href="agreement.html" class="block w-full py-3 px-3.5 rounded-xl bg-elevate border border-white/15 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-300">
-        Partner &amp; Studio Portal (agreement.html)
+      <a href="#builder" class="mob-nav-link block w-full py-3 px-3.5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center">
+        Get Custom Quote
       </a>
     </div>
   </header>
 
   <!-- Floating Notification Toast -->
-  <div id="toastAlert" class="hidden fixed bottom-20 lg:bottom-6 right-5 z-50 px-5 py-3.5 rounded-2xl bg-charcoal border border-gold text-xs sm:text-sm font-semibold text-goldGlow shadow-2xl"></div>
+  <div id="toastAlert" class="hidden fixed bottom-20 lg:bottom-6 right-5 z-50 px-5 py-3.5 rounded-2xl bg-charcoal border border-gold text-xs sm:text-sm font-semibold text-[#F3D785] shadow-2xl"></div>
 
   <!-- =========================================================
-       1. HERO SECTION (CINEMA VIEWFINDER)
+       2. CINEMA VIEWFINDER HERO
   ========================================================== -->
-  <section id="top" class="relative bg-ambient-gold pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-white/10">
-    <div class="max-w-6xl mx-auto">
-      <div class="vf-frame relative rounded-3xl bg-charcoal/80 backdrop-blur-md border border-white/12 p-6 sm:p-14 lg:p-16 overflow-hidden">
-        <!-- Animated Corner Viewfinder Brackets -->
+  <section id="top" class="relative min-h-[calc(100vh-88px)] flex items-center bg-ambient-gold py-10 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+    <div class="max-w-6xl mx-auto w-full">
+      <div class="vf-frame relative rounded-3xl bg-charcoal/85 backdrop-blur-md border border-white/12 p-6 sm:p-14 lg:p-16 overflow-hidden">
+        <!-- Animated Corner Viewfinder Reticles -->
         <span class="vf-bracket vf-tl"></span>
         <span class="vf-bracket vf-tr"></span>
         <span class="vf-bracket vf-bl"></span>
         <span class="vf-bracket vf-br"></span>
 
-        <!-- Top Telemetry Bar -->
+        <!-- Live Telemetry HUD -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-7 border-b border-white/10 font-mono text-[10px] sm:text-xs tracking-wider">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian border border-gold/45 text-ivory font-semibold">
             <span class="w-2.5 h-2.5 rounded-full bg-red-500 rec-dot"></span>
-            <span>REC &bull; 4K 24FPS &bull; DARBHANGA, BIHAR &bull; FLAT 30% LAUNCH OFFER</span>
+            <span>REC &bull; 4K 24FPS &bull; DARBHANGA, BIHAR</span>
           </div>
           <div class="hidden md:flex items-center gap-4 text-gold/80">
             <span>ANAMORPHIC PRIME</span>
             <span>10-BIT LOG</span>
+            <span>ISO 800</span>
           </div>
         </div>
 
-        <!-- Editorial Headline & Subtitle -->
+        <!-- Editorial Headline, Subheadline & Dual CTAs Only -->
         <div class="py-10 sm:py-14 text-center max-w-4xl mx-auto space-y-6">
           <p class="font-mono text-xs uppercase tracking-[0.28em] text-gold">
             Editorial Photography &amp; 4K Motion Picture Studio
           </p>
 
           <h1 class="font-serif italic font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.08] text-ivory">
-            Every Celebration <span class="not-italic gold-gradient-text block sm:inline">Framed Like Cinema.</span>
+            Timeless Cinema &amp; Photography <span class="not-italic gold-gradient-text block sm:inline">for Every Milestone.</span>
           </h1>
 
           <p class="max-w-2xl mx-auto text-xs sm:text-base text-muted leading-relaxed">
-            Bespoke visual storytelling across <strong class="text-ivory">Darbhanga &amp; Bihar</strong>—crafted for grand multi-day <strong class="text-ivory">Weddings</strong>, romantic <strong class="text-ivory">Pre-Weddings</strong>, milestone <strong class="text-ivory">Birthdays</strong>, <strong class="text-ivory">Private Parties</strong>, and <strong class="text-ivory">Brand Productions</strong>.
+            Bespoke visual storytelling across <strong class="text-ivory">Bihar &amp; Pan-India</strong>—crafted for grand multi-day <strong class="text-ivory">Weddings</strong>, romantic <strong class="text-ivory">Pre-Wedding Films</strong>, milestone <strong class="text-ivory">Birthdays</strong>, <strong class="text-ivory">Private Parties</strong>, and <strong class="text-ivory">Brand Productions</strong>.
           </p>
 
-          <!-- Three Clear Hero CTAs -->
-          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 flex-wrap">
+          <!-- Dual CTAs Only -->
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#builder"
-              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gold-foil text-obsidian font-mono font-bold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-gold/25"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold-foil text-obsidian font-mono font-bold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-gold/25"
             >
               Customize Your Package
             </a>
             <a
               href="#events"
-              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-elevate/90 border border-white/20 text-ivory font-mono font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-gold/60 hover:text-goldGlow transition-all"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-surface/95 border border-white/20 text-ivory font-mono font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-gold/60 hover:text-[#F3D785] transition-all"
             >
               Explore All Events
-            </a>
-            <a
-              href="agreement.html"
-              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-obsidian/90 border border-gold/55 text-goldGlow font-mono font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-all"
-            >
-              Digital Agreement &amp; E-Sign &rarr;
             </a>
           </div>
         </div>
 
-        <!-- Bottom Studio Highlights -->
-        <div class="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-          <div>
-            <strong class="font-serif text-xl sm:text-2xl font-bold text-gold block">8+ Genres</strong>
+        <!-- Telemetry Highlights Strip -->
+        <div class="pt-6 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+          <div class="p-3 rounded-2xl bg-obsidian/60 border border-white/5">
+            <strong class="font-serif text-lg sm:text-xl font-bold text-emerald-300 block">30% OFF Launch Offer</strong>
+            <span class="text-[11px] text-muted">Active Across All Packages</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-obsidian/60 border border-white/5">
+            <strong class="font-serif text-lg sm:text-xl font-bold text-gold block">4K Cinema &amp; Aerial Drone</strong>
+            <span class="text-[11px] text-muted">Stabilized Gimbal &amp; Drone Crew</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-obsidian/60 border border-white/5">
+            <strong class="font-serif text-lg sm:text-xl font-bold text-ivory block">12x36 Karizma Luxury Albums</strong>
+            <span class="text-[11px] text-muted">Archival Velvet &amp; Layflat Prints</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-obsidian/60 border border-white/5">
+            <strong class="font-serif text-lg sm:text-xl font-bold text-[#F3D785] block">All Events &amp; Celebrations</strong>
             <span class="text-[11px] text-muted">Weddings, Parties &amp; Brand</span>
-          </div>
-          <div>
-            <strong class="font-serif text-xl sm:text-2xl font-bold text-ivory block">4K Aerials</strong>
-            <span class="text-[11px] text-muted">Cinema Drones &amp; Gimbals</span>
-          </div>
-          <div>
-            <strong class="font-serif text-xl sm:text-2xl font-bold text-emerald-400 block">30% OFF</strong>
-            <span class="text-[11px] text-muted">Launch Privilege Active</span>
-          </div>
-          <div>
-            <strong class="font-serif text-xl sm:text-2xl font-bold text-goldGlow block">Paperless E-Sign</strong>
-            <span class="text-[11px] text-muted">Instant A4 Contract PDF</span>
           </div>
         </div>
       </div>
@@ -282,7 +275,7 @@
   </section>
 
   <!-- =========================================================
-       2. ALL 8 EVENT CATEGORIES (#events)
+       3. ALL 8 EVENT CATEGORIES (#events)
   ========================================================== -->
   <section id="events" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/10">
     <div class="max-w-7xl mx-auto space-y-10">
@@ -292,11 +285,11 @@
           All 8 Event &amp; Production Categories
         </h2>
         <p class="text-xs sm:text-sm text-muted">
-          Filter by celebration type or click <strong class="text-goldGlow">&ldquo;+ Add to Custom Quote&rdquo;</strong> on any card to check it automatically in the builder below.
+          Filter by category or click <strong class="text-[#F3D785]">&ldquo;+ Add to Custom Quote&rdquo;</strong> on any card to auto-select that session in the Custom Package Builder below.
         </p>
       </div>
 
-      <!-- Category Filter Pills -->
+      <!-- Interactive Category Filter Tabs -->
       <div class="flex flex-wrap items-center justify-center gap-2.5">
         <button type="button" data-ev-cat="all" class="ev-pill px-4 py-2.5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
           All Events
@@ -304,104 +297,83 @@
         <button type="button" data-ev-cat="weddings" class="ev-pill px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
           Weddings &amp; Rituals
         </button>
-        <button type="button" data-ev-cat="birthdays" class="ev-pill px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
-          Birthdays &amp; Parties
+        <button type="button" data-ev-cat="prewedding-parties" class="ev-pill px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Pre-Wedding &amp; Parties
         </button>
-        <button type="button" data-ev-cat="prewedding" class="ev-pill px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
-          Pre-Wedding &amp; Brand
+        <button type="button" data-ev-cat="commercial" class="ev-pill px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Commercial &amp; Brand
         </button>
       </div>
 
       <!-- 8 Detailed Event Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- 1. Birthdays & Milestone Celebrations -->
-        <article data-category="birthdays" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
+        <article data-category="prewedding-parties" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Birthdays &amp; Parties</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Milestones</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹6,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Birthdays &amp; Milestone Celebrations</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Kids 1st Birthday, 18th/25th &amp; Milestone Dinners</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">1st Birthday, Sweet 16, Milestone Parties</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Candid family joy, custom theme decor portraits, slow-motion cake-cutting cinema, 100+ color-graded stills &amp; highlight reel.
+              Candid family emotions, theme decor portraits, slow-motion cake-cutting cinema, 100+ color-graded stills &amp; vertical highlight reel.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹6,999</span>
-                <strong class="text-base font-bold text-gold">₹4,899</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-birthday"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
         </article>
 
         <!-- 2. Pre-Wedding & Couple Cinema -->
-        <article data-category="prewedding" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
+        <article data-category="prewedding-parties" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Pre-Wedding &amp; Brand</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Pre-Wedding</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹14,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Pre-Wedding &amp; Couple Cinema</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Scenic Outdoor Shoots, Save-The-Date Teasers &amp; Aerial Drone</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">4K Story Film, Aerial Drone, Editorial Portraits</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Editorial couple storytelling across scenic locations with multi-outfit transitions, 4K drone sweeps &amp; Save-The-Date trailers.
+              Editorial couple storytelling across scenic locations with multi-outfit transitions, 4K aerial drone sweeps &amp; Save-The-Date trailers.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹14,999</span>
-                <strong class="text-base font-bold text-gold">₹10,499</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-prewedding"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
         </article>
 
         <!-- 3. Private Parties, Anniversaries & Cocktail Nights -->
-        <article data-category="birthdays" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
+        <article data-category="prewedding-parties" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Birthdays &amp; Parties</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Private Parties</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹9,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Private Parties, Anniversaries &amp; Cocktail Nights</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Engagement Parties, Silver/Golden Jubilees &amp; Family Galas</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">Candid Coverage, Highlight Reel</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Low-light prime-lens editorial coverage for cocktail evenings, ring ceremonies, jubilee toasts &amp; dynamic party reels.
+              Low-light prime-lens editorial coverage for cocktail evenings, engagement galas, jubilee toasts &amp; dynamic party highlight reels.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹8,999</span>
-                <strong class="text-base font-bold text-gold">₹6,299</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-party"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
@@ -411,28 +383,21 @@
         <article data-category="weddings" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Weddings &amp; Rituals</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Wedding Ritual</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹11,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Haldi Ceremony</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Vibrant Candid Coverage, Slow-Motion Color Shots &amp; Highlight Reel</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">Vibrant Color-Graded Candid Photos, Slow-Motion Reel</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              High-shutter flower shower bursts, joyful turmeric rituals, candid family laughter &amp; crisp 60fps slow-motion reels.
+              High-shutter candid moments, vibrant turmeric rituals, flower shower bursts, 150+ color-graded photos &amp; slow-motion highlight reel.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹8,999</span>
-                <strong class="text-base font-bold text-gold">₹6,299</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-haldi"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
@@ -442,28 +407,21 @@
         <article data-category="weddings" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Weddings &amp; Rituals</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Wedding Ritual</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹11,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Mehendi Function</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Intimate Bridal Portraits, Folk Dance &amp; Family Moments</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">Detail Portraits, Family Candids, Social Trailer</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Intricate bridal henna macro details, bridesmaids editorial portraits, traditional folk singing &amp; Instagram reels.
+              Intricate bridal henna detail portraits, bridesmaids editorial frames, family candids &amp; curated social media trailer.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹8,999</span>
-                <strong class="text-base font-bold text-gold">₹6,299</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-mehendi"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
@@ -473,28 +431,21 @@
         <article data-category="weddings" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Weddings &amp; Rituals</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Wedding Ritual</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹16,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Sangeet &amp; Tilak Night</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Stage Lighting Cinema, Choreography Multi-Cam &amp; Energetic Aftermovie</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">Multi-Cam Stage Performance, Gimbal Highlights</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Stabilized gimbal stage performance tracking, sacred Tilak blessings, multi-camera dance cuts &amp; high-energy aftermovie.
+              Stabilized gimbal stage dance tracking, traditional Tilak ceremony coverage, multi-cam stage performance &amp; energetic aftermovie.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹12,999</span>
-                <strong class="text-base font-bold text-gold">₹9,099</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-sangeet"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
@@ -504,23 +455,16 @@
         <article data-category="weddings" class="ev-item luxury-card rounded-3xl border border-gold/45 hover:border-gold p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/20 border border-gold/45 font-mono text-[10px] font-bold uppercase text-goldGlow">Weddings &amp; Rituals</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/20 border border-gold/45 font-mono text-[10px] font-bold uppercase text-[#F3D785]">Flagship Wedding</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹29,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Main Wedding &amp; Vidai</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Full-Day Candid + Traditional Photo/Video, 4K Drone &amp; Royal Portraits</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">Full Traditional + Candid, 4K Drone, Cinema Film</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Regal bride &amp; groom portraits, Baraat aerials, Varmala fireworks, sacred Pheras &amp; emotional Vidai documentary film.
+              Regal bride &amp; groom portraits, Baraat aerial coverage, Varmala fireworks, sacred Pheras &amp; emotional Vidai cinema film.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹19,999</span>
-                <strong class="text-base font-bold text-gold">₹13,999</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
@@ -532,31 +476,24 @@
         </article>
 
         <!-- 8. Brand, Commercial & Music Video Shoots -->
-        <article data-category="prewedding" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
+        <article data-category="commercial" class="ev-item luxury-card rounded-3xl border border-white/12 hover:border-gold/60 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Pre-Wedding &amp; Brand</span>
-              <span class="font-mono text-[10px] font-bold text-emerald-300">30% OFF</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">Commercial</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300">₹19,999 MRP</span>
             </div>
             <div>
               <h3 class="font-serif text-xl font-bold text-ivory">Brand, Commercial &amp; Music Video Shoots</h3>
-              <p class="text-[11px] text-goldGlow mt-1">Product Ads, Showroom Promos, Music Videos &amp; Reels</p>
+              <p class="text-[11px] text-[#F3D785] mt-1">Product Ads, Showroom Reels, Artist Videos</p>
             </div>
             <p class="text-xs text-muted leading-relaxed">
-              Studio-lit commercial ads, showroom launches, 4K music video direction &amp; high-retention creator reels.
+              Studio-lit product advertisements, showroom promo reels, 4K artist music videos &amp; high-retention commercial productions.
             </p>
-            <div class="pt-2 border-t border-white/10 flex items-baseline justify-between">
-              <span class="text-[11px] text-muted">Starting at</span>
-              <div class="font-mono">
-                <span class="text-[11px] text-muted line-through mr-1.5">₹9,999</span>
-                <strong class="text-base font-bold text-gold">₹6,999</strong>
-              </div>
-            </div>
           </div>
           <button
             type="button"
             data-cb-id="chk-brand"
-            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            class="add-quote-trigger w-full py-3 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
           >
             + Add to Custom Quote
           </button>
@@ -566,277 +503,294 @@
   </section>
 
   <!-- =========================================================
-       3. CURATED FLAT 30% OFF COLLECTIONS (#packages)
+       4. CURATED COLLECTIONS — FLAT 30% OFF LAUNCH OFFER (#packages)
   ========================================================== -->
-  <section id="packages" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal/55 border-b border-white/10">
+  <section id="packages" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal/60 border-b border-white/10">
     <div class="max-w-7xl mx-auto space-y-10">
       <div class="text-center max-w-3xl mx-auto space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300">
           Flat 30% OFF Launch Offer
         </span>
         <h2 class="font-serif italic text-3xl sm:text-5xl font-bold text-ivory">
-          Signature Collections &amp; Multi-Day Combos
+          Curated Collections &amp; Mega Suites
         </h2>
         <p class="text-xs sm:text-sm text-muted">
-          Book directly on WhatsApp or review &amp; execute your official digital agreement online.
+          Transparent Flat 30% OFF Launch Pricing across all 8 signature packages. Reserve your dates directly on WhatsApp.
         </p>
       </div>
 
-      <!-- Collection Filter Tabs -->
+      <!-- Category Filter Tabs -->
       <div class="flex flex-wrap items-center justify-center gap-2.5">
         <button type="button" data-pkg-cat="all" class="pkg-pill px-5 py-2.5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
-          All Packages
+          All Collections
         </button>
-        <button type="button" data-pkg-cat="celebrations" class="pkg-pill px-5 py-2.5 rounded-xl bg-elevate border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
-          Celebrations &amp; Pre-Wedding
+        <button type="button" data-pkg-cat="intimate-single" class="pkg-pill px-5 py-2.5 rounded-xl bg-surface border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Intimate &amp; Single Events
         </button>
-        <button type="button" data-pkg-cat="weddings" class="pkg-pill px-5 py-2.5 rounded-xl bg-elevate border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
-          Multi-Day Wedding Combos
+        <button type="button" data-pkg-cat="multiday" class="pkg-pill px-5 py-2.5 rounded-xl bg-surface border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Multi-Day Wedding Suites
+        </button>
+        <button type="button" data-pkg-cat="commercial" class="pkg-pill px-5 py-2.5 rounded-xl bg-surface border border-white/15 text-ivory/85 hover:border-gold/50 font-mono font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Commercial
         </button>
       </div>
 
-      <!-- 6 Curated Package Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+      <!-- 8 Curated Packages Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
         <!-- 1. Intimate Celebration / Birthday Session -->
-        <div data-pkg-group="celebrations" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-7 flex flex-col justify-between space-y-6">
+        <div data-pkg-group="intimate-single" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">Single Session</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono text-[10px] font-bold text-emerald-300">FLAT 30% OFF</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">Birthday / Intimate</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory">Intimate Celebration / Birthday Session</h3>
-              <p class="text-xs text-goldGlow mt-1">Birthdays, Anniversaries &amp; Intimate Family Gatherings</p>
+              <h3 class="font-serif text-xl font-bold text-ivory">Intimate Celebration / Birthday Session</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">1st Birthdays, Milestones &amp; Family Dinners</p>
             </div>
-            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-3 font-mono">
-              <strong class="text-3xl font-extrabold text-gold">₹4,899</strong>
+            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹4,899</strong>
               <span class="text-xs text-muted line-through">MRP ₹6,999</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-ivory/85">
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>1 Candid/Traditional Photographer + 1 Cinema Videographer</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>100+ Color-Graded High-Resolution Edited Photos</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>1 Cinematic Highlight Reel + Private Cloud Gallery</span></li>
+            <ul class="space-y-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>1 Candid Photographer + 1 Cinema Reel Maker</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>100+ Color-Graded High-Res Edited Photos</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>1 Vertical 4K Highlight Reel + Cloud Gallery</span></li>
             </ul>
           </div>
-          <div class="space-y-2.5">
-            <a
-              href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Intimate%20Celebration%20%2F%20Birthday%20Session*%20at%20*%E2%82%B94%2C899*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B96%2C999)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block w-full py-3.5 px-5 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center transition-all"
-            >
-              Book on WhatsApp
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-2.5 px-4 rounded-xl bg-obsidian/80 border border-white/15 text-muted hover:text-goldGlow hover:border-gold/45 font-mono text-[11px] uppercase tracking-wider text-center transition-all"
-            >
-              E-Sign Agreement &rarr;
-            </a>
-          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Intimate%20Celebration%20%2F%20Birthday%20Session*%20at%20*%E2%82%B94%2C899*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B96%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-all"
+          >
+            Book on WhatsApp
+          </a>
         </div>
 
-        <!-- 2. Pre-Wedding & Couple Film -->
-        <div data-pkg-group="celebrations" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-7 flex flex-col justify-between space-y-6">
+        <!-- 2. Pre-Wedding Cinema Collection -->
+        <div data-pkg-group="intimate-single" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">Full-Day / Couple</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono text-[10px] font-bold text-emerald-300">FLAT 30% OFF</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">Couple Cinema</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory">Pre-Wedding &amp; Couple Film</h3>
-              <p class="text-xs text-goldGlow mt-1">Scenic Outdoor Shoots, Save-The-Date Teasers &amp; Drone</p>
+              <h3 class="font-serif text-xl font-bold text-ivory">Pre-Wedding Cinema Collection</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">4K Story Film, Aerial Drone &amp; Portraits</p>
             </div>
-            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-3 font-mono">
-              <strong class="text-3xl font-extrabold text-gold">₹10,499</strong>
+            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹10,499</strong>
               <span class="text-xs text-muted line-through">MRP ₹14,999</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-ivory/85">
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Full-Frame Cinema Crew + 4K Aerial Drone Coverage</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>150+ Editorial Retouched Portraits &amp; Couple Stills</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>3&ndash;5 Min 4K Cinema Song Film + 2 Social Reels</span></li>
+            <ul class="space-y-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Full-Frame Cinema Team + 4K Aerial Drone</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>150+ Editorial Retouched Couple Portraits</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>3&ndash;5 Min 4K Story Film + Save-The-Date Reel</span></li>
             </ul>
           </div>
-          <div class="space-y-2.5">
-            <a
-              href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Pre-Wedding%20%26%20Couple%20Film*%20at%20*%E2%82%B910%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B914%2C999)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block w-full py-3.5 px-5 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center transition-all"
-            >
-              Book on WhatsApp
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-2.5 px-4 rounded-xl bg-obsidian/80 border border-white/15 text-muted hover:text-goldGlow hover:border-gold/45 font-mono text-[11px] uppercase tracking-wider text-center transition-all"
-            >
-              E-Sign Agreement &rarr;
-            </a>
-          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Pre-Wedding%20Cinema%20Collection*%20at%20*%E2%82%B910%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B914%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-all"
+          >
+            Book on WhatsApp
+          </a>
         </div>
 
-        <!-- 3. Silver Wedding Combo (1-2 Days) -->
-        <div data-pkg-group="weddings" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-7 flex flex-col justify-between space-y-6">
+        <!-- 3. Single Ceremony / Party Essential -->
+        <div data-pkg-group="intimate-single" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">1&ndash;2 Days</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono text-[10px] font-bold text-emerald-300">FLAT 30% OFF</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">Single Event</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory">Silver Wedding Combo (1&ndash;2 Days)</h3>
-              <p class="text-xs text-goldGlow mt-1">Haldi or Tilak + Main Wedding Day Coverage</p>
+              <h3 class="font-serif text-xl font-bold text-ivory">Single Ceremony / Party Essential</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">Haldi, Mehendi, Tilak, Engagement or Gala</p>
             </div>
-            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-3 font-mono">
-              <strong class="text-3xl font-extrabold text-gold">₹24,499</strong>
+            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹14,699</strong>
+              <span class="text-xs text-muted line-through">MRP ₹20,999</span>
+            </div>
+            <ul class="space-y-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Candid + Traditional Photo &amp; 4K Cinema Crew</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>250+ Edited Stills + Full Ceremony Video</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>2 Cinematic Slow-Motion Highlight Reels</span></li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Single%20Ceremony%20%2F%20Party%20Essential*%20at%20*%E2%82%B914%2C699*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B920%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-all"
+          >
+            Book on WhatsApp
+          </a>
+        </div>
+
+        <!-- 4. Commercial / Brand Production -->
+        <div data-pkg-group="commercial" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">Commercial</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-ivory">Commercial / Brand Production</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">Product Ads, Showrooms &amp; 4K Music Videos</p>
+            </div>
+            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹17,499</strong>
+              <span class="text-xs text-muted line-through">MRP ₹24,999</span>
+            </div>
+            <ul class="space-y-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>4K Cinema Production Crew + Studio Lighting</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>4K Aerial Drone + Master Commercial Cut</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>3 High-Retention Vertical Brand Reels</span></li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Commercial%20%2F%20Brand%20Production*%20at%20*%E2%82%B917%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B924%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-all"
+          >
+            Book on WhatsApp
+          </a>
+        </div>
+
+        <!-- 5. Silver Wedding Combo (2 Events) -->
+        <div data-pkg-group="multiday" class="pkg-item luxury-card rounded-3xl border border-white/12 hover:border-gold/55 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] font-bold uppercase text-muted">2 Events</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-ivory">Silver Wedding Combo (2 Events)</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">Haldi or Tilak + Main Wedding Day</p>
+            </div>
+            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹24,499</strong>
               <span class="text-xs text-muted line-through">MRP ₹34,999</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-ivory/85">
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Traditional + Candid Photo &amp; Cinema Video Team</span></li>
+            <ul class="space-y-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Traditional + Candid Photo &amp; Cinema Video Crew</span></li>
               <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>12x36 Luxury Karizma Album (25 Sheets)</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Full Wedding Documentary Film + 2 Highlight Reels</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Full Wedding Documentary Film + 2 Reels</span></li>
             </ul>
           </div>
-          <div class="space-y-2.5">
-            <a
-              href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Silver%20Wedding%20Combo%20(1-2%20Days)*%20at%20*%E2%82%B924%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B934%2C999)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block w-full py-3.5 px-5 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center transition-all"
-            >
-              Book on WhatsApp
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-2.5 px-4 rounded-xl bg-obsidian/80 border border-white/15 text-muted hover:text-goldGlow hover:border-gold/45 font-mono text-[11px] uppercase tracking-wider text-center transition-all"
-            >
-              E-Sign Agreement &rarr;
-            </a>
-          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Silver%20Wedding%20Combo%20(2%20Events)*%20at%20*%E2%82%B924%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B934%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-all"
+          >
+            Book on WhatsApp
+          </a>
         </div>
 
-        <!-- 4. Gold Cinema Combo (2-3 Days) [Most Popular] -->
-        <div data-pkg-group="weddings" class="pkg-item luxury-card rounded-3xl border-2 border-gold p-7 flex flex-col justify-between space-y-6">
+        <!-- 6. Gold Cinema Mega Combo (2–3 Days) [Most Popular Badge] -->
+        <div data-pkg-group="multiday" class="pkg-item luxury-card rounded-3xl border-2 border-gold p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-gold-foil text-obsidian font-mono text-[10px] font-extrabold uppercase">Most Popular</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 font-mono text-[10px] font-bold text-emerald-300">FLAT 30% OFF</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold-foil text-obsidian font-mono text-[10px] font-extrabold uppercase">Most Popular</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory">Gold Cinema Combo (2&ndash;3 Days)</h3>
-              <p class="text-xs text-goldGlow mt-1">Haldi + Mehendi/Sangeet + Main Wedding Day</p>
+              <h3 class="font-serif text-xl font-bold text-ivory">Gold Cinema Mega Combo (2&ndash;3 Days)</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">Haldi + Mehendi/Sangeet + Main Wedding Day</p>
             </div>
-            <div class="pt-1 pb-3 border-b border-gold/30 flex items-baseline gap-3 font-mono">
-              <strong class="text-3xl font-extrabold text-gold">₹38,499</strong>
+            <div class="pt-1 pb-3 border-b border-gold/30 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹38,499</strong>
               <span class="text-xs text-muted line-through">MRP ₹54,999</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-ivory/90">
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Candid + Traditional Photo &amp; 4K Cinema Crew</span></li>
+            <ul class="space-y-2 text-xs text-ivory/90">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Candid + Traditional Photo &amp; 4K Cinema Team</span></li>
               <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>4K Aerial Drone Coverage on Wedding Day</span></li>
               <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>12x36 Luxury Karizma Album (35 Sheets)</span></li>
               <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Full Cinematic Wedding Film + 3 Reels</span></li>
             </ul>
           </div>
-          <div class="space-y-2.5">
-            <a
-              href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Gold%20Cinema%20Combo%20(2-3%20Days)*%20at%20*%E2%82%B938%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B954%2C999)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block w-full py-3.5 px-5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center hover:brightness-110 transition-all shadow-lg shadow-gold/25"
-            >
-              Book on WhatsApp
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-2.5 px-4 rounded-xl bg-obsidian/90 border border-gold/45 text-goldGlow hover:bg-gold/15 font-mono text-[11px] uppercase tracking-wider text-center transition-all"
-            >
-              E-Sign Agreement &rarr;
-            </a>
-          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Gold%20Cinema%20Mega%20Combo%20(2-3%20Days)*%20at%20*%E2%82%B938%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B954%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center hover:brightness-110 transition-all shadow-lg shadow-gold/25"
+          >
+            Book on WhatsApp
+          </a>
         </div>
 
-        <!-- 5. Royal Platinum Combo (3-4 Days) -->
-        <div data-pkg-group="weddings" class="pkg-item luxury-card rounded-3xl border border-gold/40 hover:border-gold p-7 flex flex-col justify-between space-y-6">
+        <!-- 7. Royal Platinum 3-Day Suite -->
+        <div data-pkg-group="multiday" class="pkg-item luxury-card rounded-3xl border border-gold/40 hover:border-gold p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-[10px] font-bold uppercase text-goldGlow">3&ndash;4 Days</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono text-[10px] font-bold text-emerald-300">FLAT 30% OFF</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-[10px] font-bold uppercase text-[#F3D785]">3-Day Suite</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory">Royal Platinum Combo (3&ndash;4 Days)</h3>
-              <p class="text-xs text-goldGlow mt-1">Pre-Wedding + Haldi + Mehendi + Sangeet + Wedding + Reception</p>
+              <h3 class="font-serif text-xl font-bold text-ivory">Royal Platinum 3-Day Suite</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">Pre-Wedding + Haldi + Mehendi + Sangeet + Wedding</p>
             </div>
-            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-3 font-mono">
-              <strong class="text-3xl font-extrabold text-gold">₹52,499</strong>
+            <div class="pt-1 pb-3 border-b border-white/10 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹52,499</strong>
               <span class="text-xs text-muted line-through">MRP ₹74,999</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-ivory/85">
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Dual 4K Aerial Drones + Same-Day Edit Reel</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>12x36 Velvet Karizma Album (50 Sheets) + Parent Mini Books</span></li>
+            <ul class="space-y-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>4K Aerial Drone + Same-Day Edit Event Reel</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>12x36 Velvet Karizma Album (45 Sheets) + Mini Book</span></li>
               <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Full 4K Feature Film + 4 Cinematic Reels</span></li>
             </ul>
           </div>
-          <div class="space-y-2.5">
-            <a
-              href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Royal%20Platinum%20Combo%20(3-4%20Days)*%20at%20*%E2%82%B952%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B974%2C999)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block w-full py-3.5 px-5 rounded-xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center transition-all"
-            >
-              Book on WhatsApp
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-2.5 px-4 rounded-xl bg-obsidian/80 border border-white/15 text-muted hover:text-goldGlow hover:border-gold/45 font-mono text-[11px] uppercase tracking-wider text-center transition-all"
-            >
-              E-Sign Agreement &rarr;
-            </a>
-          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Royal%20Platinum%203-Day%20Suite*%20at%20*%E2%82%B952%2C499*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B974%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-surface border border-gold/45 text-[#F3D785] hover:bg-gold hover:text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center transition-all"
+          >
+            Book on WhatsApp
+          </a>
         </div>
 
-        <!-- 6. Imperial 5-Day Grand Suite [Flagship 5-Day] -->
-        <div data-pkg-group="weddings" class="pkg-item luxury-card rounded-3xl border-2 border-gold/80 p-7 flex flex-col justify-between space-y-6">
+        <!-- 8. Imperial 5-Day Grand Suite [Flagship 5-Day All-Functions Suite] -->
+        <div data-pkg-group="multiday" class="pkg-item luxury-card rounded-3xl border-2 border-gold/80 p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold font-mono text-[10px] font-extrabold uppercase text-goldGlow">Flagship 5-Day</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 font-mono text-[10px] font-bold text-emerald-300">FLAT 30% OFF</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold/20 border border-gold font-mono text-[10px] font-extrabold uppercase text-[#F3D785]">Flagship 5-Day Suite</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 font-mono text-[10px] font-bold text-[#F3D785]">FLAT 30% OFF</span>
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory">Imperial 5-Day Grand Suite</h3>
-              <p class="text-xs text-goldGlow mt-1">5 Full Days: Pre-Wedding + Haldi + Mehendi + Sangeet + Wedding + Reception</p>
+              <h3 class="font-serif text-xl font-bold text-ivory">Imperial 5-Day Grand Suite</h3>
+              <p class="text-[11px] text-[#F3D785] mt-1">Pre-Wedding + Tilak + Haldi + Mehendi + Sangeet + Wedding + Reception</p>
             </div>
-            <div class="pt-1 pb-3 border-b border-gold/30 flex items-baseline gap-3 font-mono">
-              <strong class="text-3xl font-extrabold text-gold">₹79,999</strong>
+            <div class="pt-1 pb-3 border-b border-gold/30 flex items-baseline gap-2.5 font-mono">
+              <strong class="text-2xl font-extrabold text-gold">₹79,999</strong>
               <span class="text-xs text-muted line-through">MRP ₹1,14,999</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-ivory/90">
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>5 Full Days Senior Cinema &amp; Candid Crew + Dual 4K Drones</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Same-Day Edit Reel for Grand Reception Screening</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>2 Luxury Karizma Albums + Parent Books + Raw Hard-Drive</span></li>
+            <ul class="space-y-2 text-xs text-ivory/90">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>All 7 Functions Covered + Dual 4K Drones</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>Same-Day Edit Reel for Reception Screening</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">&#10003;</span><span>2x 12x36 Karizma Albums + Parent Books + Raw Hard Drive</span></li>
             </ul>
           </div>
-          <div class="space-y-2.5">
-            <a
-              href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Imperial%205-Day%20Grand%20Suite*%20at%20*%E2%82%B979%2C999*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B91%2C14%2C999)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block w-full py-3.5 px-5 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center hover:brightness-110 transition-all shadow-lg shadow-gold/25"
-            >
-              Book on WhatsApp
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-2.5 px-4 rounded-xl bg-obsidian/90 border border-gold/45 text-goldGlow hover:bg-gold/15 font-mono text-[11px] uppercase tracking-wider text-center transition-all"
-            >
-              E-Sign Agreement &rarr;
-            </a>
-          </div>
+          <a
+            href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20want%20to%20book%20the%20*Imperial%205-Day%20Grand%20Suite*%20at%20*%E2%82%B979%2C999*%20(Flat%2030%25%20OFF%2C%20MRP%20%E2%82%B91%2C14%2C999)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 px-4 rounded-xl bg-gold-foil text-obsidian font-mono font-bold text-[11px] uppercase tracking-wider text-center hover:brightness-110 transition-all shadow-lg shadow-gold/25"
+          >
+            Book on WhatsApp
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       4. INTERACTIVE CUSTOM PACKAGE BUILDER (#builder)
+       5. INTERACTIVE CUSTOM PACKAGE BUILDER (#builder)
   ========================================================== -->
   <section id="builder" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/10">
     <div class="max-w-7xl mx-auto space-y-10">
@@ -846,21 +800,59 @@
           Interactive Custom Package Builder
         </h2>
         <p class="text-xs sm:text-sm text-muted">
-          Select any combination of celebrations and cinema upgrades. Your <strong class="text-emerald-300">Flat 30% Launch Discount</strong> calculates in real time.
+          Combine any celebrations and cinema gear upgrades. Your <strong class="text-emerald-300">Flat 30% OFF Launch Discount</strong> and <strong class="text-gold">40% Advance Retainer</strong> calculate live.
         </p>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <!-- LEFT COLUMN: EVENT CHECKBOXES & GEAR UPGRADES -->
+        <!-- LEFT COLUMN: CLIENT DETAILS, EVENTS, GEAR & REFERRAL CODE -->
         <div class="lg:col-span-7 space-y-7">
-          <!-- Step 1: Events & Sessions -->
+          <!-- Client Details -->
+          <div class="luxury-card rounded-3xl border border-white/12 p-6 sm:p-8 space-y-5">
+            <div class="border-b border-white/10 pb-3.5">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Step 01</span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ivory">Client &amp; Event Details</h3>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="bldClientName" class="block font-mono text-[10px] uppercase tracking-wider text-ivory/85 mb-1.5">Client Name</label>
+                <input
+                  id="bldClientName"
+                  type="text"
+                  placeholder="Your full name"
+                  class="w-full px-3.5 py-3 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold"
+                />
+              </div>
+              <div>
+                <label for="bldVenueCity" class="block font-mono text-[10px] uppercase tracking-wider text-ivory/85 mb-1.5">Event City / Venue</label>
+                <input
+                  id="bldVenueCity"
+                  type="text"
+                  placeholder="Darbhanga / Outstation City"
+                  class="w-full px-3.5 py-3 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold"
+                />
+              </div>
+              <div>
+                <label for="bldEventDate" class="block font-mono text-[10px] uppercase tracking-wider text-ivory/85 mb-1.5">Preferred Event Date</label>
+                <input
+                  id="bldEventDate"
+                  type="text"
+                  placeholder="e.g. 22 Dec 2026"
+                  class="w-full px-3.5 py-3 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Select Event / Ceremony Checkboxes -->
           <div class="luxury-card rounded-3xl border border-white/12 p-6 sm:p-8 space-y-5">
             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
               <div>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Step 01</span>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-ivory">Select Events &amp; Sessions</h3>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Step 02</span>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-ivory">Select Event &amp; Ceremony Sessions</h3>
               </div>
-              <button id="uncheckAllBuilderBtn" type="button" class="font-mono text-xs text-muted hover:text-goldGlow underline cursor-pointer">
+              <button id="uncheckAllBuilderBtn" type="button" class="font-mono text-xs text-muted hover:text-[#F3D785] underline cursor-pointer">
                 Uncheck All
               </button>
             </div>
@@ -868,8 +860,8 @@
             <div class="grid sm:grid-cols-2 gap-3.5">
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-birthday" type="checkbox" data-label="Birthday / Milestone Party" data-price="6999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
-                  <span class="text-xs sm:text-sm font-medium text-ivory">Birthday / Milestone Party</span>
+                  <input id="chk-birthday" type="checkbox" data-label="Birthday Celebration" data-price="6999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
+                  <span class="text-xs sm:text-sm font-medium text-ivory">Birthday Celebration</span>
                 </div>
                 <span class="font-mono text-xs font-bold text-gold">₹6,999</span>
               </label>
@@ -884,92 +876,92 @@
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-party" type="checkbox" data-label="Private Party / Anniversary" data-price="8999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
+                  <input id="chk-party" type="checkbox" data-label="Private Party / Anniversary" data-price="9999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
                   <span class="text-xs sm:text-sm font-medium text-ivory">Private Party / Anniversary</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">₹8,999</span>
+                <span class="font-mono text-xs font-bold text-gold">₹9,999</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-haldi" type="checkbox" data-label="Haldi Ceremony" data-price="8999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" checked />
+                  <input id="chk-haldi" type="checkbox" data-label="Haldi Ceremony" data-price="11999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" checked />
                   <span class="text-xs sm:text-sm font-medium text-ivory">Haldi Ceremony</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">₹8,999</span>
+                <span class="font-mono text-xs font-bold text-gold">₹11,999</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-mehendi" type="checkbox" data-label="Mehendi Function" data-price="8999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" checked />
+                  <input id="chk-mehendi" type="checkbox" data-label="Mehendi Function" data-price="11999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
                   <span class="text-xs sm:text-sm font-medium text-ivory">Mehendi Function</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">₹8,999</span>
+                <span class="font-mono text-xs font-bold text-gold">₹11,999</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-sangeet" type="checkbox" data-label="Sangeet & Tilak" data-price="12999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
-                  <span class="text-xs sm:text-sm font-medium text-ivory">Sangeet &amp; Tilak</span>
+                  <input id="chk-sangeet" type="checkbox" data-label="Sangeet & Tilak Night" data-price="16999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
+                  <span class="text-xs sm:text-sm font-medium text-ivory">Sangeet &amp; Tilak Night</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">₹12,999</span>
+                <span class="font-mono text-xs font-bold text-gold">₹16,999</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-wedding" type="checkbox" data-label="Main Wedding & Vidai" data-price="19999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" checked />
+                  <input id="chk-wedding" type="checkbox" data-label="Main Wedding & Vidai" data-price="29999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" checked />
                   <span class="text-xs sm:text-sm font-medium text-ivory">Main Wedding &amp; Vidai</span>
+                </div>
+                <span class="font-mono text-xs font-bold text-gold">₹29,999</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                  <input id="chk-reception" type="checkbox" data-label="Grand Reception" data-price="19999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
+                  <span class="text-xs sm:text-sm font-medium text-ivory">Grand Reception</span>
                 </div>
                 <span class="font-mono text-xs font-bold text-gold">₹19,999</span>
               </label>
 
-              <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
-                <div class="flex items-center gap-3">
-                  <input id="chk-reception" type="checkbox" data-label="Grand Reception" data-price="13999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
-                  <span class="text-xs sm:text-sm font-medium text-ivory">Grand Reception</span>
-                </div>
-                <span class="font-mono text-xs font-bold text-gold">₹13,999</span>
-              </label>
-
               <label class="sm:col-span-2 flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input id="chk-brand" type="checkbox" data-label="Commercial / Brand Shoot" data-price="9999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
+                  <input id="chk-brand" type="checkbox" data-label="Commercial / Brand Shoot" data-price="19999" class="cb-event w-4 h-4 accent-[#E2B857] rounded" />
                   <span class="text-xs sm:text-sm font-medium text-ivory">Commercial / Brand Shoot</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">₹9,999</span>
+                <span class="font-mono text-xs font-bold text-gold">₹19,999</span>
               </label>
             </div>
           </div>
 
-          <!-- Step 2: Cinema Gear & Deliverable Upgrades -->
-          <div class="luxury-card rounded-3xl border border-white/12 p-6 sm:p-8 space-y-5">
+          <!-- Cinema Gear & Deliverable Upgrades + Neutral Referral Code -->
+          <div class="luxury-card rounded-3xl border border-white/12 p-6 sm:p-8 space-y-6">
             <div class="border-b border-white/10 pb-3.5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Step 02</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Step 03</span>
               <h3 class="font-serif text-xl sm:text-2xl font-bold text-ivory">Cinema Gear &amp; Deliverable Upgrades</h3>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-3.5">
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input type="checkbox" data-label="4K Aerial Drone Coverage" data-price="4999" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" checked />
-                  <span class="text-xs sm:text-sm font-medium text-ivory">4K Aerial Drone Coverage</span>
+                  <input type="checkbox" data-label="4K Aerial Drone" data-price="4999" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" checked />
+                  <span class="text-xs sm:text-sm font-medium text-ivory">4K Aerial Drone</span>
                 </div>
                 <span class="font-mono text-xs font-bold text-gold">+₹4,999</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input type="checkbox" data-label="12x36 Luxury Karizma Album" data-price="6999" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" checked />
-                  <span class="text-xs sm:text-sm font-medium text-ivory">12x36 Luxury Karizma Album</span>
+                  <input type="checkbox" data-label="12x36 Luxury Karizma Album 35 Sheets" data-price="7999" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" checked />
+                  <span class="text-xs sm:text-sm font-medium text-ivory">12x36 Luxury Karizma Album 35 Sheets</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">+₹6,999</span>
+                <span class="font-mono text-xs font-bold text-gold">+₹7,999</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input type="checkbox" data-label="Extra Candid Photographer" data-price="5999" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" />
+                  <input type="checkbox" data-label="Extra Candid Photographer" data-price="6499" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" />
                   <span class="text-xs sm:text-sm font-medium text-ivory">Extra Candid Photographer</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">+₹5,999</span>
+                <span class="font-mono text-xs font-bold text-gold">+₹6,499</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
@@ -982,10 +974,10 @@
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
                 <div class="flex items-center gap-3">
-                  <input type="checkbox" data-label="Raw Footage Hard-Drive Transfer" data-price="2999" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" />
-                  <span class="text-xs sm:text-sm font-medium text-ivory">Raw Footage Hard-Drive Transfer</span>
+                  <input type="checkbox" data-label="Raw Footage Hard Drive" data-price="3499" class="cb-gear w-4 h-4 accent-[#E2B857] rounded" />
+                  <span class="text-xs sm:text-sm font-medium text-ivory">Raw Footage Hard Drive</span>
                 </div>
-                <span class="font-mono text-xs font-bold text-gold">+₹2,999</span>
+                <span class="font-mono text-xs font-bold text-gold">+₹3,499</span>
               </label>
 
               <label class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-gold/50 cursor-pointer transition-all">
@@ -996,91 +988,80 @@
                 <span class="font-mono text-xs font-bold text-gold">+₹14,999</span>
               </label>
             </div>
+
+            <!-- Neutral Referral Code Field -->
+            <div class="pt-4 border-t border-white/10 space-y-2.5">
+              <label for="bldReferralInput" class="block font-mono text-[10px] uppercase tracking-wider text-[#F3D785]">
+                Referral Code (Optional)
+              </label>
+              <input
+                id="bldReferralInput"
+                type="text"
+                placeholder="Enter referral code (e.g. LUMINA10)"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory uppercase placeholder:normal-case placeholder:text-muted/60 focus:outline-none focus:border-gold"
+              />
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: LIVE TRANSPARENT INVOICE CARD -->
+        <!-- RIGHT COLUMN: LIVE STUDIO ESTIMATE SUMMARY (SINGLE WHATSAPP BUTTON ONLY) -->
         <div class="lg:col-span-5 luxury-card rounded-3xl border-2 border-gold/60 p-6 sm:p-8 space-y-5 lg:sticky lg:top-24">
           <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div>
-              <span class="font-mono text-xs uppercase tracking-widest text-gold block">Live Invoice Estimate</span>
-              <span class="text-xs text-muted">Transparent Custom Summary</span>
+              <span class="font-mono text-xs uppercase tracking-widest text-gold block">Live Studio Estimate</span>
+              <span class="text-xs text-muted">Itemized Production Quote</span>
             </div>
             <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono text-[10px] font-bold uppercase text-emerald-300">
               Flat 30% OFF
             </span>
           </div>
 
-          <!-- Selected Items Summary -->
-          <div class="space-y-2.5 text-xs">
-            <div>
-              <span class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Selected Events (<span id="sumEventCount">3</span>)</span>
-              <p id="sumEventNames" class="text-ivory/90 leading-relaxed">Haldi Ceremony, Mehendi Function, Main Wedding &amp; Vidai</p>
+          <!-- Itemized Breakdown -->
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-white/10 space-y-1.5">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-gold">Selected Event Sessions (<span id="sumEventCount">2</span>)</span>
+              <ul id="sumEventList" class="space-y-1 text-ivory/90">
+                <li class="flex justify-between"><span>Haldi Ceremony</span><span class="font-mono text-muted">₹11,999</span></li>
+                <li class="flex justify-between"><span>Main Wedding &amp; Vidai</span><span class="font-mono text-muted">₹29,999</span></li>
+              </ul>
             </div>
-            <div>
-              <span class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Upgrades (<span id="sumGearCount">2</span>)</span>
-              <p id="sumGearNames" class="text-ivory/90 leading-relaxed">4K Aerial Drone Coverage, 12x36 Luxury Karizma Album</p>
+
+            <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-white/10 space-y-1.5">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-gold">Cinema Gear &amp; Upgrades (<span id="sumGearCount">2</span>)</span>
+              <ul id="sumGearList" class="space-y-1 text-ivory/90">
+                <li class="flex justify-between"><span>4K Aerial Drone</span><span class="font-mono text-muted">+₹4,999</span></li>
+                <li class="flex justify-between"><span>12x36 Luxury Karizma Album 35 Sheets</span><span class="font-mono text-muted">+₹7,999</span></li>
+              </ul>
             </div>
+          </div>
+
+          <!-- Referral Privilege Badge (Unlocked when valid code entered) -->
+          <div id="bldReferralBonusBox" class="hidden p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 text-xs font-semibold text-emerald-300">
+            &#10003; Referral Bonus Unlocked: <strong class="text-ivory">+1 Extra Cinematic Reel &amp; +20 Edited Photos FREE</strong>
           </div>
 
           <!-- Pricing Breakdown -->
           <div class="rounded-2xl bg-obsidian border border-white/10 p-4 space-y-2.5 text-xs">
             <div class="flex justify-between text-muted">
-              <span>Subtotal:</span>
-              <span id="sumSubtotal" class="font-mono line-through">₹49,995</span>
+              <span>Subtotal (MRP):</span>
+              <span id="sumSubtotal" class="font-mono line-through">₹54,996</span>
             </div>
             <div class="flex justify-between text-emerald-400 font-semibold">
-              <span>Flat 30% Launch Discount (-30%):</span>
-              <span id="sumDiscount" class="font-mono">-₹14,999</span>
+              <span>Automatic Flat 30% Launch Discount (-30%):</span>
+              <span id="sumDiscount" class="font-mono">-₹16,499</span>
             </div>
             <div class="pt-2.5 border-t border-white/10 flex items-baseline justify-between">
-              <span class="font-mono text-xs uppercase tracking-wider text-goldGlow">Final Net Estimate</span>
-              <strong id="sumNetTotal" class="font-mono text-2xl sm:text-3xl font-extrabold text-gold">₹34,996</strong>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#F3D785]">Final Payable Estimate</span>
+              <strong id="sumNetTotal" class="font-mono text-2xl sm:text-3xl font-extrabold text-gold">₹38,497</strong>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <span class="text-muted">40% Advance Retainer to Lock Date:</span>
+              <strong id="sumAdvanceRetainer" class="font-mono text-emerald-300">₹15,399</strong>
             </div>
           </div>
 
-          <!-- Client Name, Event Date & Neutral Referral Code -->
-          <div class="space-y-3">
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label for="bldClientName" class="block font-mono text-[10px] uppercase tracking-wider text-ivory/85 mb-1">Client Name</label>
-                <input
-                  id="bldClientName"
-                  type="text"
-                  placeholder="Your full name"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold"
-                />
-              </div>
-              <div>
-                <label for="bldEventDate" class="block font-mono text-[10px] uppercase tracking-wider text-ivory/85 mb-1">Event Date</label>
-                <input
-                  id="bldEventDate"
-                  type="text"
-                  placeholder="e.g. 22 Dec 2026"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory placeholder:text-muted/60 focus:outline-none focus:border-gold"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="bldReferralInput" class="block font-mono text-[10px] uppercase tracking-wider text-goldGlow mb-1">
-                Referral / Partner Code (Optional)
-              </label>
-              <input
-                id="bldReferralInput"
-                type="text"
-                placeholder="Enter referral code (e.g. LUMINA10)"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-ivory uppercase placeholder:normal-case placeholder:text-muted/60 focus:outline-none focus:border-gold"
-              />
-            </div>
-
-            <div id="bldReferralBonusBox" class="hidden p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-xs font-semibold text-emerald-300">
-              &#10003; Referral Privilege Active: <strong class="text-ivory">+1 Extra Cinematic Reel &amp; +20 Edited Photos FREE</strong>
-            </div>
-          </div>
-
-          <!-- Primary & Secondary Action Buttons -->
-          <div class="space-y-2.5 pt-1">
+          <!-- ONE SINGLE PRIMARY CTA BUTTON ONLY -->
+          <div class="pt-1">
             <button
               id="btnSendQuoteWa"
               type="button"
@@ -1088,12 +1069,6 @@
             >
               Send Custom Quote on WhatsApp
             </button>
-            <a
-              href="agreement.html"
-              class="block w-full py-3.5 px-5 rounded-2xl bg-obsidian border border-gold/55 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-bold text-xs uppercase tracking-wider text-center transition-all"
-            >
-              Proceed to Digital Agreement (agreement.html) &rarr;
-            </a>
           </div>
         </div>
       </div>
@@ -1101,111 +1076,49 @@
   </section>
 
   <!-- =========================================================
-       5. DEDICATED DIGITAL AGREEMENT & PARTNER PORTAL SECTION
-  ========================================================== -->
-  <section id="digital-portal" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal/60 border-b border-white/10">
-    <div class="max-w-7xl mx-auto">
-      <div class="luxury-card rounded-3xl border border-gold/45 p-7 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 font-mono text-[11px] font-bold uppercase tracking-wider text-goldGlow">
-            <span>100% Paperless &amp; Legally Verified</span>
-          </div>
-
-          <h2 class="font-serif italic text-3xl sm:text-5xl font-bold text-ivory leading-tight">
-            Digital Booking Agreement &amp; Partner Portal
-          </h2>
-
-          <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            Every Lumina Visuals reservation is backed by our transparent, cloud-synced digital contract system—eliminating paperwork while giving both clients and referral partners real-time clarity.
-          </p>
-
-          <div class="grid sm:grid-cols-2 gap-4 pt-2">
-            <div class="p-4 rounded-2xl bg-obsidian/90 border border-white/10 space-y-1.5">
-              <strong class="font-mono text-xs uppercase tracking-wider text-gold block">For Booking Clients</strong>
-              <p class="text-xs text-muted leading-relaxed">
-                Review your deliverables, payment schedule, and binding terms, sign digitally once on your phone, and instantly download your official A4 PDF contract.
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl bg-obsidian/90 border border-white/10 space-y-1.5">
-              <strong class="font-mono text-xs uppercase tracking-wider text-emerald-300 block">For Referral Partners &amp; Studio</strong>
-              <p class="text-xs text-muted leading-relaxed">
-                Creators, planners, and venue partners log in with their Referral Code to track live verified bookings and 10% commissions in real time.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 rounded-3xl bg-obsidian border border-gold/45 p-6 sm:p-8 space-y-4">
-          <span class="font-mono text-[11px] uppercase tracking-widest text-gold block">Direct Portal Access</span>
-          <h3 class="font-serif text-2xl font-bold text-ivory">Open Lumina Agreement System</h3>
-          <p class="text-xs text-muted leading-relaxed">
-            Execute your one-time digital contract signature, sign in to the Creator Partner Dashboard, or open the Studio Admin Command Center.
-          </p>
-
-          <div class="space-y-3 pt-2">
-            <a
-              href="agreement.html"
-              class="block w-full py-4 px-5 rounded-2xl bg-gold-foil text-obsidian font-mono font-bold text-xs sm:text-sm uppercase tracking-wider text-center hover:brightness-110 transition-all shadow-lg shadow-gold/25"
-            >
-              Open Digital Agreement &amp; E-Sign &rarr;
-            </a>
-            <a
-              href="agreement.html"
-              class="block w-full py-3.5 px-5 rounded-2xl bg-elevate border border-gold/45 text-goldGlow hover:bg-gold hover:text-obsidian font-mono font-semibold text-xs uppercase tracking-wider text-center transition-all"
-            >
-              Partner &amp; Studio Login Portal
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       6. LUXURY STUDIO FOOTER
+       6. LUXURY FOOTER (AGREEMENT & PORTAL LINKS EXCLUSIVELY IN QUICK LINKS)
   ========================================================== -->
   <footer id="contact" class="bg-charcoal py-14 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
-      <!-- Brand Overview -->
-      <div class="space-y-3">
-        <span class="font-serif text-xl font-bold tracking-[0.14em] text-ivory block">LUMINA VISUALS</span>
-        <span class="font-mono text-[11px] uppercase tracking-widest text-gold block">Darbhanga, Bihar, India</span>
-        <p class="text-xs text-muted leading-relaxed">
-          Editorial 4K cinema and luxury photography studio crafting timeless films for Weddings, Pre-Weddings, Birthdays, Private Parties &amp; Brand Productions across Bihar &amp; Pan-India.
-        </p>
-      </div>
-
-      <!-- Quick Navigation -->
-      <div class="space-y-2.5 text-xs">
-        <span class="font-mono uppercase tracking-widest text-gold block">Studio Navigation</span>
-        <ul class="space-y-2 text-muted">
-          <li><a href="#top" class="hover:text-goldGlow transition-colors">Cinema Viewfinder Home</a></li>
-          <li><a href="#events" class="hover:text-goldGlow transition-colors">All 8 Event Categories</a></li>
-          <li><a href="#packages" class="hover:text-goldGlow transition-colors">Flat 30% OFF Collections</a></li>
-          <li><a href="#builder" class="hover:text-goldGlow transition-colors">Custom Package Builder</a></li>
-        </ul>
-      </div>
-
-      <!-- Direct Links to agreement.html -->
-      <div class="space-y-2.5 text-xs">
-        <span class="font-mono uppercase tracking-widest text-gold block">Digital Contract &amp; Portals</span>
-        <ul class="space-y-2 text-muted">
-          <li><a href="agreement.html" class="text-goldGlow hover:underline font-medium">Client Digital Agreement</a></li>
-          <li><a href="agreement.html" class="hover:text-goldGlow transition-colors">Creator Partner Portal</a></li>
-          <li><a href="agreement.html" class="hover:text-goldGlow transition-colors">Studio Command Center</a></li>
-        </ul>
-      </div>
-
-      <!-- Direct Contact -->
+    <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+      <!-- Column 1: Brand Story & Direct Contact -->
       <div class="space-y-3 text-xs">
-        <span class="font-mono uppercase tracking-widest text-gold block">Direct Studio Desk</span>
-        <p class="text-muted">
-          <strong class="text-ivory">WhatsApp:</strong>
-          <a href="https://wa.me/918207407889" target="_blank" rel="noopener noreferrer" class="text-goldGlow hover:underline font-mono">+91 82074 07889</a>
+        <span class="font-serif text-xl font-bold tracking-[0.14em] text-ivory block">LUMINA VISUALS</span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-gold block">Darbhanga, Bihar &bull; Available Across Bihar &amp; Pan-India</span>
+        <p class="text-muted leading-relaxed">
+          Editorial 4K cinema and luxury photography studio crafting timeless motion pictures and heirloom albums for Weddings, Pre-Weddings, Birthdays, Private Parties &amp; Brand Productions.
+        </p>
+        <div class="pt-1 space-y-1.5">
+          <p class="text-muted">
+            <strong class="text-ivory">WhatsApp:</strong>
+            <a href="https://wa.me/918207407889" target="_blank" rel="noopener noreferrer" class="text-[#F3D785] hover:underline font-mono">+91 82074 07889</a>
+          </p>
+          <p class="text-muted">
+            <strong class="text-ivory">Email:</strong>
+            <a href="mailto:luminavisuals.studio@gmail.com" class="text-[#F3D785] hover:underline">luminavisuals.studio@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links (Exclusive Home for Digital Booking Agreement & Creator/Studio Portal) -->
+      <div class="space-y-3 text-xs">
+        <span class="font-mono uppercase tracking-widest text-gold block">Quick Links</span>
+        <ul class="space-y-2.5 text-muted">
+          <li><a href="#events" class="hover:text-[#F3D785] transition-colors">Event Categories</a></li>
+          <li><a href="#packages" class="hover:text-[#F3D785] transition-colors">Flat 30% OFF Collections</a></li>
+          <li><a href="#builder" class="hover:text-[#F3D785] transition-colors">Custom Package Builder</a></li>
+          <li><a href="agreement.html?mode=client" class="hover:text-[#F3D785] transition-colors">Digital Booking Agreement</a></li>
+          <li><a href="agreement.html" class="hover:text-[#F3D785] transition-colors">Creator &amp; Studio Portal</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Coverage & Studio Hours -->
+      <div class="space-y-3 text-xs">
+        <span class="font-mono uppercase tracking-widest text-gold block">Coverage &amp; Studio Hours</span>
+        <p class="text-muted leading-relaxed">
+          <strong class="text-ivory">Primary Service Hubs:</strong> Darbhanga, Patna, Madhubani, Samastipur, Muzaffarpur &amp; Destination Weddings across India.
         </p>
         <p class="text-muted">
-          <strong class="text-ivory">Email:</strong>
-          <a href="mailto:luminavisuals.studio@gmail.com" class="text-goldGlow hover:underline">luminavisuals.studio@gmail.com</a>
+          <strong class="text-ivory">Studio Consultation Hours:</strong> Daily 10:00 AM &ndash; 9:00 PM IST
         </p>
         <div class="pt-1">
           <a
@@ -1220,9 +1133,9 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-muted">
-      <span>&copy; 2026 Lumina Visuals &bull; Darbhanga, Bihar, India. All Rights Reserved.</span>
-      <a href="agreement.html" class="font-mono text-goldGlow hover:underline">Verified Paperless Booking &amp; E-Sign System &rarr;</a>
+    <!-- Clean Copyright Bottom Bar -->
+    <div class="max-w-7xl mx-auto pt-6 text-center sm:text-left text-[11px] text-muted">
+      &copy; 2026 Lumina Visuals Darbhanga. All Rights Reserved.
     </div>
   </footer>
 
@@ -1231,15 +1144,15 @@
   ========================================================== -->
   <div class="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-obsidian/95 backdrop-blur-xl border-t border-gold/35 px-4 py-2.5 flex items-center justify-between gap-2.5">
     <div>
-      <span class="block font-mono text-[9px] uppercase tracking-wider text-muted">Est. Quote (30% OFF)</span>
-      <strong id="mobileNetQuote" class="font-mono text-base font-extrabold text-gold">₹34,996</strong>
+      <span class="block font-mono text-[9px] uppercase tracking-wider text-muted">Payable Estimate (30% OFF)</span>
+      <strong id="mobileNetQuote" class="font-mono text-base font-extrabold text-gold">₹38,497</strong>
     </div>
     <div class="flex items-center gap-2">
       <a
-        href="agreement.html"
-        class="px-3.5 py-2.5 rounded-xl bg-elevate border border-gold/50 text-goldGlow font-mono font-bold text-[11px] uppercase tracking-wider"
+        href="#builder"
+        class="px-3.5 py-2.5 rounded-xl bg-surface border border-gold/50 text-[#F3D785] font-mono font-bold text-[11px] uppercase tracking-wider"
       >
-        E-Sign
+        Builder
       </a>
       <a
         href="https://wa.me/918207407889?text=Namaste%20Lumina%20Visuals!%20I%20would%20like%20a%20quick%20quote%20under%20your%20Flat%2030%25%20OFF%20Launch%20Offer."
@@ -1260,7 +1173,8 @@
       studioName: "Lumina Visuals",
       whatsappNumber: "918207407889",
       location: "Darbhanga, Bihar, India",
-      discountRate: 0.30
+      discountRate: 0.30,
+      advanceRate: 0.40
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1284,7 +1198,7 @@
         link.addEventListener("click", () => mobileMenuDrawer.classList.add("hidden"));
       });
 
-      // 1. Event Category Filter Pills (#events)
+      // 1. Event Category Filter Tabs (#events)
       const evPills = document.querySelectorAll(".ev-pill");
       const evItems = document.querySelectorAll(".ev-item");
 
@@ -1314,9 +1228,9 @@
           const selectedGroup = pill.dataset.pkgCat;
           pkgPills.forEach((p) => {
             p.classList.remove("bg-gold-foil", "text-obsidian", "font-bold");
-            p.classList.add("bg-elevate", "border", "border-white/15", "text-ivory/85", "font-semibold");
+            p.classList.add("bg-surface", "border", "border-white/15", "text-ivory/85", "font-semibold");
           });
-          pill.classList.remove("bg-elevate", "border", "border-white/15", "text-ivory/85", "font-semibold");
+          pill.classList.remove("bg-surface", "border", "border-white/15", "text-ivory/85", "font-semibold");
           pill.classList.add("bg-gold-foil", "text-obsidian", "font-bold");
 
           pkgItems.forEach((card) => {
@@ -1329,6 +1243,9 @@
       // 3. Interactive Custom Package Builder (#builder)
       const eventCheckboxes = Array.from(document.querySelectorAll(".cb-event"));
       const gearCheckboxes = Array.from(document.querySelectorAll(".cb-gear"));
+      const clientNameInput = document.getElementById("bldClientName");
+      const venueCityInput = document.getElementById("bldVenueCity");
+      const eventDateInput = document.getElementById("bldEventDate");
       const referralInput = document.getElementById("bldReferralInput");
       const referralBonusBox = document.getElementById("bldReferralBonusBox");
 
@@ -1342,21 +1259,25 @@
         const subtotal = eventsSubtotal + gearSubtotal;
         const discount = Math.round(subtotal * STUDIO_CONFIG.discountRate);
         const netTotal = Math.max(0, subtotal - discount);
+        const advanceRetainer = Math.round(netTotal * STUDIO_CONFIG.advanceRate);
 
         document.getElementById("sumEventCount").textContent = String(pickedEvents.length);
         document.getElementById("sumGearCount").textContent = String(pickedGear.length);
 
-        document.getElementById("sumEventNames").textContent = pickedEvents.length
-          ? pickedEvents.map((cb) => cb.dataset.label).join(", ")
-          : "None selected (pick events in Step 01)";
+        const sumEventList = document.getElementById("sumEventList");
+        sumEventList.innerHTML = pickedEvents.length
+          ? pickedEvents.map((cb) => `<li class="flex justify-between gap-2"><span>${cb.dataset.label}</span><span class="font-mono text-muted shrink-0">${formatINR(cb.dataset.price)}</span></li>`).join("")
+          : `<li class="text-muted">No sessions selected yet</li>`;
 
-        document.getElementById("sumGearNames").textContent = pickedGear.length
-          ? pickedGear.map((cb) => cb.dataset.label).join(", ")
-          : "Standard digital delivery";
+        const sumGearList = document.getElementById("sumGearList");
+        sumGearList.innerHTML = pickedGear.length
+          ? pickedGear.map((cb) => `<li class="flex justify-between gap-2"><span>${cb.dataset.label}</span><span class="font-mono text-muted shrink-0">+${formatINR(cb.dataset.price)}</span></li>`).join("")
+          : `<li class="text-muted">Standard digital deliverables</li>`;
 
         document.getElementById("sumSubtotal").textContent = formatINR(subtotal);
         document.getElementById("sumDiscount").textContent = `-${formatINR(discount)}`;
         document.getElementById("sumNetTotal").textContent = formatINR(netTotal);
+        document.getElementById("sumAdvanceRetainer").textContent = formatINR(advanceRetainer);
         document.getElementById("mobileNetQuote").textContent = formatINR(netTotal);
 
         const cleanCode = referralInput.value.trim().toUpperCase();
@@ -1369,6 +1290,7 @@
           subtotal,
           discount,
           netTotal,
+          advanceRetainer,
           referralCode: hasValidCode ? cleanCode : ""
         };
       }
@@ -1384,7 +1306,7 @@
         showToast("All builder options unchecked.");
       });
 
-      // "+ Add to Custom Quote" buttons from Event Cards
+      // "+ Add to Custom Quote" buttons on the 8 Event Cards
       document.querySelectorAll(".add-quote-trigger").forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetBox = document.getElementById(btn.dataset.cbId);
@@ -1397,14 +1319,15 @@
         });
       });
 
-      // Initial Calculation
+      // Initial Live Calculation
       updateBuilderInvoice();
 
       // Send Custom Quote on WhatsApp
       document.getElementById("btnSendQuoteWa").addEventListener("click", () => {
         const summary = updateBuilderInvoice();
-        const clientName = document.getElementById("bldClientName").value.trim() || "Valued Client";
-        const eventDate = document.getElementById("bldEventDate").value.trim() || "To be finalized";
+        const clientName = clientNameInput.value.trim() || "Valued Client";
+        const venueCity = venueCityInput.value.trim() || "Darbhanga, Bihar";
+        const eventDate = eventDateInput.value.trim() || "To be finalized";
 
         const eventsList = summary.pickedEvents.length
           ? summary.pickedEvents.map((cb) => `• ${cb.dataset.label} (${formatINR(cb.dataset.price)})`).join("\n")
@@ -1418,18 +1341,20 @@
           `Namaste *${STUDIO_CONFIG.studioName}*! I would like to book a custom package under your *Flat 30% OFF Launch Offer*:`,
           ``,
           `*Client Name:* ${clientName}`,
-          `*Event Date:* ${eventDate}`,
+          `*Event City / Venue:* ${venueCity}`,
+          `*Preferred Event Date:* ${eventDate}`,
           ``,
-          `*Selected Events & Sessions:*`,
+          `*Selected Event Sessions:*`,
           eventsList,
           ``,
           `*Cinema Gear & Upgrades:*`,
           gearList,
           ``,
-          `*Subtotal:* ${formatINR(summary.subtotal)}`,
-          `*Flat 30% Launch Discount:* -${formatINR(summary.discount)}`,
+          `*Subtotal (MRP):* ${formatINR(summary.subtotal)}`,
+          `*Automatic Flat 30% Launch Discount:* -${formatINR(summary.discount)}`,
           summary.referralCode ? `*Referral Code:* ${summary.referralCode} (+1 Extra Cinematic Reel & +20 Edited Photos FREE)` : null,
-          `*Final Net Estimate:* ${formatINR(summary.netTotal)}`
+          `*Final Payable Estimate:* ${formatINR(summary.netTotal)}`,
+          `*40% Advance Retainer to Lock Date:* ${formatINR(summary.advanceRetainer)}`
         ].filter(Boolean).join("\n");
 
         const waUrl = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
