@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1931,4 +1931,83 @@
         document.getElementById("creatorDashboardSection").classList.remove("hidden");
         document.getElementById("headerLogoutBtn").classList.remove("hidden");
         document.getElementById("headerSubtitle").textContent = `Creator Partner • ${cleanCode}`;
-        document.getElementById("creatorPartnerTitle").textContent 
+        document.getElementById("creatorPartnerTitle").textContent = `Partner Code: ${cleanCode}`;
+
+        document.getElementById("creatorRefreshBtn").addEventListener("click", async () => {
+          await renderCreatorPartnerBookings(cleanCode);
+          showToast("Partner dashboard refreshed!");
+        });
+
+        renderCreatorPartnerBookings(cleanCode);
+      }
+
+      async function renderCreatorPartnerBookings(cleanCode) {
+        const allRecords = await fetchLiveAgreements();
+        const myReferrals = allRecords.filter(
+          (r) => String(r.referralCode || "").trim().toUpperCase() === cleanCode
+        );
+
+        const totalPackageVal = myReferrals.reduce((sum, r) => sum + (Number(r.totalAmount) || 0), 0);
+        const totalCommission = myReferrals.reduce(
+          (sum, r) => sum + Math.round((Number(r.totalAmount) || 0) * 0.1),
+          0
+        );
+
+        document.getElementById("creatorKpiBookings").textContent = String(myReferrals.length);
+        document.getElementById("creatorKpiPackageValue").textContent = formatINR(totalPackageVal);
+        document.getElementById("creatorKpiCommission").textContent = formatINR(totalCommission);
+
+        const listEl = document.getElementById("creatorBookingsListContainer");
+        if (!myReferrals.length) {
+          listEl.innerHTML = `
+            <div class="rounded-3xl bg-charcoal border border-white/10 p-10 text-center space-y-2">
+              <p class="font-display text-lg font-bold text-ivory">No Signed Bookings Yet for ${cleanCode}</p>
+              <p class="text-xs sm:text-sm text-warmGrey max-w-lg mx-auto">
+                Share your referral code <strong class="text-goldLight">${cleanCode}</strong> with couples &amp; families. Every digitally signed booking using your code appears here automatically!
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = myReferrals.map((r) => {
+          const pkgVal = Number(r.totalAmount) || 0;
+          const commEarned = Math.round(pkgVal * 0.1);
+          const safeClientName = maskClientName(r.clientName);
+
+          return `
+            <div class="rounded-3xl bg-charcoal border border-gold/35 p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <span class="px-3 py-1 rounded-lg bg-obsidian border border-gold/40 font-mono text-xs font-bold text-goldLight">${r.agreementId}</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-xs font-semibold text-emerald-300">
+                  Signed &amp; Verified &#10003;
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Client (Privacy Masked)</span>
+                  <strong class="text-sm text-ivory block mt-0.5">${safeClientName}</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Event Type &amp; Date</span>
+                  <strong class="text-sm text-ivory block mt-0.5">${r.eventType}</strong>
+                  <span class="text-warmGrey">${r.eventDate || "Scheduled"}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Package Value</span>
+                  <strong class="font-display text-base font-bold text-ivory block mt-0.5">${formatINR(pkgVal)}</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-goldLight">10% Commission Earned</span>
+                  <strong class="font-display text-lg font-bold text-goldLight block mt-0.5">${formatINR(commEarned)}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    });
+  </script>
+</body>
+</html>
