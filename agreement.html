@@ -1,18 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumina Visuals — Official Digital Agreement &amp; Partner Portal</title>
-  <meta name="description" content="Official Digital Client Agreement, One-Time Verified E-Sign, Full A4 PDF Export & Creator Partner Portal for Lumina Visuals, Darbhanga, Bihar." />
+  <meta name="description" content="Official Digital Client Agreement, One-Time Verified E-Sign, Full 794px A4 PDF Export & Creator Partner Portal for Lumina Visuals, Darbhanga, Bihar." />
 
   <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- html2canvas & jsPDF CDNs -->
+  <!-- html2canvas (1.4.1) & jsPDF (2.5.1) CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
@@ -23,14 +22,14 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#070709',
-            charcoal: '#101014',
-            surface: '#171719',
-            gold: '#D4AF37',
-            goldLight: '#F3E5AB',
+            obsidian: '#060608',
+            charcoal: '#111116',
+            surface: '#17171F',
+            gold: '#E2B857',
+            goldLight: '#F3D98B',
             goldDark: '#AA822B',
-            ivory: '#FBF6F0',
-            warmGrey: '#9CA3AF'
+            ivory: '#F7F4EE',
+            warmGrey: '#9D9990'
           },
           fontFamily: {
             display: ['Cinzel', 'serif'],
@@ -38,8 +37,8 @@
             sans: ['Plus Jakarta Sans', 'sans-serif']
           },
           backgroundImage: {
-            'gold-gradient': 'linear-gradient(135deg, #F3E5AB 0%, #D4AF37 52%, #AA822B 100%)',
-            'obsidian-radial': 'radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, rgba(7, 7, 9, 0) 70%)'
+            'gold-gradient': 'linear-gradient(135deg, #F3D98B 0%, #E2B857 52%, #AA822B 100%)',
+            'obsidian-radial': 'radial-gradient(circle at 50% 0%, rgba(226, 184, 87, 0.15) 0%, rgba(6, 6, 8, 0) 70%)'
           }
         }
       }
@@ -48,14 +47,14 @@
 
   <style>
     body {
-      background-color: #070709;
-      color: #FBF6F0;
+      background-color: #060608;
+      color: #F7F4EE;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
 
     .gold-glow {
-      box-shadow: 0 0 40px rgba(212, 175, 55, 0.14);
+      box-shadow: 0 0 42px rgba(226, 184, 87, 0.13);
     }
 
     canvas.sig-pad {
@@ -75,8 +74,8 @@
         <svg viewBox="0 0 80 80" class="w-10 h-10 shrink-0 transition-transform duration-500 group-hover:rotate-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="hdrGold" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F3E5AB" />
-              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="0%" stop-color="#F3D98B" />
+              <stop offset="52%" stop-color="#E2B857" />
               <stop offset="100%" stop-color="#AA822B" />
             </linearGradient>
             <linearGradient id="hdrSilver" x1="74" y1="8" x2="10" y2="72" gradientUnits="userSpaceOnUse">
@@ -86,7 +85,7 @@
           </defs>
           <circle cx="40" cy="40" r="37" stroke="url(#hdrGold)" stroke-width="2.4" />
           <circle cx="40" cy="40" r="31" stroke="url(#hdrSilver)" stroke-width="1" opacity="0.8" />
-          <circle cx="40" cy="40" r="21" fill="#070709" stroke="url(#hdrGold)" stroke-width="1.1" />
+          <circle cx="40" cy="40" r="21" fill="#060608" stroke="url(#hdrGold)" stroke-width="1.1" />
           <text x="40" y="46.5" text-anchor="middle" fill="url(#hdrGold)" font-family="Cinzel, serif" font-weight="800" font-size="21">LV</text>
         </svg>
         <div>
@@ -122,16 +121,16 @@
   ========================================================== -->
   <div
     id="pdfCaptureStage"
-    style="display: none; position: fixed; top: 0; left: 0; width: 794px; background: #ffffff; z-index: 99999; box-sizing: border-box;"
+    style="display: none; position: fixed; top: 0; left: 0; width: 794px; background: #F7F4EE; color: #111116; z-index: 99999; box-sizing: border-box;"
   >
     <div
       id="pdfA4Sheet"
-      style="width: 794px; padding: 38px; box-sizing: border-box; background-color: #ffffff; color: #18181b; font-family: 'Plus Jakarta Sans', sans-serif;"
+      style="width: 794px; padding: 36px; box-sizing: border-box; background-color: #F7F4EE; color: #111116; font-family: 'Plus Jakarta Sans', sans-serif;"
     ></div>
   </div>
 
   <!-- =========================================================
-       MODE 1: PORTAL LOGIN VIEW (DEFAULT)
+       MODE 1: PORTAL LOGIN & DIRECT SELF-BOOKING ENTRY
   ========================================================== -->
   <section id="portalLoginSection" class="hidden py-12 sm:py-20 px-4 sm:px-6">
     <div class="max-w-lg mx-auto space-y-6">
@@ -143,9 +142,25 @@
           </span>
         </div>
         <h1 class="font-display text-2xl sm:text-3xl font-bold text-ivory">Lumina Visuals Portal</h1>
-        <p class="text-xs sm:text-sm text-warmGrey">Sign in to manage client agreements or track your live referral commissions.</p>
+        <p class="text-xs sm:text-sm text-warmGrey">Execute your booking agreement, manage studio contracts, or track referral commissions.</p>
       </div>
 
+      <!-- Direct Client Booking Agreement Quick Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-[#1A150B] via-charcoal to-charcoal border border-gold/50 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="block text-[10px] font-bold uppercase tracking-widest text-gold">Booking a Shoot?</span>
+          <h2 class="font-display text-base sm:text-lg font-bold text-ivory mt-0.5">Direct Client Booking Agreement</h2>
+          <p class="text-xs text-warmGrey mt-0.5">Select your package (30% OFF), enter event details &amp; e-sign instantly.</p>
+        </div>
+        <a
+          href="?mode=client&self=1"
+          class="px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-display font-bold text-xs uppercase tracking-wider text-center hover:brightness-110 transition-all shadow-lg shadow-gold/25 shrink-0"
+        >
+          Start Agreement &rarr;
+        </a>
+      </div>
+
+      <!-- Admin & Creator Login Card -->
       <div class="rounded-3xl bg-charcoal border border-gold/40 p-6 sm:p-8 gold-glow space-y-6">
         <!-- Toggle Tabs -->
         <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-obsidian border border-white/10">
@@ -218,7 +233,7 @@
               type="text"
               required
               minlength="3"
-              placeholder="e.g. DARBHANGA10 or SHRUTI10"
+              placeholder="e.g. LUMINA10"
               class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase placeholder:normal-case placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
             />
           </div>
@@ -266,7 +281,7 @@
               <span id="adminCloudLabel">Live Cloud Synced</span>
             </span>
           </div>
-          <p class="text-xs text-warmGrey">Generate one-time client e-sign links, track live Firebase bookings, and export full 794px A4 PDFs.</p>
+          <p class="text-xs text-warmGrey">Generate one-time client e-sign links across all 9 event categories &amp; 8 Flat 30% OFF collections, and export full 794px A4 PDFs.</p>
         </div>
 
         <button
@@ -281,11 +296,11 @@
       <!-- 4 KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
-          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total Signed Contracts</span>
+          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Signed Contracts</span>
           <strong id="kpiSignedCount" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 block">0</strong>
         </div>
         <div class="rounded-2xl bg-charcoal border border-gold/40 p-5">
-          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total Contract Value (₹)</span>
+          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total Revenue (₹)</span>
           <strong id="kpiTotalValue" class="font-display text-2xl sm:text-3xl font-bold text-goldLight mt-1 block">₹0</strong>
         </div>
         <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
@@ -293,7 +308,7 @@
           <strong id="kpiReferralCount" class="font-display text-2xl sm:text-3xl font-bold text-ivory mt-1 block">0</strong>
         </div>
         <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
-          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">Total 10% Creator Commission Payable (₹)</span>
+          <span class="block text-[11px] uppercase tracking-wider text-warmGrey">10% Creator Commissions (₹)</span>
           <strong id="kpiCommissionPayable" class="font-display text-2xl sm:text-3xl font-bold text-goldLight mt-1 block">₹0</strong>
         </div>
       </div>
@@ -366,7 +381,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div>
               <h2 class="font-display text-xl sm:text-2xl font-bold text-ivory">Create &amp; Send Agreement</h2>
-              <p class="text-xs text-warmGrey mt-1">Enter Client WhatsApp Number to open their chat directly, or leave blank for WhatsApp Contact Picker.</p>
+              <p class="text-xs text-warmGrey mt-1">Enter Client 10-digit WhatsApp number to open their chat directly, or leave blank for WhatsApp Contact Picker.</p>
             </div>
             <button id="newIdBtn" type="button" class="px-3 py-1.5 rounded-xl bg-surface border border-gold/40 text-xs font-semibold text-goldLight hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">
               &#8635; New ID
@@ -416,22 +431,24 @@
               />
             </div>
 
-            <!-- Event Type Dropdown -->
+            <!-- 9 Event Types Dropdown -->
             <div>
               <label for="inpEventType" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
-                Event Type
+                Event Type (9 Categories)
               </label>
               <select
                 id="inpEventType"
                 class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold"
               >
-                <option value="Luxury Wedding" selected>Luxury Wedding</option>
-                <option value="Engagement / Ring Ceremony">Engagement / Ring Ceremony</option>
-                <option value="Pre-Wedding Shoot">Pre-Wedding Shoot</option>
-                <option value="Haldi & Mehendi">Haldi &amp; Mehendi</option>
-                <option value="Reception / Tilak">Reception / Tilak</option>
-                <option value="Birthday / Corporate Event">Birthday / Corporate Event</option>
-                <option value="Custom Event">Custom Event</option>
+                <option value="Main Wedding & Vidai">Main Wedding &amp; Vidai</option>
+                <option value="Multi-Day Grand Wedding (2–5 Days)" selected>Multi-Day Grand Wedding (2&ndash;5 Days)</option>
+                <option value="Haldi Ceremony">Haldi Ceremony</option>
+                <option value="Mehendi Function">Mehendi Function</option>
+                <option value="Sangeet & Tilak Night">Sangeet &amp; Tilak Night</option>
+                <option value="Pre-Wedding & Couple Cinema">Pre-Wedding &amp; Couple Cinema</option>
+                <option value="Birthday & Milestone Celebration">Birthday &amp; Milestone Celebration</option>
+                <option value="Private Party, Anniversary & Cocktail Night">Private Party, Anniversary &amp; Cocktail Night</option>
+                <option value="Brand, Commercial & Music Video Shoot">Brand, Commercial &amp; Music Video Shoot</option>
               </select>
             </div>
 
@@ -461,33 +478,35 @@
               />
             </div>
 
-            <!-- Package Preset Selector -->
+            <!-- 8 Updated Flat 30% OFF Packages Dropdown -->
             <div class="sm:col-span-2">
               <label for="inpPackagePreset" class="block text-xs font-semibold uppercase tracking-wider text-goldLight mb-1.5">
-                Package Preset Selector
+                Package Collection (Flat 30% OFF Launch Pricing)
               </label>
               <select
                 id="inpPackagePreset"
                 class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-sm text-goldLight font-medium focus:outline-none focus:border-gold"
               >
-                <option value="intimate">Intimate Event — ₹4,899</option>
-                <option value="prewedding">Pre-Wedding Cinema — ₹10,499</option>
-                <option value="silver">Silver Wedding Combo — ₹24,499</option>
-                <option value="gold" selected>Gold Cinema Combo — ₹38,499</option>
-                <option value="platinum">Royal Platinum Combo — ₹52,499</option>
-                <option value="custom">Custom</option>
+                <option value="intimate">Intimate Celebration / Birthday Session (30% OFF) — ₹4,899 (MRP ₹6,999)</option>
+                <option value="prewedding">Pre-Wedding &amp; Couple Cinema (30% OFF) — ₹10,499 (MRP ₹14,999)</option>
+                <option value="single">Single Ceremony / Party Essential (30% OFF) — ₹14,999 (MRP ₹21,499)</option>
+                <option value="silver">Silver Wedding Combo — 1–2 Days (30% OFF) — ₹24,499 (MRP ₹34,999)</option>
+                <option value="gold" selected>Gold Cinema Mega Combo — 2–3 Days (30% OFF) — ₹38,499 (MRP ₹54,999)</option>
+                <option value="platinum">Royal Platinum Mega Combo — 3–4 Days (30% OFF) — ₹52,499 (MRP ₹74,999)</option>
+                <option value="imperial">Imperial 5-Day Grand Suite — 5 Full Days (30% OFF) — ₹79,999 (MRP ₹1,14,999)</option>
+                <option value="custom">Custom Tailored Package</option>
               </select>
             </div>
 
             <!-- Package Name -->
             <div class="sm:col-span-2">
               <label for="inpPackageName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
-                Package Name
+                Package Title on Contract
               </label>
               <input
                 id="inpPackageName"
                 type="text"
-                value="Gold Cinema Combo"
+                value="Gold Cinema Mega Combo — 2–3 Days (30% OFF)"
                 class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold"
               />
             </div>
@@ -499,7 +518,7 @@
               </label>
               <textarea
                 id="inpDeliverables"
-                rows="2"
+                rows="3"
                 class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold"
               >Candid + Traditional Photo &amp; Cinema Video, 4K Aerial Drone (Wedding Day), 12x36 Luxury Karizma Album (35 Sheets), Full Cinematic Wedding Film + 3 Reels.</textarea>
             </div>
@@ -518,10 +537,10 @@
               />
             </div>
 
-            <!-- Advance Retainer Paid -->
+            <!-- Advance Retainer Paid (40%) -->
             <div>
               <label for="inpAdvancePaid" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
-                Advance Retainer Paid (₹)
+                Advance Retainer Paid (₹ — 40%)
               </label>
               <input
                 id="inpAdvancePaid"
@@ -546,7 +565,7 @@
               />
             </div>
 
-            <!-- Referral Code (Optional, auto-uppercase) -->
+            <!-- Neutral Referral Code (Optional, auto-uppercase) -->
             <div>
               <label for="inpReferralCode" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
                 Referral Code (Optional)
@@ -554,7 +573,7 @@
               <input
                 id="inpReferralCode"
                 type="text"
-                placeholder="e.g. DARBHANGA10"
+                placeholder="e.g. LUMINA10"
                 class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase placeholder:normal-case placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
               />
             </div>
@@ -619,7 +638,7 @@
             </div>
             <div class="flex justify-between gap-2">
               <span class="text-warmGrey">Event &amp; Date:</span>
-              <strong id="pvEvent" class="text-ivory text-right">Luxury Wedding</strong>
+              <strong id="pvEvent" class="text-ivory text-right">Multi-Day Grand Wedding (2–5 Days)</strong>
             </div>
             <div class="flex justify-between gap-2">
               <span class="text-warmGrey">Venue / City:</span>
@@ -627,7 +646,7 @@
             </div>
             <div class="flex justify-between gap-2">
               <span class="text-warmGrey">Package:</span>
-              <strong id="pvPkg" class="text-ivory text-right">Gold Cinema Combo</strong>
+              <strong id="pvPkg" class="text-ivory text-right">Gold Cinema Mega Combo — 2–3 Days (30% OFF)</strong>
             </div>
             <div class="flex justify-between gap-2">
               <span class="text-warmGrey">Referral Code:</span>
@@ -650,7 +669,7 @@
           </div>
 
           <div class="p-3.5 rounded-2xl bg-gold/10 border border-gold/30 text-[11px] text-goldLight/90 leading-relaxed">
-            <strong>Outstation Clause Included:</strong> Clause 4 automatically states that for any event or shoot outside Darbhanga city limits, the client arranges or bears actual travel, accommodation, and food expenses for the crew.
+            <strong>Outstation Clause Included:</strong> Clause 4 automatically states that for any event, pre-wedding, or commercial shoot outside Darbhanga city limits, the client arranges or bears the full actual expenses for crew transportation, lodging, and meals.
           </div>
         </div>
       </div>
@@ -662,7 +681,7 @@
             <span class="font-display text-xs uppercase tracking-[0.25em] text-gold">Partner Onboarding</span>
             <h2 class="font-display text-xl sm:text-2xl font-bold text-ivory">Creator Portal Info &amp; Share Template</h2>
             <p class="text-xs sm:text-sm text-warmGrey">
-              Share this message with creators, makeup artists, or marriage hall partners. They log in with their Referral Code and passcode <strong class="text-goldLight">LUMINA10</strong>.
+              Share this message with creators, makeup artists, or marriage hall partners. They log in with their assigned Referral Code and passcode <strong class="text-goldLight">LUMINA10</strong>.
             </p>
           </div>
 
@@ -678,7 +697,7 @@
             </button>
             <a
               id="btnWaCreatorTemplate"
-              href="https://wa.me/"
+              href="https://api.whatsapp.com/send"
               target="_blank"
               rel="noopener noreferrer"
               class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all"
@@ -691,9 +710,9 @@
         <div class="lg:col-span-5 rounded-3xl bg-charcoal border border-white/15 p-6 space-y-4">
           <span class="font-display text-xs uppercase tracking-widest text-goldLight">Partner Commission Rules</span>
           <ul class="space-y-3 text-xs text-warmGrey leading-relaxed">
-            <li><strong class="text-ivory">1. Referral Code Attribution:</strong> Enter the creator's code (e.g. <strong class="text-goldLight">DARBHANGA10</strong>) when creating the booking agreement.</li>
+            <li><strong class="text-ivory">1. Referral Code Attribution:</strong> Enter the creator's referral code (e.g. <strong class="text-goldLight">LUMINA10</strong>) when creating or booking the agreement.</li>
             <li><strong class="text-ivory">2. Client Bonus:</strong> The referred client receives <strong class="text-emerald-400">+1 Extra Cinematic Reel &amp; +20 Edited Photos FREE</strong>.</li>
-            <li><strong class="text-ivory">3. Read-Only Live Sync:</strong> Creators see only bookings matching their referral code, masked client names (e.g. <em>Rahul K.</em>), and their live 10% commission.</li>
+            <li><strong class="text-ivory">3. Read-Only Live Sync:</strong> Creators see only bookings matching their referral code, masked client names (e.g. <em>Rahul K.</em>) &amp; masked phones (<em>+91 98XXXXXX10</em>), and their live 10% commission.</li>
           </ul>
         </div>
       </div>
@@ -701,7 +720,7 @@
   </section>
 
   <!-- =========================================================
-       MODE 3: ONE-TIME CLIENT E-SIGN MODE (?mode=client&...)
+       MODE 3: STRICT ONE-TIME CLIENT E-SIGN MODE
   ========================================================== -->
   <section id="clientEsignSection" class="hidden py-8 sm:py-12 px-4 sm:px-6">
     <div class="max-w-4xl mx-auto space-y-6">
@@ -754,6 +773,117 @@
         </div>
       </div>
 
+      <!-- Direct Self-Booking Configuration Form (Shown only when client arrives from index.html or self-booking link without pre-filled admin details) -->
+      <div id="ceSelfBookingFormCard" class="hidden rounded-3xl bg-charcoal border border-gold/50 p-6 sm:p-8 gold-glow space-y-5">
+        <div class="border-b border-white/10 pb-3.5">
+          <span class="font-display text-xs uppercase tracking-widest text-gold">Step 1: Complete Your Booking Details</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ivory mt-1">Finalize Package &amp; Event Schedule</h2>
+          <p class="text-xs text-warmGrey mt-0.5">Verify your selected collection (Flat 30% OFF), enter your contact &amp; venue details, and scroll down to digitally sign.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="sbClientName" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+              Your Full Name <span class="text-gold">*</span>
+            </label>
+            <input
+              id="sbClientName"
+              type="text"
+              placeholder="Enter your full name"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div>
+            <label for="sbClientPhone" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+              Your WhatsApp Number <span class="text-gold">*</span>
+            </label>
+            <input
+              id="sbClientPhone"
+              type="tel"
+              inputmode="numeric"
+              placeholder="e.g. 9876543210"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div>
+            <label for="sbEventType" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+              Event Type (9 Categories)
+            </label>
+            <select
+              id="sbEventType"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold"
+            >
+              <option value="Main Wedding & Vidai">Main Wedding &amp; Vidai</option>
+              <option value="Multi-Day Grand Wedding (2–5 Days)">Multi-Day Grand Wedding (2&ndash;5 Days)</option>
+              <option value="Haldi Ceremony">Haldi Ceremony</option>
+              <option value="Mehendi Function">Mehendi Function</option>
+              <option value="Sangeet & Tilak Night">Sangeet &amp; Tilak Night</option>
+              <option value="Pre-Wedding & Couple Cinema">Pre-Wedding &amp; Couple Cinema</option>
+              <option value="Birthday & Milestone Celebration">Birthday &amp; Milestone Celebration</option>
+              <option value="Private Party, Anniversary & Cocktail Night">Private Party, Anniversary &amp; Cocktail Night</option>
+              <option value="Brand, Commercial & Music Video Shoot">Brand, Commercial &amp; Music Video Shoot</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sbEventDate" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+              Event Date <span class="text-gold">*</span>
+            </label>
+            <input
+              id="sbEventDate"
+              type="text"
+              placeholder="e.g. 22 Dec 2026"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div>
+            <label for="sbVenue" class="block text-xs font-semibold uppercase tracking-wider text-ivory/85 mb-1.5">
+              Venue / City
+            </label>
+            <input
+              id="sbVenue"
+              type="text"
+              value="Darbhanga, Bihar"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div>
+            <label for="sbReferralCode" class="block text-xs font-semibold uppercase tracking-wider text-goldLight mb-1.5">
+              Referral Code (Optional)
+            </label>
+            <input
+              id="sbReferralCode"
+              type="text"
+              placeholder="e.g. LUMINA10"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-ivory uppercase placeholder:normal-case placeholder:text-warmGrey/50 focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="sbPackagePreset" class="block text-xs font-semibold uppercase tracking-wider text-goldLight mb-1.5">
+              Select Package Collection (Flat 30% OFF)
+            </label>
+            <select
+              id="sbPackagePreset"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-sm text-goldLight font-medium focus:outline-none focus:border-gold"
+            >
+              <option value="intimate">Intimate Celebration / Birthday Session (30% OFF) — ₹4,899 (MRP ₹6,999)</option>
+              <option value="prewedding">Pre-Wedding &amp; Couple Cinema (30% OFF) — ₹10,499 (MRP ₹14,999)</option>
+              <option value="single">Single Ceremony / Party Essential (30% OFF) — ₹14,999 (MRP ₹21,499)</option>
+              <option value="silver">Silver Wedding Combo — 1–2 Days (30% OFF) — ₹24,499 (MRP ₹34,999)</option>
+              <option value="gold" selected>Gold Cinema Mega Combo — 2–3 Days (30% OFF) — ₹38,499 (MRP ₹54,999)</option>
+              <option value="platinum">Royal Platinum Mega Combo — 3–4 Days (30% OFF) — ₹52,499 (MRP ₹74,999)</option>
+              <option value="imperial">Imperial 5-Day Grand Suite — 5 Full Days (30% OFF) — ₹79,999 (MRP ₹1,14,999)</option>
+              <option value="custom">Custom Tailored Package (From Website Builder)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <!-- Formal Read-Only Contract Document -->
       <div class="rounded-3xl bg-charcoal border border-gold/45 p-6 sm:p-10 gold-glow space-y-7">
         <!-- Studio Letterhead -->
@@ -797,7 +927,7 @@
               <div class="p-4 sm:p-5 space-y-3">
                 <div>
                   <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Event Type</span>
-                  <strong id="ceEventType" class="text-base text-ivory">Luxury Wedding</strong>
+                  <strong id="ceEventType" class="text-base text-ivory">Main Wedding &amp; Vidai</strong>
                 </div>
                 <div>
                   <span class="block text-[10px] uppercase tracking-widest text-warmGrey">Event Date</span>
@@ -832,7 +962,7 @@
               <strong id="ceTotalFee" class="font-display text-2xl font-bold text-goldLight">₹0</strong>
             </div>
             <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
-              <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Advance Retainer Paid</span>
+              <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Advance Retainer (40%)</span>
               <strong id="ceAdvancePaid" class="font-display text-2xl font-bold text-ivory">₹0</strong>
             </div>
             <div class="p-4 rounded-2xl bg-obsidian border border-emerald-500/35">
@@ -848,10 +978,10 @@
           <ol class="list-decimal pl-5 space-y-2.5 text-warmGrey">
             <li><strong class="text-ivory">Booking &amp; Non-Refundable Retainer:</strong> Event dates are reserved exclusively upon digital signature of this agreement and receipt of the booking advance retainer, which is non-refundable upon client cancellation.</li>
             <li><strong class="text-ivory">Rescheduling &amp; Cancellation Policy:</strong> Date rescheduling requests require at least 15 days prior written notice and are subject to Lumina Visuals crew availability; sudden cancellations forfeit the advance retainer.</li>
-            <li><strong class="text-ivory">Editing &amp; Delivery Timelines:</strong> Curated highlight reels and social trailers are delivered within 7-10 working days; complete retouched photo galleries, 4K cinematic films, and 12x36 Karizma albums are delivered within 30-45 working days post photo selection.</li>
-            <li><strong class="text-goldLight">Outstation Travel, Accommodation &amp; Food (Outside Darbhanga):</strong> For any event, wedding, or shoot located outside Darbhanga city limits, the client shall arrange or bear the complete actual expenses for the crew's travel/transportation, lodging/accommodation, and food/meals for the entire duration of the assignment.</li>
+            <li><strong class="text-ivory">Editing &amp; Delivery Timelines:</strong> Curated highlight reels and social trailers are delivered within 7–10 working days; complete retouched photo galleries, 4K cinematic films, and 12x36 Karizma albums are delivered within 30–45 working days post photo selection.</li>
+            <li><strong class="text-goldLight">Outstation Travel, Accommodation &amp; Food Outside Darbhanga:</strong> For any event, pre-wedding, or commercial shoot located outside Darbhanga city limits, the client shall arrange or bear the full actual expenses for crew transportation/travel, safe accommodation/lodging, and meals/food throughout the shoot duration.</li>
             <li><strong class="text-ivory">Client Data Backup &amp; 60-Day Storage:</strong> Lumina Visuals securely archives project files for 60 days following final delivery. Clients are advised to download and maintain personal backups within this 60-day storage period.</li>
-            <li><strong class="text-ivory">Copyright &amp; Portfolio Showcase Rights:</strong> Lumina Visuals retains artistic copyright over all photographs and films and may showcase selected non-private highlights in its official portfolio unless a prior written privacy NDA is signed.</li>
+            <li><strong class="text-ivory">Copyright &amp; Portfolio Showcase Rights:</strong> Lumina Visuals retains artistic copyright over all photographs and films and may showcase select non-private highlights in its official portfolio unless a prior written privacy NDA is signed.</li>
             <li><strong class="text-ivory">On-Site Schedule &amp; Equipment Safety:</strong> Client agrees to ensure smooth ceremony coordination, timely portrait access, and safe operating conditions for cameras, gimbals, and 4K aerial drones.</li>
           </ol>
         </div>
@@ -905,8 +1035,8 @@
                 </div>
 
                 <label class="flex items-start gap-2.5 text-xs text-ivory/90 cursor-pointer">
-                  <input id="ceTermsCheck" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D4AF37] rounded shrink-0" />
-                  <span>I confirm all booking details and agree to all 7 binding terms &amp; conditions (including outstation travel/stay/food terms if outside Darbhanga).</span>
+                  <input id="ceTermsCheck" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#E2B857] rounded shrink-0" />
+                  <span>I confirm all booking details and agree to all 7 binding terms &amp; conditions (including outstation travel/lodging/meals terms if outside Darbhanga).</span>
                 </label>
 
                 <div id="ceValidationError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-300"></div>
@@ -940,13 +1070,13 @@
       <div class="rounded-3xl bg-gradient-to-r from-[#1D170B] via-charcoal to-charcoal border border-gold/45 p-6 sm:p-8 gold-glow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="font-display text-xs uppercase tracking-[0.26em] text-gold">Creator Partner Dashboard (Read-Only)</span>
+            <span class="font-display text-xs uppercase tracking-[0.26em] text-gold">Creator Partner Portal (Read-Only)</span>
             <span id="crCloudBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] font-semibold text-emerald-300">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               <span id="crCloudText">Live Cloud Synced</span>
             </span>
           </div>
-          <h1 id="crCodeHeading" class="font-display text-2xl sm:text-3xl font-bold text-ivory">Referral Code: DARBHANGA10</h1>
+          <h1 id="crCodeHeading" class="font-display text-2xl sm:text-3xl font-bold text-ivory">Referral Code: LUMINA10</h1>
           <p class="text-xs sm:text-sm text-warmGrey">
             Real-time referral tracker &bull; You earn <strong class="text-goldLight">10% commission</strong> on every booking referred with your code.
           </p>
@@ -990,7 +1120,8 @@
   <script>
     const STUDIO_CONFIG = {
       studioName: "Lumina Visuals",
-      location: "Darbhanga, Bihar",
+      founderName: "Bhavishya Raj",
+      studioCity: "Darbhanga, Bihar",
       whatsappNumber: "918207407889",
       adminUser: "bhavishya.xt",
       adminPass: "Bhavishya01",
@@ -1000,37 +1131,52 @@
 
     const PACKAGE_PRESETS = {
       intimate: {
-        name: "Intimate Event",
+        name: "Intimate Celebration / Birthday Session (30% OFF)",
         total: 4899,
-        deliverables: "1 Candid/Traditional Photographer, Unlimited HD Photos, 1 Cinematic Highlight Reel, Online Cloud Gallery."
+        deliverables: "1 Lead Candid Photographer + Cinema Reel Maker (Up to 4 Hours), 60+ High-Res Retouched Photos, 1 Vertical Highlight Reel (4K), Private Cloud Gallery."
       },
       prewedding: {
-        name: "Pre-Wedding Cinema",
+        name: "Pre-Wedding & Couple Cinema (30% OFF)",
         total: 10499,
-        deliverables: "Full-Day Outdoor Shoot, 4K Aerial Drone Coverage, 1 Cinematic Song Film (3-4 mins), 2 Instagram Reels + 40 Retouched Portraits."
+        deliverables: "Full-Day Outdoor Shoot (2 Locations), 4K Cinema Teaser + 3-Min Romantic Film, 100+ Color-Graded Couple Portraits, Save-the-Date Digital Invite."
+      },
+      single: {
+        name: "Single Ceremony / Party Essential (30% OFF)",
+        total: 14999,
+        deliverables: "Candid + Traditional Photo & Cinema Video (Haldi / Mehendi / Sangeet / Party), 150+ Edited Photos, Full Event Video + 1 Cinematic Reel."
       },
       silver: {
-        name: "Silver Wedding Combo",
+        name: "Silver Wedding Combo — 1–2 Days (30% OFF)",
         total: 24499,
-        deliverables: "Traditional Photo + Video, Candid Highlights, 12x36 Karizma Album (25 Sheets), Full Wedding Video + Teaser Reel."
+        deliverables: "Candid + Traditional Photo & HD/4K Video Coverage, 250+ Edited Photos, 12x36 Karizma Album (25 Sheets), Full Wedding Film + 2 Reels."
       },
       gold: {
-        name: "Gold Cinema Combo",
+        name: "Gold Cinema Mega Combo — 2–3 Days (30% OFF)",
         total: 38499,
         deliverables: "Candid + Traditional Photo & Cinema Video, 4K Aerial Drone (Wedding Day), 12x36 Luxury Karizma Album (35 Sheets), Full Cinematic Wedding Film + 3 Reels."
       },
       platinum: {
-        name: "Royal Platinum Combo",
+        name: "Royal Platinum Mega Combo — 3–4 Days (30% OFF)",
         total: 52499,
-        deliverables: "Haldi, Mehendi, Tilak, Wedding & Reception Full Crew, 4K Aerial Drone + Same-Day Edit Reel, 12x36 Velvet Karizma Album (50 Sheets) + Mini Book, Full Cinematic Film."
+        deliverables: "Multi-Day Crew (Pre-Wedding/Tilak, Haldi/Mehendi, Sangeet & Wedding), 4K Aerial Drone, 12x36 Royal Album (45 Sheets) + Mini Book, Theatrical Film + 4 Reels."
+      },
+      imperial: {
+        name: "Imperial 5-Day Grand Suite — 5 Full Days (30% OFF)",
+        total: 79999,
+        deliverables: "Complete 5-Day Coverage (Pre-Wedding, Tilak, Haldi, Mehendi, Sangeet, Main Wedding & Reception), Dual 4K Drones, Same-Day Edit Reel, 2x 12x36 Luxury Karizma Albums (50 Sheets) + 2 Parent Books + Raw Footage Drive."
+      },
+      custom: {
+        name: "Custom Tailored Package",
+        total: 0,
+        deliverables: "Custom multi-session photography, 4K cinematography & deliverables as finalized."
       }
     };
 
     document.addEventListener("DOMContentLoaded", () => {
-      const DB_NODE = "lumina_agreements_v4";
-      const LOCAL_STORE_KEY = "lumina_agreements_v4";
-      const SESSION_ROLE_KEY = "lv_portal_role_v4";
-      const SESSION_CODE_KEY = "lv_portal_code_v4";
+      const DB_NODE = "agreements";
+      const LOCAL_STORE_KEY = "lumina_agreements_v5";
+      const SESSION_ROLE_KEY = "lv_portal_role_v5";
+      const SESSION_CODE_KEY = "lv_portal_code_v5";
 
       const formatINR = (val) => "₹" + Math.round(Number(val || 0)).toLocaleString("en-IN");
       const formatPdfRs = (val) => "Rs. " + Math.round(Number(val || 0)).toLocaleString("en-IN");
@@ -1047,6 +1193,13 @@
         const parts = String(fullName || "Client").trim().split(/\s+/);
         if (parts.length <= 1) return parts[0];
         return `${parts[0]} ${parts[1][0].toUpperCase()}.`;
+      }
+
+      function maskClientPrivacyPhone(rawPhone) {
+        const digits = String(rawPhone || "").replace(/\D/g, "");
+        if (digits.length < 10) return "Registered Contact";
+        const ten = digits.slice(-10);
+        return `+91 ${ten.slice(0, 2)}XXXXXX${ten.slice(-2)}`;
       }
 
       function copyTextSafely(text, toastMessage) {
@@ -1172,7 +1325,7 @@
       }
 
       // =========================================================
-      // FULL-WIDTH 794PX UNCLIPPED MOBILE A4 PDF EXPORT
+      // UNCLIPPED 794PX FULL-WIDTH MOBILE A4 PDF EXPORT
       // =========================================================
       async function exportFullA4Pdf(record) {
         const captureStage = document.getElementById("pdfCaptureStage");
@@ -1181,10 +1334,10 @@
         const id = record.id || "LV-2026-0000";
         const clientName = record.clientName || "Valued Client";
         const clientPhone = record.clientPhone || "Registered Contact";
-        const eventType = record.eventType || "Luxury Wedding";
+        const eventType = record.eventType || "Main Wedding & Vidai";
         const eventDate = record.eventDate || "As Scheduled";
-        const venue = record.venue || "Darbhanga, Bihar";
-        const packageName = record.packageName || "Gold Cinema Combo";
+        const venue = record.venue || STUDIO_CONFIG.studioCity;
+        const packageName = record.packageName || "Gold Cinema Mega Combo — 2–3 Days (30% OFF)";
         const deliverables = record.deliverables || "Candid & Traditional Photography, 4K Cinematic Film, High-Resolution Retouched Gallery.";
         const totalFee = Math.max(0, Number(record.totalFee) || 0);
         const advancePaid = Math.max(0, Number(record.advancePaid) || 0);
@@ -1194,14 +1347,14 @@
         const signedAt = record.signedAt || "Pending Client Execution";
 
         const studioSigHtml = record.studioSignature && record.studioSignature.startsWith("data:image/")
-          ? `<img src="${record.studioSignature}" alt="Studio Signature" style="max-height: 56px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" />`
+          ? `<img src="${record.studioSignature}" alt="Studio Signature" style="max-height: 54px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" />`
           : `<div style="text-align: center;">
-               <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 25px; font-weight: 700; color: #18181b;">Bhavishya Raj</div>
-               <div style="font-size: 9.5px; color: #52525b; margin-top: 2px;">Bhavishya Raj, Founder, Lumina Visuals</div>
+               <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 25px; font-weight: 700; color: #111116;">${STUDIO_CONFIG.founderName}</div>
+               <div style="font-size: 9.5px; color: #52525b; margin-top: 2px;">${STUDIO_CONFIG.founderName}, Founder, ${STUDIO_CONFIG.studioName}</div>
              </div>`;
 
         const clientSigHtml = record.clientSignature && record.clientSignature.startsWith("data:image/")
-          ? `<img src="${record.clientSignature}" alt="Client Signature" style="max-height: 60px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" />`
+          ? `<img src="${record.clientSignature}" alt="Client Signature" style="max-height: 58px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;" />`
           : `<div style="font-size: 11px; font-style: italic; color: #71717a; text-align: center;">Awaiting Client Digital Signature</div>`;
 
         const statusBadgeHtml = isSigned
@@ -1210,23 +1363,23 @@
 
         const referralRowHtml = referralCode
           ? `<tr>
-               <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114; width: 24%;">Referral Privilege</td>
-               <td colspan="3" style="padding: 7px 10px; border: 1px solid #d4af37; color: #18181b; font-weight: 600;">${referralCode} (+1 Extra Cinematic Reel &amp; +20 Edited Photos FREE)</td>
+               <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114; width: 24%;">Referral Privilege</td>
+               <td colspan="3" style="padding: 7px 10px; border: 1px solid #d4af37; color: #111116; font-weight: 600;">${referralCode} (+1 Extra Cinematic Reel &amp; +20 Edited Photos FREE)</td>
              </tr>`
           : "";
 
         a4Sheet.innerHTML = `
-          <div style="border: 2px solid #c5a028; padding: 24px 26px; background: #fffdf8; box-sizing: border-box; width: 100%;">
+          <div style="border: 2px solid #c5a028; padding: 24px 26px; background: #F7F4EE; color: #111116; box-sizing: border-box; width: 100%;">
             <!-- Contract Header -->
             <table style="width: 100%; table-layout: fixed; border-collapse: collapse; border-bottom: 2px solid #c5a028; margin-bottom: 14px;">
               <tr>
                 <td style="width: 60%; vertical-align: top; padding-bottom: 12px;">
-                  <div style="font-family: 'Cinzel', Georgia, serif; font-size: 23px; font-weight: 800; letter-spacing: 2px; color: #18181b;">LUMINA VISUALS</div>
-                  <div style="font-size: 11px; font-weight: 600; color: #7c6018; margin-top: 2px;">Luxury Wedding Photography &amp; Cinematic Films &bull; Darbhanga, Bihar</div>
+                  <div style="font-family: 'Cinzel', Georgia, serif; font-size: 23px; font-weight: 800; letter-spacing: 2px; color: #111116;">LUMINA VISUALS</div>
+                  <div style="font-size: 11px; font-weight: 600; color: #7c6018; margin-top: 2px;">Luxury Wedding Photography &amp; Cinematic Films &bull; ${STUDIO_CONFIG.studioCity}</div>
                   <div style="font-size: 10px; color: #52525b; margin-top: 2px;">Official Client Service &amp; Production Agreement</div>
                 </td>
                 <td style="width: 40%; vertical-align: top; text-align: right; padding-bottom: 12px;">
-                  <div style="display: inline-block; padding: 4px 10px; border: 1px solid #c5a028; background: #fdf6e2; font-family: monospace; font-size: 11px; font-weight: 700; color: #6b5114;">
+                  <div style="display: inline-block; padding: 4px 10px; border: 1px solid #c5a028; background: #efe6cf; font-family: monospace; font-size: 11px; font-weight: 700; color: #6b5114;">
                     ${id}
                   </div>
                   <div style="margin-top: 5px;">${statusBadgeHtml}</div>
@@ -1242,20 +1395,20 @@
               </div>
               <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10.5px;">
                 <tr>
-                  <td style="width: 24%; padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Client Full Name</td>
-                  <td style="width: 26%; padding: 7px 10px; border: 1px solid #d4af37; font-weight: 700; color: #18181b; word-wrap: break-word;">${clientName}</td>
-                  <td style="width: 22%; padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Event Type</td>
-                  <td style="width: 28%; padding: 7px 10px; border: 1px solid #d4af37; font-weight: 700; color: #18181b; word-wrap: break-word;">${eventType}</td>
+                  <td style="width: 24%; padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Client Full Name</td>
+                  <td style="width: 26%; padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; font-weight: 700; color: #111116; word-wrap: break-word;">${clientName}</td>
+                  <td style="width: 22%; padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Event Type</td>
+                  <td style="width: 28%; padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; font-weight: 700; color: #111116; word-wrap: break-word;">${eventType}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Client Phone / WA</td>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; color: #18181b; word-wrap: break-word;">${clientPhone}</td>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Event Date</td>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; font-weight: 600; color: #18181b; word-wrap: break-word;">${eventDate}</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Client Phone / WA</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; color: #111116; word-wrap: break-word;">${clientPhone}</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Event Date</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; font-weight: 600; color: #111116; word-wrap: break-word;">${eventDate}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Venue / City</td>
-                  <td colspan="3" style="padding: 7px 10px; border: 1px solid #d4af37; color: #18181b; word-wrap: break-word;">${venue}</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Venue / City</td>
+                  <td colspan="3" style="padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; color: #111116; word-wrap: break-word;">${venue}</td>
                 </tr>
                 ${referralRowHtml}
               </table>
@@ -1268,24 +1421,24 @@
               </div>
               <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10.5px;">
                 <tr>
-                  <td style="width: 24%; padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Selected Package</td>
-                  <td style="width: 76%; padding: 7px 10px; border: 1px solid #d4af37; font-weight: 700; color: #18181b; word-wrap: break-word;">${packageName}</td>
+                  <td style="width: 24%; padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Selected Package</td>
+                  <td style="width: 76%; padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; font-weight: 700; color: #111116; word-wrap: break-word;">${packageName}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #faf5e4; font-weight: 600; color: #6b5114;">Key Deliverables</td>
-                  <td style="padding: 7px 10px; border: 1px solid #d4af37; color: #18181b; line-height: 1.45; word-wrap: break-word;">${deliverables}</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #f3ecda; font-weight: 600; color: #6b5114;">Key Deliverables</td>
+                  <td style="padding: 7px 10px; border: 1px solid #d4af37; background: #ffffff; color: #111116; line-height: 1.45; word-wrap: break-word;">${deliverables}</td>
                 </tr>
               </table>
 
               <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: -1px;">
                 <tr>
-                  <td style="width: 33.33%; padding: 9px 8px; border: 1px solid #d4af37; background: #fdf6e2; text-align: center;">
+                  <td style="width: 33.33%; padding: 9px 8px; border: 1px solid #d4af37; background: #efe6cf; text-align: center;">
                     <div style="font-size: 9px; text-transform: uppercase; color: #52525b; letter-spacing: 0.4px;">Total Package Fee</div>
                     <div style="font-family: 'Cinzel', Georgia, serif; font-size: 14.5px; font-weight: 800; color: #6b5114; margin-top: 2px;">${formatPdfRs(totalFee)}</div>
                   </td>
                   <td style="width: 33.33%; padding: 9px 8px; border: 1px solid #d4af37; background: #ffffff; text-align: center;">
-                    <div style="font-size: 9px; text-transform: uppercase; color: #52525b; letter-spacing: 0.4px;">Advance Retainer Paid</div>
-                    <div style="font-family: 'Cinzel', Georgia, serif; font-size: 14.5px; font-weight: 800; color: #18181b; margin-top: 2px;">${formatPdfRs(advancePaid)}</div>
+                    <div style="font-size: 9px; text-transform: uppercase; color: #52525b; letter-spacing: 0.4px;">Advance Retainer (40%)</div>
+                    <div style="font-family: 'Cinzel', Georgia, serif; font-size: 14.5px; font-weight: 800; color: #111116; margin-top: 2px;">${formatPdfRs(advancePaid)}</div>
                   </td>
                   <td style="width: 33.33%; padding: 9px 8px; border: 1px solid #d4af37; background: #f0fdf4; text-align: center;">
                     <div style="font-size: 9px; text-transform: uppercase; color: #52525b; letter-spacing: 0.4px;">Balance Payable</div>
@@ -1300,13 +1453,13 @@
               <div style="font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #7c6018; margin-bottom: 5px;">
                 3. Complete Binding Terms &amp; Conditions
               </div>
-              <div style="border: 1px solid #d4af37; padding: 10px 13px; background: #ffffff; font-size: 9.6px; line-height: 1.46; color: #27272a; word-wrap: break-word;">
+              <div style="border: 1px solid #d4af37; padding: 10px 13px; background: #ffffff; font-size: 9.5px; line-height: 1.46; color: #18181b; word-wrap: break-word;">
                 <p style="margin: 0 0 5px 0;"><strong>1. Booking &amp; Non-Refundable Retainer:</strong> Event dates are reserved exclusively upon digital signature of this agreement and receipt of the booking advance retainer, which is non-refundable upon client cancellation.</p>
                 <p style="margin: 0 0 5px 0;"><strong>2. Rescheduling &amp; Cancellation Policy:</strong> Date rescheduling requests require at least 15 days prior written notice and are subject to Lumina Visuals crew availability; sudden cancellations forfeit the advance retainer.</p>
-                <p style="margin: 0 0 5px 0;"><strong>3. Editing &amp; Delivery Timelines:</strong> Curated highlight reels and social trailers are delivered within 7-10 working days; complete retouched photo galleries, 4K cinematic films, and 12x36 Karizma albums are delivered within 30-45 working days post photo selection.</p>
-                <p style="margin: 0 0 5px 0;"><strong>4. Outstation Travel, Accommodation &amp; Food (Outside Darbhanga):</strong> For any event, wedding, or shoot located outside Darbhanga city limits, the client shall arrange or bear the complete actual expenses for the crew's travel/transportation, lodging/accommodation, and food/meals for the entire duration of the assignment.</p>
+                <p style="margin: 0 0 5px 0;"><strong>3. Editing &amp; Delivery Timelines:</strong> Curated highlight reels and social trailers are delivered within 7–10 working days; complete retouched photo galleries, 4K cinematic films, and 12x36 Karizma albums are delivered within 30–45 working days post photo selection.</p>
+                <p style="margin: 0 0 5px 0;"><strong>4. Outstation Travel, Accommodation &amp; Food Outside Darbhanga:</strong> For any event, pre-wedding, or commercial shoot located outside Darbhanga city limits, the client shall arrange or bear the full actual expenses for crew transportation/travel, safe accommodation/lodging, and meals/food throughout the shoot duration.</p>
                 <p style="margin: 0 0 5px 0;"><strong>5. Client Data Backup &amp; 60-Day Storage:</strong> Lumina Visuals securely archives project files for 60 days following final delivery. Clients are advised to download and maintain personal backups within this 60-day storage period.</p>
-                <p style="margin: 0 0 5px 0;"><strong>6. Copyright &amp; Portfolio Showcase Rights:</strong> Lumina Visuals retains artistic copyright over all photographs and films and may showcase selected non-private highlights in its official portfolio unless a prior written privacy NDA is signed.</p>
+                <p style="margin: 0 0 5px 0;"><strong>6. Copyright &amp; Portfolio Showcase Rights:</strong> Lumina Visuals retains artistic copyright over all photographs and films and may showcase select non-private highlights in its official portfolio unless a prior written privacy NDA is signed.</p>
                 <p style="margin: 0;"><strong>7. On-Site Schedule &amp; Equipment Safety:</strong> Client agrees to ensure smooth ceremony coordination, timely portrait access, and safe operating conditions for cameras, gimbals, and 4K aerial drones.</p>
               </div>
             </div>
@@ -1318,19 +1471,19 @@
               </div>
               <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
                 <tr>
-                  <td style="width: 48%; border: 1px solid #d4af37; background: #faf8f2; padding: 9px 12px; vertical-align: bottom;">
-                    <div style="height: 64px; display: flex; align-items: center; justify-content: center; border-bottom: 1px dashed #c5a028; margin-bottom: 5px;">
+                  <td style="width: 48%; border: 1px solid #d4af37; background: #f3ecda; padding: 9px 12px; vertical-align: bottom;">
+                    <div style="height: 62px; display: flex; align-items: center; justify-content: center; border-bottom: 1px dashed #c5a028; margin-bottom: 5px;">
                       ${studioSigHtml}
                     </div>
-                    <div style="font-size: 10px; font-weight: 700; color: #18181b;">Authorized Studio Signatory</div>
-                    <div style="font-size: 9px; color: #52525b;">Bhavishya Raj, Founder, Lumina Visuals</div>
+                    <div style="font-size: 10px; font-weight: 700; color: #111116;">Authorized Studio Signatory</div>
+                    <div style="font-size: 9px; color: #52525b;">${STUDIO_CONFIG.founderName}, Founder, ${STUDIO_CONFIG.studioName}</div>
                   </td>
                   <td style="width: 4%; border: none;"></td>
                   <td style="width: 48%; border: 1.5px solid #c5a028; background: #ffffff; padding: 9px 12px; vertical-align: bottom;">
-                    <div style="height: 64px; display: flex; align-items: center; justify-content: center; border-bottom: 1px dashed #c5a028; margin-bottom: 5px;">
+                    <div style="height: 62px; display: flex; align-items: center; justify-content: center; border-bottom: 1px dashed #c5a028; margin-bottom: 5px;">
                       ${clientSigHtml}
                     </div>
-                    <div style="font-size: 10px; font-weight: 700; color: #18181b;">Client Signature: ${clientName}</div>
+                    <div style="font-size: 10px; font-weight: 700; color: #111116;">Client Signature: ${clientName}</div>
                     <div style="font-size: 8.5px; color: #166534; font-family: monospace;">Executed: ${signedAt}</div>
                   </td>
                 </tr>
@@ -1349,7 +1502,7 @@
           const canvas = await window.html2canvas(a4Sheet, {
             scale: 2,
             useCORS: true,
-            backgroundColor: "#ffffff",
+            backgroundColor: "#F7F4EE",
             width: 794,
             height: fullHeight,
             windowWidth: 794,
@@ -1392,7 +1545,7 @@
         let hasMarks = false;
         let locked = false;
 
-        ctx.strokeStyle = "#F3E5AB";
+        ctx.strokeStyle = "#F3D98B";
         ctx.lineWidth = 2.5;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
@@ -1463,9 +1616,9 @@
             const d = img.data;
             for (let i = 0; i < d.length; i += 4) {
               if (d[i + 3] > 20) {
-                d[i] = 24;
-                d[i + 1] = 24;
-                d[i + 2] = 27;
+                d[i] = 17;
+                d[i + 1] = 17;
+                d[i + 2] = 22;
                 d[i + 3] = 255;
               }
             }
@@ -1476,10 +1629,17 @@
       }
 
       // =========================================================
-      // ROUTER: ?mode=client vs PORTAL LOGIN
+      // ROUTER: ?mode=client OR index.html query params vs PORTAL LOGIN
       // =========================================================
       const params = new URLSearchParams(window.location.search);
-      if (params.get("mode") === "client") {
+      const isClientFlow =
+        params.get("mode") === "client" ||
+        params.has("pkg") ||
+        params.has("events") ||
+        params.has("ref") ||
+        params.has("total");
+
+      if (isClientFlow) {
         initMode3ClientEsign(params);
       } else {
         initMode1PortalLogin();
@@ -1610,14 +1770,14 @@
           `Track your referred bookings & live *10% commission* anytime here:`,
           `*Portal Link:* ${basePageUrl}`,
           `*Login Tab:* Creator / Partner Login`,
-          `*Your Referral Code:* [Your Assigned Code, e.g. DARBHANGA10]`,
+          `*Your Referral Code:* [Your Assigned Code, e.g. LUMINA10]`,
           `*Passcode:* ${STUDIO_CONFIG.creatorPasscode}`,
           ``,
           `Clients booking with your code receive +1 Extra Cinematic Reel & +20 Edited Photos FREE!`
         ].join("\n");
 
         document.getElementById("creatorShareTemplatePre").textContent = partnerMsg;
-        document.getElementById("btnWaCreatorTemplate").href = `https://wa.me/?text=${encodeURIComponent(partnerMsg)}`;
+        document.getElementById("btnWaCreatorTemplate").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(partnerMsg)}`;
         document.getElementById("btnCopyCreatorTemplate").addEventListener("click", () => {
           copyTextSafely(partnerMsg, "Creator Partner login template copied!");
         });
@@ -1685,7 +1845,7 @@
 
           const dt = inpEventDate.value.trim();
           document.getElementById("pvEvent").textContent = dt ? `${inpEventType.value} • ${dt}` : inpEventType.value;
-          document.getElementById("pvVenue").textContent = inpVenue.value.trim() || "Darbhanga, Bihar";
+          document.getElementById("pvVenue").textContent = inpVenue.value.trim() || STUDIO_CONFIG.studioCity;
           document.getElementById("pvPkg").textContent = inpPackageName.value.trim() || "—";
           document.getElementById("pvRef").textContent = inpReferralCode.value.trim().toUpperCase() || "None";
           document.getElementById("pvTot").textContent = formatINR(total);
@@ -1712,8 +1872,8 @@
           const clientPhone = inpClientWhatsapp.value.trim() || "Registered Contact";
           const eventType = inpEventType.value;
           const eventDate = inpEventDate.value.trim() || "As Scheduled";
-          const venue = inpVenue.value.trim() || "Darbhanga, Bihar";
-          const packageName = inpPackageName.value.trim() || "Gold Cinema Combo";
+          const venue = inpVenue.value.trim() || STUDIO_CONFIG.studioCity;
+          const packageName = inpPackageName.value.trim() || "Gold Cinema Mega Combo — 2–3 Days (30% OFF)";
           const deliverables = inpDeliverables.value.trim();
           const totalFee = Math.max(0, Number(inpTotalFee.value) || 0);
           const advancePaid = Math.max(0, Number(inpAdvancePaid.value) || 0);
@@ -1755,12 +1915,13 @@
           urlObj.searchParams.set("total", String(totalFee));
           urlObj.searchParams.set("adv", String(advancePaid));
           if (referralCode) urlObj.searchParams.set("ref", referralCode);
-          if (studioSignature) urlObj.searchParams.set("sig", "1");
 
           return { record, clientLink: urlObj.toString() };
         }
 
-        // Generate Client Link & Send on WhatsApp (Client-direct or WhatsApp Contact Picker — NEVER Admin's own number)
+        // Generate Client Link & Send on WhatsApp
+        // If 10-digit client phone is entered -> opens https://wa.me/91XXXXXXXXXX?text=...
+        // If blank -> opens https://api.whatsapp.com/send?text=... (WhatsApp Contact Picker, never Admin's own number)
         document.getElementById("btnGenerateSendWhatsapp").addEventListener("click", async () => {
           if (!inpClientName.value.trim()) {
             showToast("Please enter Client Full Name first.");
@@ -1773,7 +1934,7 @@
           try {
             await saveRecordToFirebase(record);
           } catch (err) {
-            console.warn("Firebase pending save warning:", err);
+            console.warn("Firebase pending save notice:", err);
           }
 
           refreshAdminDashboard();
@@ -1791,13 +1952,12 @@
           let targetWaUrl = "";
 
           if (rawDigits.length >= 10) {
-            const clientFullPhone = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
-            targetWaUrl = `https://wa.me/${clientFullPhone}?text=${encodeURIComponent(waText)}`;
+            const tenDigits = rawDigits.slice(-10);
+            targetWaUrl = `https://wa.me/91${tenDigits}?text=${encodeURIComponent(waText)}`;
           } else {
-            targetWaUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+            targetWaUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
           }
 
-          // Generate fresh ID for next agreement
           inpAgreementId.value = makeNewAgreementId();
           syncCreatePreview();
 
@@ -1926,7 +2086,7 @@
             : "";
 
           const pdfBtn = isSigned
-            ? `<button type="button" data-pdf-id="${r.id}" class="adm-pdf-btn px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer">Download Signed PDF</button>`
+            ? `<button type="button" data-pdf-id="${r.id}" class="adm-pdf-btn px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer">Download Signed A4 PDF</button>`
             : "";
 
           return `
@@ -1949,7 +2109,7 @@
                 <div>
                   <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Event &amp; Venue</span>
                   <strong class="text-sm text-ivory block mt-0.5">${r.eventType}</strong>
-                  <span class="text-warmGrey">${r.eventDate} &bull; ${r.venue || "Darbhanga, Bihar"}</span>
+                  <span class="text-warmGrey">${r.eventDate} &bull; ${r.venue || STUDIO_CONFIG.studioCity}</span>
                 </div>
                 <div>
                   <span class="block text-[10px] uppercase tracking-wider text-warmGrey">Package &amp; Payment</span>
@@ -2034,28 +2194,50 @@
       }
 
       // =========================================================
-      // MODE 3: ONE-TIME CLIENT E-SIGN MODE (?mode=client&...)
+      // MODE 3: STRICT ONE-TIME CLIENT E-SIGN MODE
       // =========================================================
       async function initMode3ClientEsign(qp) {
         document.getElementById("clientEsignSection").classList.remove("hidden");
         document.getElementById("headerSubtitle").textContent = "Official Client E-Sign Portal";
 
         const agreementId = qp.get("id") || `LV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-
-        // Immediately check Firebase RTDB and localStorage to see if already signed
         const existingRecord = await getRecordById(agreementId);
+
+        // Determine if this is a self-booking visitor (no Admin-supplied name in URL & not yet saved in DB)
+        const isSelfBooking = !existingRecord && (!qp.get("name") || qp.get("self") === "1");
+
+        const incomingPkgParam = qp.get("pkg") || "";
+        const incomingEventsParam = qp.get("events") || "";
+        const incomingTotalParam = qp.get("total");
+
+        let defaultPresetKey = "gold";
+        if (incomingEventsParam || (incomingPkgParam && !Object.values(PACKAGE_PRESETS).some((p) => p.name === incomingPkgParam))) {
+          defaultPresetKey = "custom";
+        } else if (incomingPkgParam) {
+          const matchedEntry = Object.entries(PACKAGE_PRESETS).find(([, p]) => p.name.toLowerCase().includes(incomingPkgParam.toLowerCase()));
+          if (matchedEntry) defaultPresetKey = matchedEntry[0];
+        }
+
+        const initialPreset = PACKAGE_PRESETS[defaultPresetKey];
+        const resolvedFee = incomingTotalParam !== null
+          ? Math.max(0, Number(incomingTotalParam) || 0)
+          : (existingRecord ? Number(existingRecord.totalFee) || 0 : initialPreset.total);
+
+        const resolvedAdvance = qp.get("adv") !== null
+          ? Math.max(0, Number(qp.get("adv")) || 0)
+          : (existingRecord ? Number(existingRecord.advancePaid) || 0 : Math.round(resolvedFee * 0.4));
 
         const contract = {
           id: agreementId,
-          clientName: (existingRecord && existingRecord.clientName) || qp.get("name") || "Valued Client",
-          clientPhone: (existingRecord && existingRecord.clientPhone) || qp.get("phone") || "Registered Contact",
-          eventType: (existingRecord && existingRecord.eventType) || qp.get("event") || "Luxury Wedding",
-          eventDate: (existingRecord && existingRecord.eventDate) || qp.get("date") || "As Scheduled",
-          venue: (existingRecord && existingRecord.venue) || qp.get("venue") || "Darbhanga, Bihar",
-          packageName: (existingRecord && existingRecord.packageName) || qp.get("pkg") || "Gold Cinema Combo",
-          deliverables: (existingRecord && existingRecord.deliverables) || qp.get("deliv") || "Candid & Traditional Photography, 4K Cinematic Film, High-Resolution Retouched Gallery.",
-          totalFee: Math.max(0, Number((existingRecord && existingRecord.totalFee) ?? qp.get("total") ?? 0)),
-          advancePaid: Math.max(0, Number((existingRecord && existingRecord.advancePaid) ?? qp.get("adv") ?? 0)),
+          clientName: (existingRecord && existingRecord.clientName) || qp.get("name") || "",
+          clientPhone: (existingRecord && existingRecord.clientPhone) || qp.get("phone") || "",
+          eventType: (existingRecord && existingRecord.eventType) || qp.get("event") || (incomingEventsParam ? "Multi-Day Grand Wedding (2–5 Days)" : "Main Wedding & Vidai"),
+          eventDate: (existingRecord && existingRecord.eventDate) || qp.get("date") || "",
+          venue: (existingRecord && existingRecord.venue) || qp.get("venue") || STUDIO_CONFIG.studioCity,
+          packageName: (existingRecord && existingRecord.packageName) || incomingPkgParam || initialPreset.name,
+          deliverables: (existingRecord && existingRecord.deliverables) || qp.get("deliv") || (incomingEventsParam ? `Custom Selection: ${incomingEventsParam}` : initialPreset.deliverables),
+          totalFee: resolvedFee,
+          advancePaid: resolvedAdvance,
           referralCode: String((existingRecord && existingRecord.referralCode) || qp.get("ref") || "").trim().toUpperCase(),
           studioSignature: (existingRecord && existingRecord.studioSignature) || "",
           clientSignature: (existingRecord && existingRecord.clientSignature) || "",
@@ -2065,24 +2247,30 @@
         };
         contract.balanceDue = Math.max(0, contract.totalFee - contract.advancePaid);
 
-        // Populate Read-Only Contract Fields
-        document.getElementById("ceTopIdBadge").textContent = contract.id;
-        document.getElementById("ceIdPill").textContent = contract.id;
-        document.getElementById("ceClientName").textContent = contract.clientName;
-        document.getElementById("ceClientPhone").textContent = contract.clientPhone;
-        document.getElementById("ceEventType").textContent = contract.eventType;
-        document.getElementById("ceEventDate").textContent = contract.eventDate;
-        document.getElementById("ceVenue").textContent = contract.venue;
-        document.getElementById("cePackageName").textContent = contract.packageName;
-        document.getElementById("ceDeliverables").textContent = contract.deliverables;
-        document.getElementById("ceTotalFee").textContent = formatINR(contract.totalFee);
-        document.getElementById("ceAdvancePaid").textContent = formatINR(contract.advancePaid);
-        document.getElementById("ceBalanceDue").textContent = formatINR(contract.balanceDue);
+        function renderContractFields() {
+          contract.balanceDue = Math.max(0, contract.totalFee - contract.advancePaid);
+          document.getElementById("ceTopIdBadge").textContent = contract.id;
+          document.getElementById("ceIdPill").textContent = contract.id;
+          document.getElementById("ceClientName").textContent = contract.clientName || "Enter Your Name Above";
+          document.getElementById("ceClientPhone").textContent = contract.clientPhone || "Enter WhatsApp Number Above";
+          document.getElementById("ceEventType").textContent = contract.eventType;
+          document.getElementById("ceEventDate").textContent = contract.eventDate || "As Scheduled";
+          document.getElementById("ceVenue").textContent = contract.venue || STUDIO_CONFIG.studioCity;
+          document.getElementById("cePackageName").textContent = contract.packageName;
+          document.getElementById("ceDeliverables").textContent = contract.deliverables;
+          document.getElementById("ceTotalFee").textContent = formatINR(contract.totalFee);
+          document.getElementById("ceAdvancePaid").textContent = formatINR(contract.advancePaid);
+          document.getElementById("ceBalanceDue").textContent = formatINR(contract.balanceDue);
 
-        if (contract.referralCode) {
-          document.getElementById("ceRefCode").textContent = contract.referralCode;
-          document.getElementById("ceReferralBox").classList.remove("hidden");
+          if (contract.referralCode) {
+            document.getElementById("ceRefCode").textContent = contract.referralCode;
+            document.getElementById("ceReferralBox").classList.remove("hidden");
+          } else {
+            document.getElementById("ceReferralBox").classList.add("hidden");
+          }
         }
+
+        renderContractFields();
 
         if (contract.studioSignature && contract.studioSignature.startsWith("data:image/")) {
           const sImg = document.getElementById("ceStudioSigImg");
@@ -2093,10 +2281,12 @@
 
         const statusSpinner = document.getElementById("ceStatusSpinner");
         const interactivePadBlock = document.getElementById("ceInteractivePadBlock");
+        const selfBookingCard = document.getElementById("ceSelfBookingFormCard");
 
         function applyPermanentSignedLock(signedObj) {
           if (statusSpinner) statusSpinner.remove();
           if (interactivePadBlock) interactivePadBlock.remove();
+          if (selfBookingCard) selfBookingCard.remove();
 
           const lockedBanner = document.getElementById("ceLockedBanner");
           const lockedInlineCard = document.getElementById("ceLockedInlineCard");
@@ -2115,10 +2305,65 @@
           };
         }
 
-        // If already signed, lock immediately on any device
+        // Strict One-Time Lock: if already signed, permanently disable signing immediately
         if (contract.status === "signed") {
           applyPermanentSignedLock(contract);
           return;
+        }
+
+        // If self-booking from index.html or Portal Login, wire up Step 1 self-booking inputs
+        if (isSelfBooking) {
+          selfBookingCard.classList.remove("hidden");
+          const sbName = document.getElementById("sbClientName");
+          const sbPhone = document.getElementById("sbClientPhone");
+          const sbEvent = document.getElementById("sbEventType");
+          const sbDate = document.getElementById("sbEventDate");
+          const sbVenue = document.getElementById("sbVenue");
+          const sbRef = document.getElementById("sbReferralCode");
+          const sbPkg = document.getElementById("sbPackagePreset");
+
+          sbName.value = contract.clientName;
+          sbPhone.value = contract.clientPhone;
+          sbEvent.value = contract.eventType;
+          sbDate.value = contract.eventDate;
+          sbVenue.value = contract.venue;
+          sbRef.value = contract.referralCode;
+          sbPkg.value = defaultPresetKey;
+
+          sbName.addEventListener("input", () => {
+            contract.clientName = sbName.value.trim();
+            renderContractFields();
+          });
+          sbPhone.addEventListener("input", () => {
+            contract.clientPhone = sbPhone.value.trim();
+            renderContractFields();
+          });
+          sbEvent.addEventListener("change", () => {
+            contract.eventType = sbEvent.value;
+            renderContractFields();
+          });
+          sbDate.addEventListener("input", () => {
+            contract.eventDate = sbDate.value.trim();
+            renderContractFields();
+          });
+          sbVenue.addEventListener("input", () => {
+            contract.venue = sbVenue.value.trim() || STUDIO_CONFIG.studioCity;
+            renderContractFields();
+          });
+          sbRef.addEventListener("input", () => {
+            contract.referralCode = sbRef.value.trim().toUpperCase();
+            renderContractFields();
+          });
+          sbPkg.addEventListener("change", () => {
+            const p = PACKAGE_PRESETS[sbPkg.value];
+            if (p && sbPkg.value !== "custom") {
+              contract.packageName = p.name;
+              contract.deliverables = p.deliverables;
+              contract.totalFee = p.total;
+              contract.advancePaid = Math.round(p.total * 0.4);
+            }
+            renderContractFields();
+          });
         }
 
         // Show Interactive Signature Pad
@@ -2137,6 +2382,24 @@
         submitSignBtn.addEventListener("click", async () => {
           validationErr.classList.add("hidden");
 
+          if (isSelfBooking) {
+            if (!contract.clientName.trim()) {
+              validationErr.textContent = "Please enter your Full Name in Step 1 above before signing.";
+              validationErr.classList.remove("hidden");
+              return;
+            }
+            if (!contract.clientPhone.trim()) {
+              validationErr.textContent = "Please enter your WhatsApp Number in Step 1 above before signing.";
+              validationErr.classList.remove("hidden");
+              return;
+            }
+            if (!contract.eventDate.trim()) {
+              validationErr.textContent = "Please enter your Event Date in Step 1 above before signing.";
+              validationErr.classList.remove("hidden");
+              return;
+            }
+          }
+
           if (clientSigController.isEmpty()) {
             validationErr.textContent = "Please draw your signature inside the box above before submitting.";
             validationErr.classList.remove("hidden");
@@ -2152,7 +2415,7 @@
           submitSignBtn.textContent = "Locking Signature & Generating A4 PDF...";
           clientSigController.lock();
 
-          // Re-check Firebase to prevent race-condition duplicate signing
+          // Re-check Firebase RTDB to prevent duplicate signing
           const latestRec = await getRecordById(agreementId);
           if (latestRec && latestRec.status === "signed") {
             applyPermanentSignedLock(latestRec);
@@ -2172,6 +2435,9 @@
 
           const signedRecord = {
             ...contract,
+            clientName: contract.clientName || "Valued Client",
+            clientPhone: contract.clientPhone || "Registered Contact",
+            eventDate: contract.eventDate || "As Scheduled",
             status: "signed",
             clientSignature: clientSigController.toDarkInkPng(),
             signedAt: istTimestamp,
@@ -2190,7 +2456,7 @@
       }
 
       // =========================================================
-      // MODE 4: CREATOR PARTNER DASHBOARD (READ-ONLY)
+      // MODE 4: CREATOR PARTNER PORTAL (READ-ONLY)
       // =========================================================
       function openMode4CreatorDashboard(rawCode) {
         const cleanCode = String(rawCode || "").trim().toUpperCase();
@@ -2248,6 +2514,7 @@
             <tr class="border-t border-white/10 hover:bg-white/[0.02]">
               <td class="px-4 py-3.5 font-mono text-xs font-bold text-goldLight">${r.id}</td>
               <td class="px-4 py-3.5 text-xs font-semibold text-ivory">${maskClientPrivacyName(r.clientName)}</td>
+              <td class="px-4 py-3.5 font-mono text-xs text-warmGrey">${maskClientPrivacyPhone(r.clientPhone)}</td>
               <td class="px-4 py-3.5 text-xs text-warmGrey">${r.eventDate || "Scheduled"}</td>
               <td class="px-4 py-3.5 text-xs text-ivory/90">${r.packageName}</td>
               <td class="px-4 py-3.5">${statusBadge}</td>
@@ -2264,6 +2531,7 @@
                 <tr class="bg-obsidian/80 text-[10px] font-display uppercase tracking-wider text-goldLight">
                   <th class="px-4 py-3.5">Booking ID</th>
                   <th class="px-4 py-3.5">Client Name</th>
+                  <th class="px-4 py-3.5">Client Phone</th>
                   <th class="px-4 py-3.5">Event Date</th>
                   <th class="px-4 py-3.5">Package</th>
                   <th class="px-4 py-3.5">Status</th>
